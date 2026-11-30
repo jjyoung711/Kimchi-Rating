@@ -6,19 +6,19 @@ import { COUNTRIES } from '../state/settings';
 import { downloadText, makeBackup, mergeImport, parseBackup, toCsv, type ImportPlan } from '../domain/backup';
 import { tagLabel } from '../taxonomy/labels';
 import { Sheet } from '../components/Sheet';
-import { ShareDialog } from './ShareDialog';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 import type { DiaryEntry } from '../domain/types';
 
 export function Settings() {
   const app = useApp();
-  const { user, profile, entries, settings, updateSettings, syncNow, signInWithGoogle, signOut, toast, saveEntry, online, deleteAllEntries } = app;
+  const { user, profile, entries, settings, updateSettings, signInWithGoogle, signOut, toast, saveEntry, deleteAllEntries, updateProfile } = app;
   const [resetOpen, setResetOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [plan, setPlan] = useState<(ImportPlan & { errors: string[]; replace: Set<string> }) | null>(null);
   const [importing, setImporting] = useState(false);
-  const [share, setShare] = useState(false);
+  const [nick, setNick] = useState<string | null>(null);
+  const [nickBusy, setNickBusy] = useState(false);
   const [del, setDel] = useState(false);
   const [delText, setDelText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -100,13 +100,37 @@ export function Settings() {
           <p className="subtle">Saved on this device.</p>
         ) : user ? (
           <>
-            <p>
-              {profile?.nickname ?? user.email}
-            </p>
+            {profile && (
+              <div className="field">
+                <label htmlFor="nick">Nickname</label>
+                <div className="row">
+                  <input id="nick" value={nick ?? profile.nickname} maxLength={40} onChange={(e) => setNick(e.target.value)} />
+                  {nick !== null && nick.trim() && nick.trim() !== profile.nickname && (
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={nickBusy}
+                      onClick={async () => {
+                        setNickBusy(true);
+                        try {
+                          await updateProfile({ nickname: nick.trim() });
+                          setNick(null);
+                          toast({ text: 'Nickname saved.', tone: 'ok' });
+                        } catch (e) {
+                          toast({ text: (e as Error).message, tone: 'error' });
+                        } finally {
+                          setNickBusy(false);
+                        }
+                      }}
+                    >
+                      Save
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
             {pendingCount > 0 && <p className="pill">{pendingCount} waiting to go online</p>}
             <div className="row">
-              <button type="button" className="btn" disabled={!online} onClick={() => void syncNow()}>Save online now</button>
-              <button type="button" className="btn" onClick={() => setShare(true)}>Share my ranking</button>
               <button
                 type="button"
                 className="btn btn-quiet"
@@ -121,6 +145,7 @@ export function Settings() {
           </>
         ) : (
           <>
+            <p className="subtle">Without signing in, your titles stay on this phone only.</p>
             <button type="button" className="btn btn-primary" onClick={() => signInWithGoogle().catch((e) => toast({ text: (e as Error).message, tone: 'error' }))}>
               Sign in with Google
             </button>
@@ -176,7 +201,6 @@ export function Settings() {
         </section>
       )}
 
-      {share && <ShareDialog onClose={() => setShare(false)} />}
       {resetOpen && (
         <Sheet
           title={`Delete all ${entries.length} ${entries.length === 1 ? 'title' : 'titles'}?`}
@@ -272,7 +296,7 @@ export function Settings() {
             </div>
           }
         >
-          <p>Your online diary, nickname and shared links will be deleted. Others will no longer see your ratings.</p>
+          <p>Your online diary and nickname will be deleted. Others will no longer see your ratings.</p>
           <label htmlFor="del-confirm">Type DELETE to confirm</label>
           <input id="del-confirm" value={delText} onChange={(e) => setDelText(e.target.value)} autoComplete="off" />
         </Sheet>

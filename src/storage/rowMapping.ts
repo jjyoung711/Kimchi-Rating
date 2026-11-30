@@ -39,7 +39,7 @@ export function entryToRow(e: DiaryEntry, userId: string): EntryRow {
     watched_on: e.watchedOn,
     private_note: e.note ?? '',
     public_review: e.publicReview ?? '',
-    keep_private: Boolean(e.keepPrivate),
+    keep_private: false, // every signed-in entry is public; private_note is never exposed
     created_at: e.createdAt,
     updated_at: e.updatedAt,
   };

@@ -26,11 +26,11 @@ export function Privacy() {
 
       <h3>What other people can see</h3>
       <ul>
-        <li>Nothing is shared unless you turn it on in “Share my ranking”.</li>
-        <li>If you turn on the ranking link, anyone with the link can see your nickname, the titles you rated and your Kimchi Ratings, plus only the extras you chose (public reviews, genres, moods, where you watched).</li>
-        <li>If you turn on Community Ranking, your Kimchi Ratings are included in averages. People who also share their link may be listed by nickname for that title.</li>
-        <li>Private notes (“What did you think?”) are never shared. Titles marked “Keep this title private” are never shared.</li>
-        <li>When you turn sharing off, your old link stops working and your ratings are removed from Community Ranking.</li>
+        <li>When you are signed in, everything you save is public. Anyone can see your nickname, the titles you saved, your Kimchi Ratings, your reviews, genres, moods and where you watched.</li>
+        <li>Your Kimchi Ratings are included in Community Ranking, and your reviews are shown on each title’s Community page under your nickname.</li>
+        <li>Your email address is never shown. Private notes written in older versions of the app are never shown.</li>
+        <li>Titles saved without an account stay on your device and are not shared.</li>
+        <li>To remove something from public view, delete the title, or delete your account in Settings.</li>
       </ul>
 
       <h3>Other data</h3>
@@ -66,7 +66,7 @@ export function Terms() {
       </ul>
       <h3>Your content</h3>
       <ul>
-        <li>You own your notes, reviews and ratings. If you choose to share them, you allow us to show them to others as described in the Privacy Policy.</li>
+        <li>You own your notes, reviews and ratings. By saving them while signed in, you allow us to show them to others as described in the Privacy Policy.</li>
         <li>Please do not post public reviews that are unlawful, hateful, or share other people’s private information. We may remove shared content that breaks these rules.</li>
       </ul>
       <h3>Liability</h3>

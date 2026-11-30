@@ -16,14 +16,14 @@ create table if not exists public.profiles (
   share_slug text not null unique
     default substr(replace(gen_random_uuid()::text, '-', ''), 1, 12),
   -- Personal ranking link: anyone with the link can read it while this is true.
-  ranking_public boolean not null default false,
+  ranking_public boolean not null default true,
   -- Counting my ratings in Community Ranking (separate from the link).
-  community_opt_in boolean not null default false,
+  community_opt_in boolean not null default true,
   -- Extra details shown publicly only if the owner turns them on.
-  share_reviews boolean not null default false,
-  share_genres boolean not null default false,
-  share_moods boolean not null default false,
-  share_services boolean not null default false,
+  share_reviews boolean not null default true,
+  share_genres boolean not null default true,
+  share_moods boolean not null default true,
+  share_services boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint nickname_length check (char_length(btrim(nickname)) between 1 and 40),
@@ -45,9 +45,9 @@ create table if not exists public.entries (
   custom_moods text[] not null default '{}',
   rating_half_steps smallint,   -- 0..20 (= 0.0 .. 10.0 kimchis); null = Not rated
   watched_on jsonb not null default '[]'::jsonb,
-  private_note text not null default '',   -- never returned by any public function
-  public_review text not null default '',  -- shown only if profile.share_reviews
-  keep_private boolean not null default false, -- never shared, never counted
+  private_note text not null default '',   -- old private notes; never returned by any public function
+  public_review text not null default '',  -- the review: everyone can see it
+  keep_private boolean not null default false, -- legacy; the app no longer sets it
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint content_type_valid check (content_type in ('drama', 'movie', 'tv_show', 'youtube')),
@@ -197,12 +197,11 @@ grant select on public.catalog_items to anon, authenticated;
 
 -- ---------------------------------------------------------------------
 -- 4. Public read-only functions
--- These run with owner rights but return ONLY shared fields.
--- They never return email, private_note, keep_private rows, or anything
--- from people who have not turned sharing on.
+-- These run with owner rights. Ratings and reviews are public;
+-- they never return email or private_note.
 -- ---------------------------------------------------------------------
 
--- A personal ranking page, opened by its link slug. Returns null when sharing is off.
+-- 2. A person's ranking page (by link). Always available now.
 create or replace function public.get_public_ranking(p_slug text)
 returns jsonb
 language sql
@@ -213,10 +212,10 @@ as $$
   select jsonb_build_object(
     'nickname', p.nickname,
     'slug', p.share_slug,
-    'showsReviews', p.share_reviews,
-    'showsGenres', p.share_genres,
-    'showsMoods', p.share_moods,
-    'showsServices', p.share_services,
+    'showsReviews', true,
+    'showsGenres', true,
+    'showsMoods', true,
+    'showsServices', true,
     'entries', coalesce((
       select jsonb_agg(jsonb_build_object(
         'id', e.id,
@@ -226,25 +225,20 @@ as $$
         'title', e.title,
         'year', e.year,
         'ratingHalfSteps', e.rating_half_steps,
-        'genres', case when p.share_genres then to_jsonb(e.genres) else '[]'::jsonb end,
-        'moods', case when p.share_moods then to_jsonb(e.moods) else '[]'::jsonb end,
-        'watchedOn', case when p.share_services
-          then coalesce((select jsonb_agg(jsonb_build_object('id', w->>'id')) from jsonb_array_elements(e.watched_on) w), '[]'::jsonb)
-          else '[]'::jsonb end,
-        'publicReview', case when p.share_reviews then e.public_review else '' end
+        'genres', to_jsonb(e.genres),
+        'moods', to_jsonb(e.moods),
+        'watchedOn', coalesce((select jsonb_agg(jsonb_build_object('id', w->>'id')) from jsonb_array_elements(e.watched_on) w), '[]'::jsonb),
+        'publicReview', e.public_review
       ) order by e.rating_half_steps desc nulls last, e.title)
       from public.entries e
       where e.user_id = p.id and e.keep_private = false
     ), '[]'::jsonb)
   )
   from public.profiles p
-  where p.share_slug = p_slug and p.ranking_public = true;
+  where p.share_slug = p_slug;
 $$;
 
--- Community Ranking: average of shared ratings. Not rated is left out, a real 0 counts.
--- One row per person per title (unique index above), so editing never adds raters.
--- Series and individual seasons are separate rows (season_id is part of the key).
--- Manual titles (catalog_id is null) are never merged into this ranking.
+-- 3. Community Ranking: everyone's ratings. Not rated is left out, a real 0 counts.
 create or replace function public.get_community_ranking(
   p_content_type text default null,
   p_min_raters integer default 1
@@ -266,11 +260,9 @@ set search_path = ''
 as $$
   with shared as (
     select e.catalog_id, coalesce(e.season_id, '') as season_key, e.content_type, e.title, e.year,
-           e.rating_half_steps, e.moods, p.share_moods
+           e.rating_half_steps, e.moods
     from public.entries e
-    join public.profiles p on p.id = e.user_id
-    where p.community_opt_in = true
-      and e.keep_private = false
+    where e.keep_private = false
       and e.catalog_id is not null
       and e.rating_half_steps is not null
       and (p_content_type is null or e.content_type = p_content_type)
@@ -296,40 +288,36 @@ as $$
     g.avg_half_steps,
     g.raters,
     coalesce((
-      -- moods only from people who chose to share moods
       select jsonb_object_agg(mm.m, mm.n) from (
         select m, count(*) as n
         from shared s2, unnest(s2.moods) m
-        where s2.catalog_id = g.catalog_id and s2.season_key = g.season_key and s2.share_moods = true
+        where s2.catalog_id = g.catalog_id and s2.season_key = g.season_key
         group by m
       ) mm
     ), '{}'::jsonb) as moods
   from grouped g
-  -- a season row uses the season's own catalog entry when there is one
   left join public.catalog_items c on c.id = coalesce(nullif(g.season_key, ''), g.catalog_id)
   where g.raters >= greatest(coalesce(p_min_raters, 1), 1)
   order by g.avg_half_steps desc, 4;
 $$;
 
--- People who rated a title in Community Ranking AND share their ranking link.
--- Used to link nicknames to their public ranking pages.
-create or replace function public.get_community_raters(p_catalog_id text, p_season_id text default null)
-returns table (nickname text, slug text, rating_half_steps smallint)
+-- 4. Everyone who rated or reviewed a title, with their review (nickname only, never email).
+drop function if exists public.get_community_raters(text, text);
+create function public.get_community_raters(p_catalog_id text, p_season_id text default null)
+returns table (nickname text, slug text, rating_half_steps smallint, review text, updated_at timestamptz)
 language sql
 stable
 security definer
 set search_path = ''
 as $$
-  select p.nickname, p.share_slug, e.rating_half_steps
+  select p.nickname, p.share_slug, e.rating_half_steps, e.public_review, e.updated_at
   from public.entries e
   join public.profiles p on p.id = e.user_id
   where e.catalog_id = p_catalog_id
     and coalesce(e.season_id, '') = coalesce(p_season_id, '')
     and e.keep_private = false
-    and e.rating_half_steps is not null
-    and p.community_opt_in = true
-    and p.ranking_public = true
-  order by e.rating_half_steps desc, p.nickname;
+    and (e.rating_half_steps is not null or btrim(e.public_review) <> '')
+  order by e.rating_half_steps desc nulls last, e.updated_at desc;
 $$;
 
 -- Delete my account and everything in it (entries and profile cascade).

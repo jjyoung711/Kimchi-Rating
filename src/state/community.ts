@@ -110,9 +110,11 @@ export async function fetchPublicRanking(slug: string): Promise<PublicRanking | 
   return (data as PublicRanking) ?? null;
 }
 
+export type Rater = { nickname: string; slug: string; rating_half_steps: number | null; review?: string | null; updated_at?: string };
+
 export async function fetchRaters(catalogId: string, seasonId: string | null) {
   if (!supabase) return [];
   const { data, error } = await supabase.rpc('get_community_raters', { p_catalog_id: catalogId, p_season_id: seasonId });
   if (error) throw error;
-  return (data ?? []) as { nickname: string; slug: string; rating_half_steps: number }[];
+  return (data ?? []) as Rater[];
 }

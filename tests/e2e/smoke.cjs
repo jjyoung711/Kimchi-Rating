@@ -137,11 +137,10 @@ const check = (name, ok, extra = '') => {
   await page.locator('.chip:has-text("Rakuten Viki")').click();
   await page.click('button:has-text("Next")');
   await page.waitForTimeout(500);
-  check('note step', (await step()) === 'What did you think?');
-  await page.fill('#note', 'Private thoughts');
-  await page.click('button:has-text("Next")');
-  await page.waitForTimeout(500);
-  check('privacy step', (await step()) === 'Share a public review?');
+  check('review step', (await step()) === 'Write a review');
+  check('no private checkbox', (await page.locator('input[type=checkbox]').count()) === 0);
+  await page.fill('#review', 'Loved it');
+  await shot('07-add-review');
   await page.click('.btn-save');
   await page.waitForSelector('h1:has-text("Top Ranking")');
 

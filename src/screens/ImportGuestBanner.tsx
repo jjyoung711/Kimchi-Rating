@@ -8,12 +8,11 @@ const doneKey = (uid: string) => `kimchi-rating:guest-import-done:${uid}`;
 
 /**
  * After the first sign-in, offer to copy entries saved on this device (guest diary) into the account.
- * Nothing is copied automatically, and imported entries are not public unless the user chooses.
+ * Nothing is copied automatically. Copied titles count in Community Ranking like any other (private notes stay hidden).
  */
 export function ImportGuestBanner() {
   const { user, entries, saveEntry, toast, ready } = useApp();
   const [guest, setGuest] = useState<DiaryEntry[]>([]);
-  const [keepPrivate, setKeepPrivate] = useState(true);
   const [busy, setBusy] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -47,7 +46,7 @@ export function ImportGuestBanner() {
     let failed = 0;
     for (const e of plan.toAdd) {
       try {
-        await saveEntry({ ...e, keepPrivate: keepPrivate || e.keepPrivate, syncState: undefined });
+        await saveEntry({ ...e, keepPrivate: false, syncState: undefined });
         ok++;
       } catch {
         failed++;
@@ -70,10 +69,6 @@ export function ImportGuestBanner() {
         This device has {guest.length} {guest.length === 1 ? 'title' : 'titles'} saved without an account.
         {plan.duplicates.length > 0 && ` ${plan.duplicates.length} of them are already in your account and will be skipped.`}
       </p>
-      <label className="check">
-        <input type="checkbox" checked={keepPrivate} onChange={(e) => setKeepPrivate(e.target.checked)} />
-        Keep copied titles private (not shared, not in Community Ranking)
-      </label>
       <div className="row">
         <button type="button" className="btn btn-primary" disabled={busy || plan.toAdd.length === 0} onClick={run}>
           {busy ? 'Copying…' : `Copy ${plan.toAdd.length} ${plan.toAdd.length === 1 ? 'title' : 'titles'}`}

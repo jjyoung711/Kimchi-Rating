@@ -84,20 +84,14 @@ export function EntryDetail() {
           <dd>{moods.length ? moods.join(', ') : 'None picked'}</dd>
           <dt>Where did I watch?</dt>
           <dd>{e.watchedOn.length ? e.watchedOn.map((w) => serviceLabel(w.id) + (w.detail ? ` (${w.detail})` : '')).join(', ') : 'Not recorded'}</dd>
-          <dt>What did you think? <span className="subtle">(private)</span></dt>
-          <dd className="note">{e.note || 'No note'}</dd>
-          {e.publicReview ? (
+          <dt>Review</dt>
+          <dd className="note">{e.publicReview || 'No review'}</dd>
+          {e.note?.trim() ? (
             <>
-              <dt>Public review</dt>
-              <dd className="note">{e.publicReview}</dd>
+              <dt>Old private note <span className="subtle">(only you)</span></dt>
+              <dd className="note">{e.note}</dd>
             </>
           ) : null}
-          {e.keepPrivate && (
-            <>
-              <dt>Privacy</dt>
-              <dd>Kept private: never shared and not in Community Ranking.</dd>
-            </>
-          )}
           <dt>Added</dt>
           <dd>{new Date(e.createdAt).toLocaleDateString()}{e.updatedAt !== e.createdAt ? ` · edited ${new Date(e.updatedAt).toLocaleDateString()}` : ''}</dd>
         </dl>

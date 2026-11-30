@@ -14,20 +14,19 @@ import { KimchiIcon } from '../components/KimchiIcon';
 import { ScoreBadge } from '../components/KimchiRatingInput';
 import { TagPicker } from '../components/TagPicker';
 import { Sheet } from '../components/Sheet';
-import { ShareDialog } from './ShareDialog';
 import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
 import { ScrollRow } from '../components/ScrollRow';
 import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
-import { IconChevronDown, IconSearch, IconSettings, IconShare } from '../components/Icons';
+import { IconChevronDown, IconSearch, IconSettings } from '../components/Icons';
 
 const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOODS_AND_THEMES, ...FORMATS, ...WORK_TAGS].map((t) => [t.id, t.label]));
 const label = (id: string) => TAG_LABEL[id] ?? id;
 
 const PAGE = 60;
 
-type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'share' | 'install';
+type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'install';
 
 export function Home() {
   const app = useApp();
@@ -87,7 +86,7 @@ export function Home() {
           const names = [r.title, item?.title, item?.titleKo, ...(item?.altTitles ?? [])].filter(Boolean) as string[];
           if (!names.some((n) => normalizeTitle(n).includes(q))) return false;
         }
-        // Genre uses the shared catalog; mood uses only moods people chose to share.
+        // Genre uses the shared catalog; mood uses moods from everyone.
         if (f.genres.length && !genresMatch(item?.genres ?? [], f.genres)) return false;
         if (f.moods.length && !f.moods.some((m) => (r.moods[m] ?? 0) > 0)) return false;
         if (f.minRating !== null && r.avgHalfSteps < f.minRating) return false;
@@ -253,12 +252,6 @@ export function Home() {
 
         <div className="title-row">
           <h1>Top Ranking</h1>
-          {mode === 'mine' && (
-            <button type="button" className="btn btn-outline" onClick={() => setSheet('share')}>
-              <IconShare className="ico" />
-              Share my ranking
-            </button>
-          )}
         </div>
 
         <ScrollRow className="type-tabs" label="Content type">
@@ -363,7 +356,7 @@ export function Home() {
       {sheet === 'mood' && (
         <Sheet title="Mood & themes" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
           <TagPicker
-            legend={mode === 'mine' ? 'Titles where I picked any of these' : 'Titles where people shared any of these'}
+            legend={mode === 'mine' ? 'Titles where I picked any of these' : 'Titles where people picked any of these'}
             tags={MOODS_AND_THEMES}
             quick={QUICK_MOODS}
             selected={f.moods}
@@ -383,7 +376,6 @@ export function Home() {
           <MoreFilters f={f} setFilters={setFilters} entries={entries} mode={mode} />
         </Sheet>
       )}
-      {sheet === 'share' && <ShareDialog onClose={() => setSheet(null)} />}
       {sheet === 'install' && (
         <Sheet
           title="Put it on your phone?"
@@ -664,8 +656,8 @@ function CommunityTable(props: {
       {props.state === 'loading' && !props.rows.length && <p className="subtle">Loading Community Ranking…</p>}
       {props.state !== 'loading' && props.total === 0 && (
         <div className="empty">
-          <h2>No shared ratings yet.</h2>
-          <p>When people choose to count their ratings in Community Ranking, the averages show here.</p>
+          <h2>No ratings yet.</h2>
+          <p>When people sign in and rate titles, the averages show here.</p>
         </div>
       )}
       {props.total > 0 && props.rows.length === 0 && (

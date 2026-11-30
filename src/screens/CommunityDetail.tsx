@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { useCommunity, fetchRaters } from '../state/community';
+import { useCommunity, fetchRaters, type Rater } from '../state/community';
 import { useCatalog } from '../state/catalog';
 import { useApp } from '../state/AppContext';
 import { CONTENT_TYPE_LABEL } from '../domain/types';
@@ -18,7 +18,7 @@ export function CommunityDetail() {
   const { rows, state } = useCommunity(true);
   const { index } = useCatalog();
   const { entries } = useApp();
-  const [raters, setRaters] = useState<{ nickname: string; slug: string; rating_half_steps: number }[] | null>(null);
+  const [raters, setRaters] = useState<Rater[] | null>(null);
   const [ratersError, setRatersError] = useState(false);
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function CommunityDetail() {
           ) : state === 'loading' ? (
             <p className="subtle">Loading…</p>
           ) : (
-            <p className="subtle">No shared ratings for this title yet.</p>
+            <p className="subtle">No ratings for this title yet.</p>
           )}
         </section>
 
@@ -82,20 +82,22 @@ export function CommunityDetail() {
         )}
 
         <section>
-          <h3>People who shared their rating</h3>
+          <h3>Reviews</h3>
           {ratersError && <p className="subtle">Could not load the list right now.</p>}
-          {raters && raters.length === 0 && <p className="subtle">Nobody has shared a public ranking with this title yet.</p>}
+          {raters && raters.length === 0 && <p className="subtle">No reviews yet.</p>}
           {raters && raters.length > 0 && (
             <ul className="raters">
               {raters.map((r) => (
                 <li key={r.slug}>
-                  <Link to={`/r/${r.slug}`}>{r.nickname}</Link>
-                  <ScoreBadge value={r.rating_half_steps} />
+                  <div className="rater-head">
+                    <Link to={`/r/${r.slug}`}>{r.nickname}</Link>
+                    {r.rating_half_steps != null && <ScoreBadge value={r.rating_half_steps} />}
+                  </div>
+                  {r.review?.trim() && <p className="rater-review">{r.review}</p>}
                 </li>
               ))}
             </ul>
           )}
-          <p className="hint">Only people who share their ranking with a link are listed by nickname.</p>
         </section>
 
         <WhereToWatch item={item} title={title} year={row?.year ?? item?.year} />

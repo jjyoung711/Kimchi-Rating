@@ -66,7 +66,7 @@ export function PublicRanking() {
       )}
       {data === null && (
         <div className="empty">
-          <h1>This ranking is not shared right now</h1>
+          <h1>This ranking could not be found</h1>
           <p>The owner may have turned sharing off, or the link may be wrong.</p>
           <Link to="/" className="btn btn-primary">Open Kimchi Rating</Link>
         </div>

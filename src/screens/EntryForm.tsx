@@ -62,9 +62,9 @@ export function seasonOptions(item: CatalogItem) {
   return [{ id: `${item.id}#s1`, number: 1, title: `${item.title} (Season 1)`, year: item.year }, ...item.seasons.map((s) => ({ ...s, title: `${s.title}` }))];
 }
 
-type Step = 'type' | 'title' | 'season' | 'rating' | 'genre' | 'mood' | 'watched' | 'note' | 'privacy' | 'review';
+type Step = 'type' | 'title' | 'season' | 'rating' | 'genre' | 'mood' | 'watched' | 'comment' | 'review';
 const CORE: Step[] = ['type', 'title', 'season', 'rating'];
-const EXTRAS: Step[] = ['genre', 'mood', 'watched', 'note', 'privacy'];
+const EXTRAS: Step[] = ['genre', 'mood', 'watched', 'comment'];
 const ORDER: Step[] = ['review', ...CORE, ...EXTRAS];
 
 const TYPE_ICON: Record<ContentType, (p: { className?: string }) => JSX.Element> = {
@@ -302,7 +302,7 @@ export function EntryForm() {
       watchedOn: d.watchedOn,
       note: d.note,
       publicReview: d.publicReview.trim(),
-      keepPrivate: d.keepPrivate,
+      keepPrivate: false, // everything is public now; old private notes stay hidden
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
@@ -357,7 +357,7 @@ export function EntryForm() {
     </button>
   );
   const isEmpty = (s: Step) =>
-    s === 'genre' ? !d.genres.length && !d.customGenres.length : s === 'mood' ? !d.moods.length && !d.customMoods.length : s === 'watched' ? !d.watchedOn.length : s === 'note' ? !d.note.trim() : !d.publicReview.trim() && !d.keepPrivate;
+    s === 'genre' ? !d.genres.length && !d.customGenres.length : s === 'mood' ? !d.moods.length && !d.customMoods.length : s === 'watched' ? !d.watchedOn.length : !d.publicReview.trim();
 
   const extrasBar = (s: Step) => {
     if (editing) return doneBtn;
@@ -398,8 +398,7 @@ export function EntryForm() {
         { s: 'genre', k: 'Genre', v: [...d.genres.map(tagLabel), ...d.customGenres].join(', ') },
         { s: 'mood', k: 'Mood & themes', v: [...d.moods.map(tagLabel), ...d.customMoods].join(', ') },
         { s: 'watched', k: 'Where did I watch?', v: d.watchedOn.map((w) => serviceLabel(w.id) + (w.detail ? ` (${w.detail})` : '')).join(', ') },
-        { s: 'note', k: 'Private note', v: d.note.trim() },
-        { s: 'privacy', k: 'Public review & privacy', v: [d.publicReview.trim() ? 'Review written' : '', d.keepPrivate ? 'Kept private' : ''].filter(Boolean).join(' · ') },
+        { s: 'comment', k: 'Review', v: d.publicReview.trim() },
       ];
       body = (
         <ul className="summary-list">
@@ -648,33 +647,18 @@ export function EntryForm() {
       body = <ServicePicker bare value={d.watchedOn} onChange={(watchedOn) => set({ watchedOn })} usage={settings.serviceUse} />;
       bar = extrasBar('watched');
       break;
-    case 'note':
-      q = 'What did you think?';
-      sub = '🔒 Only you can see this.';
+    case 'comment':
+      q = 'Write a review';
+      sub = 'Everyone can see it';
       body = (
         <>
-          <label htmlFor="note" className="sr-only">
-            What did you think? (optional, private)
+          <label htmlFor="review" className="sr-only">
+            Review (optional, everyone can see it)
           </label>
-          <textarea id="note" rows={6} maxLength={5000} value={d.note} onChange={(e) => set({ note: e.target.value })} placeholder="Write as much or as little as you like" />
+          <textarea id="review" rows={6} maxLength={2000} value={d.publicReview} onChange={(e) => set({ publicReview: e.target.value })} placeholder="Optional" />
         </>
       );
-      bar = extrasBar('note');
-      break;
-    case 'privacy':
-      q = 'Share a public review?';
-      sub = 'Optional';
-      body = (
-        <>
-          <label htmlFor="review">Public review</label>
-          <textarea id="review" rows={4} maxLength={2000} value={d.publicReview} onChange={(e) => set({ publicReview: e.target.value })} />
-          <label className="check">
-            <input type="checkbox" checked={d.keepPrivate} onChange={(e) => set({ keepPrivate: e.target.checked })} />
-            Keep this title private (never shared, not in Community Ranking)
-          </label>
-        </>
-      );
-      bar = extrasBar('privacy');
+      bar = extrasBar('comment');
       break;
   }
 
@@ -774,7 +758,7 @@ export function EntryForm() {
             </div>
           }
         >
-          <p>“{existing.title}” and your Kimchi Rating and note for it will be removed. You can undo right after.</p>
+          <p>“{existing.title}” and your Kimchi Rating and review for it will be removed. You can undo right after.</p>
         </Sheet>
       )}
 
