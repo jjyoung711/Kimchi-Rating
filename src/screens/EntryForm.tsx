@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { supabaseConfigured } from '../lib/supabase';
 import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type CatalogItem, type ContentType, type DiaryEntry, type WatchedOn } from '../domain/types';
@@ -312,10 +313,18 @@ export function EntryForm() {
       const use = { ...settings.serviceUse };
       for (const w of d.watchedOn) if (!existing?.watchedOn.some((x) => x.id === w.id)) use[w.id] = (use[w.id] ?? 0) + 1;
       updateSettings({ lastContentType: d.contentType, serviceUse: use });
-      toast({
-        text: saved.syncState === 'pending' ? `Saved on this device. It will go online when you are connected.` : `Saved “${saved.title}” · ${formatScoreOutOf10(saved.ratingHalfSteps)}`,
-        tone: 'ok',
-      });
+      if (supabaseConfigured && !app.user)
+        toast({
+          text: `Saved on this phone only. Sign in to add it to Community Ranking.`,
+          tone: 'ok',
+          actionLabel: 'Sign in',
+          onAction: () => void app.signInWithGoogle().catch((err) => toast({ text: (err as Error).message, tone: 'error' })),
+        });
+      else
+        toast({
+          text: saved.syncState === 'pending' ? `Saved on this device. It will go online when you are connected.` : `Saved “${saved.title}” · ${formatScoreOutOf10(saved.ratingHalfSteps)}`,
+          tone: 'ok',
+        });
       setDirty(false);
       if (!editing && app.home.filters.type !== 'all' && app.home.filters.type !== d.contentType)
         app.setHome({ filters: { ...app.home.filters, type: d.contentType } });

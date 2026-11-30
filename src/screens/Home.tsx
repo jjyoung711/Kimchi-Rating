@@ -315,6 +315,15 @@ export function Home() {
             loadError={app.loadError}
           />
         ) : (
+          <>
+          {supabaseConfigured && !app.user && (
+            <div className="notice guest-note">
+              <span>Your ratings are not here until you sign in.</span>
+              <button type="button" className="btn btn-primary" onClick={() => app.signInWithGoogle().catch((e) => app.toast({ text: (e as Error).message, tone: 'error' }))}>
+                Sign in with Google
+              </button>
+            </div>
+          )}
           <CommunityTable
             state={community.state}
             checkedAt={community.checkedAt}
@@ -329,6 +338,7 @@ export function Home() {
             onRetry={community.reload}
             onOpen={(r) => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`)}
           />
+          </>
         )}
         {shownCount > home.shown && (
           <div ref={sentinel} className="more-row">

@@ -526,3 +526,4 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .phone-choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .phone-mock { width: min(62vw, 260px); max-height: calc(100dvh - 330px); }
 .install .flow-panel { padding-bottom: 0.5rem; }
+.guest-note { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }

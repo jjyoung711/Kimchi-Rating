@@ -259,11 +259,12 @@ security definer
 set search_path = ''
 as $$
   with shared as (
-    select e.catalog_id, coalesce(e.season_id, '') as season_key, e.content_type, e.title, e.year,
+    -- Titles typed in by hand (no catalog id) are grouped by type + title, so they count too.
+    select coalesce(e.catalog_id, 'manual:' || e.content_type || ':' || lower(regexp_replace(btrim(e.title), '\s+', ' ', 'g'))) as catalog_id,
+           coalesce(e.season_id, '') as season_key, e.content_type, e.title, e.year,
            e.rating_half_steps, e.moods
     from public.entries e
     where e.keep_private = false
-      and e.catalog_id is not null
       and e.rating_half_steps is not null
       and (p_content_type is null or e.content_type = p_content_type)
   ),
@@ -313,7 +314,7 @@ as $$
   select p.nickname, p.share_slug, e.rating_half_steps, e.public_review, e.updated_at
   from public.entries e
   join public.profiles p on p.id = e.user_id
-  where e.catalog_id = p_catalog_id
+  where coalesce(e.catalog_id, 'manual:' || e.content_type || ':' || lower(regexp_replace(btrim(e.title), '\s+', ' ', 'g'))) = p_catalog_id
     and coalesce(e.season_id, '') = coalesce(p_season_id, '')
     and e.keep_private = false
     and (e.rating_half_steps is not null or btrim(e.public_review) <> '')
