@@ -131,12 +131,11 @@ export function Home() {
       <header className="topbar">
         <Link to="/" className="brand" aria-label="Kimchi Rating, home">
           <KimchiIcon size={40} />
-          <span>Kimchi Rating</span>
+          <span className="brand-name">Kimchi Rating</span>
         </Link>
         <div className="topbar-actions">
-          <Link to="/settings" className="icon-btn">
+          <Link to="/settings" className="icon-btn icon-only" aria-label="Settings" title="Settings">
             <IconSettings />
-            <span className="lbl">Settings</span>
           </Link>
           <Link to="/add" className="btn btn-primary btn-add">
             <span className="plus" aria-hidden="true">+</span> Add
@@ -616,10 +615,11 @@ function CommunityTable(props: {
 export function FooterLinks() {
   return (
     <footer className="footer">
-      <nav aria-label="More pages">
-        <Link to="/settings">Settings &amp; backup</Link>
-        <Link to="/about">About &amp; data sources</Link>
+      <nav aria-label="About this app">
+        <Link to="/about">About</Link>
+        <span aria-hidden="true">·</span>
         <Link to="/privacy">Privacy</Link>
+        <span aria-hidden="true">·</span>
         <Link to="/terms">Terms</Link>
       </nav>
     </footer>
