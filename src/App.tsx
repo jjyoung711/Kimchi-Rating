@@ -11,6 +11,8 @@ import { PublicRanking } from './screens/PublicRanking';
 import { CommunityDetail } from './screens/CommunityDetail';
 import { Splash } from './screens/Splash';
 import { InstallGuide } from './screens/InstallGuide';
+import { SignIn } from './screens/SignIn';
+import { supabaseConfigured } from './lib/supabase';
 import { Toasts } from './components/Toasts';
 import { useApp } from './state/AppContext';
 import { loadCatalog } from './state/catalog';
@@ -22,7 +24,7 @@ export function App() {
   // The splash shows once when the app opens on the home screen, never on in-app navigation,
   // and never for shared links or the sign-in return page.
   const [splash, setSplash] = useState(() => loc.pathname === '/');
-  const { online } = useApp();
+  const { online, user, authChecked } = useApp();
 
   useEffect(() => {
     void loadCatalog().catch(() => undefined);
@@ -38,7 +40,11 @@ export function App() {
     document.title = h1?.textContent ? `${h1.textContent} · Kimchi Rating` : 'Kimchi Rating';
   }, [loc.pathname]);
 
-  if (splash) return <Splash />;
+  // Sign-in is required. Only the legal pages, the install guide and the sign-in return page open without it.
+  const open = /^\/(privacy|terms|about|install|auth\/callback)\/?$/.test(loc.pathname);
+  const needsSignIn = supabaseConfigured && !user && !open;
+  if (splash || (needsSignIn && !authChecked)) return <Splash />;
+  if (needsSignIn) return <SignIn />;
   return (
     <>
       {!online && <div className="offline-bar" role="status">You are offline. Your diary still works on this device.</div>}

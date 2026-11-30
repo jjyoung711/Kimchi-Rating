@@ -145,7 +145,6 @@ export function Settings() {
           </>
         ) : (
           <>
-            <p className="subtle">Without signing in, your titles stay on this phone only.</p>
             <button type="button" className="btn btn-primary" onClick={() => signInWithGoogle().catch((e) => toast({ text: (e as Error).message, tone: 'error' }))}>
               Sign in with Google
             </button>

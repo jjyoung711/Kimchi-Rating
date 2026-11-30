@@ -526,4 +526,11 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .phone-choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .phone-mock { width: min(62vw, 260px); max-height: calc(100dvh - 330px); }
 .install .flow-panel { padding-bottom: 0.5rem; }
-.guest-note { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.signin { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 12vh 16px max(24px, env(safe-area-inset-bottom)); background: #fff; }
+.signin-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.signin-hero .splash-title { margin-top: 0.8rem; }
+.signin-actions { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 0.6rem; align-items: stretch; }
+.btn-google { gap: 0.7rem; }
+.google-g { display: inline-flex; background: #fff; border-radius: 50%; padding: 4px; }
+.signin-legal { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
+.signin-legal a { color: var(--muted); }

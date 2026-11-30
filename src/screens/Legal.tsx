@@ -14,8 +14,8 @@ export function Privacy() {
       <p className="subtle">Last updated: {UPDATED}</p>
       <p>Kimchi Rating is run by {OPERATOR}. This page explains, in plain words, what the app stores and who can see it.</p>
 
-      <h3>Without an account</h3>
-      <p>Your diary is saved only in this browser on this device (browser storage called IndexedDB). It is not sent to us. Clearing your browser data or using a private window can remove it, so please export a backup from Settings.</p>
+      <h3>Signing in</h3>
+      <p>You need a Google account to use Kimchi Rating. Titles saved on this device by older versions of the app without an account can be copied into your account after you sign in.</p>
 
       <h3>With a Google account</h3>
       <ul>
@@ -29,7 +29,6 @@ export function Privacy() {
         <li>When you are signed in, everything you save is public. Anyone can see your nickname, the titles you saved, your Kimchi Ratings, your reviews, genres, moods and where you watched.</li>
         <li>Your Kimchi Ratings are included in Community Ranking, and your reviews are shown on each title’s Community page under your nickname.</li>
         <li>Your email address is never shown. Private notes written in older versions of the app are never shown.</li>
-        <li>Titles saved without an account stay on your device and are not shared.</li>
         <li>To remove something from public view, delete the title, or delete your account in Settings.</li>
       </ul>
 

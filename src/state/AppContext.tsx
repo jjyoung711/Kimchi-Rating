@@ -38,6 +38,8 @@ export interface HomeView {
 
 interface AppState {
   ready: boolean;
+  /** True once we know whether someone is signed in. */
+  authChecked: boolean;
   repo: DiaryRepo;
   entries: DiaryEntry[];
   loadError: string | null;
@@ -300,6 +302,7 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
 
   const value: AppState = {
     ready,
+    authChecked,
     repo,
     entries,
     loadError,
