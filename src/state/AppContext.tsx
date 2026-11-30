@@ -44,6 +44,8 @@ interface AppState {
   reload: () => Promise<void>;
   saveEntry: (e: DiaryEntry) => Promise<DiaryEntry>;
   deleteEntry: (id: string) => Promise<DiaryEntry | undefined>;
+  /** Delete every entry in this diary (device copy and, when signed in, the online copy). Returns how many. */
+  deleteAllEntries: () => Promise<number>;
   restoreEntry: (e: DiaryEntry) => Promise<void>;
   settings: AppSettings;
   updateSettings: (patch: Partial<AppSettings>) => void;
@@ -228,6 +230,21 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     [repo, entries],
   );
 
+  const deleteAllEntries = useCallback(async () => {
+    const ids = entries.map((e) => e.id);
+    let done = 0;
+    try {
+      for (const id of ids) {
+        await repo.remove(id);
+        done++;
+      }
+    } finally {
+      const gone = new Set(ids.slice(0, done));
+      setEntries((all) => all.filter((x) => !gone.has(x.id)));
+    }
+    return done;
+  }, [repo, entries]);
+
   const restoreEntry = useCallback(
     async (e: DiaryEntry) => {
       const saved = await repo.save({ ...e, syncState: undefined });
@@ -289,6 +306,7 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     reload,
     saveEntry,
     deleteEntry,
+    deleteAllEntries,
     restoreEntry,
     settings,
     updateSettings,

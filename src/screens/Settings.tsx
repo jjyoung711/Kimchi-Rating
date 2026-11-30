@@ -20,7 +20,9 @@ const SYNC_TEXT = {
 
 export function Settings() {
   const app = useApp();
-  const { user, profile, entries, settings, updateSettings, syncStatus, syncNow, signInWithGoogle, signOut, toast, saveEntry, online } = app;
+  const { user, profile, entries, settings, updateSettings, syncStatus, syncNow, signInWithGoogle, signOut, toast, saveEntry, online, deleteAllEntries } = app;
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [plan, setPlan] = useState<(ImportPlan & { errors: string[]; replace: Set<string> }) | null>(null);
   const [importing, setImporting] = useState(false);
@@ -169,6 +171,14 @@ export function Settings() {
         </ul>
       </section>
 
+      <section className="card danger-zone" aria-labelledby="rs-h">
+        <h2 id="rs-h">Start over</h2>
+        <p>Delete every title you added, with its Kimchi Rating and notes{user ? ', on this device and online' : ''}. Your settings{user ? ' and account' : ''} stay.</p>
+        <button type="button" className="btn btn-danger" onClick={() => setResetOpen(true)} disabled={!entries.length}>
+          Delete all my titles…
+        </button>
+      </section>
+
       {user && supabaseConfigured && (
         <section className="card danger-zone" aria-labelledby="dz-h">
           <h2 id="dz-h">Delete my account</h2>
@@ -178,6 +188,40 @@ export function Settings() {
       )}
 
       {share && <ShareDialog onClose={() => setShare(false)} />}
+      {resetOpen && (
+        <Sheet
+          title={`Delete all ${entries.length} ${entries.length === 1 ? 'title' : 'titles'}?`}
+          onClose={() => !resetting && setResetOpen(false)}
+          footer={
+            <div className="row">
+              <button type="button" className="btn" data-autofocus onClick={() => setResetOpen(false)} disabled={resetting}>Keep them</button>
+              <button
+                type="button"
+                className="btn btn-danger"
+                disabled={resetting}
+                onClick={async () => {
+                  setResetting(true);
+                  try {
+                    const n = await deleteAllEntries();
+                    toast({ text: `Deleted ${n} ${n === 1 ? 'title' : 'titles'}. Your diary is empty.`, tone: 'ok' });
+                    setResetOpen(false);
+                  } catch (e) {
+                    toast({ text: `Could not delete everything. ${(e as Error).message}`, tone: 'error' });
+                  } finally {
+                    setResetting(false);
+                  }
+                }}
+              >
+                {resetting ? 'Deleting…' : `Delete all ${entries.length}`}
+              </button>
+            </div>
+          }
+        >
+          <p>All {entries.length} titles in your diary, with their Kimchi Ratings and notes, will be deleted{user ? ' here and online. They also leave your shared ranking and Community Ranking' : ''}. This cannot be undone.</p>
+          <p>Want a copy first?</p>
+          <button type="button" className="btn btn-outline" onClick={exportJson}>Export backup first</button>
+        </Sheet>
+      )}
 
       {plan && (
         <Sheet
