@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type CatalogItem, type ContentType, type DiaryEntry, type WatchedOn } from '../domain/types';
@@ -9,11 +9,14 @@ import { KimchiRatingInput } from '../components/KimchiRatingInput';
 import { ServicePicker } from '../components/ServicePicker';
 import { GENRES, QUICK_GENRES } from '../taxonomy/genres';
 import { MOODS_AND_THEMES, QUICK_MOODS } from '../taxonomy/moods';
+import { tagLabel } from '../taxonomy/labels';
+import { serviceLabel } from '../taxonomy/services';
 import { DuplicateEntryError } from '../storage/repo';
 import { newId } from '../domain/backup';
 import { Sheet } from '../components/Sheet';
 import { formatScoreOutOf10 } from '../domain/rating';
 import { goBack } from '../lib/nav';
+import { IconBack, IconChevronRight, IconClose, IconDrama, IconMovie, IconShow, IconYoutube } from '../components/Icons';
 
 interface Draft {
   contentType: ContentType;
@@ -59,7 +62,24 @@ export function seasonOptions(item: CatalogItem) {
   return [{ id: `${item.id}#s1`, number: 1, title: `${item.title} (Season 1)`, year: item.year }, ...item.seasons.map((s) => ({ ...s, title: `${s.title}` }))];
 }
 
-/** Single-page add / edit form. Required: content type and title. Everything else is optional. */
+type Step = 'type' | 'title' | 'season' | 'rating' | 'genre' | 'mood' | 'watched' | 'note' | 'privacy' | 'review';
+const CORE: Step[] = ['type', 'title', 'season', 'rating'];
+const EXTRAS: Step[] = ['genre', 'mood', 'watched', 'note', 'privacy'];
+const ORDER: Step[] = ['review', ...CORE, ...EXTRAS];
+
+const TYPE_ICON: Record<ContentType, (p: { className?: string }) => JSX.Element> = {
+  drama: IconDrama,
+  movie: IconMovie,
+  tv_show: IconShow,
+  youtube: IconYoutube,
+};
+
+/**
+ * Add / edit, one question per screen with smooth transitions.
+ * Short path: + Add → type → title → rating → Save. Everything after the rating is optional and skippable.
+ * Editing opens a summary of the entry; each line opens its own screen.
+ * Each screen is a browser history entry, so the phone's Back button goes to the previous screen.
+ */
 export function EntryForm() {
   const { id } = useParams();
   const editing = !!id;
@@ -67,6 +87,7 @@ export function EntryForm() {
   const { entries, saveEntry, settings, updateSettings, toast, ready } = app;
   const { index, error: catalogError } = useCatalog();
   const navigate = useNavigate();
+  const loc = useLocation();
   const existing = editing ? entries.find((e) => e.id === id) : undefined;
 
   const blank = (): Draft => ({
@@ -97,6 +118,42 @@ export function EntryForm() {
   const stableId = useRef(id ?? newId());
   const savedOnce = useRef(false);
 
+  // ---------- step navigation (kept in browser history) ----------
+  const navState = (loc.state ?? {}) as { step?: Step; depth?: number };
+  const home: Step = editing ? 'review' : 'type';
+  const step: Step = navState.step ?? home;
+  const depth = navState.depth ?? 0;
+  const prevStep = useRef<Step>(step);
+  const dir = ORDER.indexOf(step) >= ORDER.indexOf(prevStep.current) ? 'fwd' : 'back';
+  const animClass = prevStep.current === step ? '' : dir === 'fwd' ? ' anim-fwd' : ' anim-back';
+  useEffect(() => {
+    prevStep.current = step;
+  }, [step]);
+
+  const path = loc.pathname + loc.search;
+  const go = (next: Step, opts: { replace?: boolean } = {}) => {
+    // In edit mode a step that leads to another step replaces itself, so Done always returns to the summary.
+    const replace = opts.replace ?? (editing && step !== 'review');
+    navigate(path, { state: { step: next, depth: replace ? depth : depth + 1 }, replace });
+  };
+  const pendingExit = useRef<null | (() => void)>(null);
+  // Leaving the flow: first unwind the step screens, then go where we need to.
+  const exitFlow = (then: () => void) => {
+    if (depth > 0) {
+      pendingExit.current = then;
+      navigate(-depth);
+    } else then();
+  };
+  useEffect(() => {
+    if (pendingExit.current && depth === 0) {
+      const f = pendingExit.current;
+      pendingExit.current = null;
+      f();
+    }
+  }, [loc.key, depth]);
+  const back = () => (depth > 0 ? navigate(-1) : leave());
+  const leave = () => (dirty ? setConfirmLeave(true) : exitFlow(() => goBack(navigate)));
+
   // When editing and the diary finishes loading after first render.
   useEffect(() => {
     if (existing && loadedFor !== existing.id) {
@@ -105,7 +162,7 @@ export function EntryForm() {
     }
   }, [existing, loadedFor]);
 
-  // Keep the Save bar above the on-screen keyboard.
+  // Keep the bottom buttons above the on-screen keyboard.
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return;
@@ -122,6 +179,14 @@ export function EntryForm() {
       document.documentElement.style.setProperty('--kb', '0px');
     };
   }, []);
+
+  // Move focus to the new screen's question for keyboard and screen reader users; scroll to top.
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (step === 'title') return; // the title box takes focus itself
+    panelRef.current?.querySelector<HTMLElement>('.flow-q')?.focus({ preventScroll: true });
+  }, [step]);
 
   const set = (patch: Partial<Draft>) => {
     setD((x) => ({ ...x, ...patch }));
@@ -143,7 +208,7 @@ export function EntryForm() {
     return entries.find((e) => e.id !== stableId.current && e.catalogId === d.catalogId && (e.seasonId ?? null) === (d.seasonId ?? null));
   }, [entries, d.catalogId, d.seasonId]);
 
-  const onPick = ({ item, season }: PickedTitle) => {
+  const applyPick = ({ item, season }: PickedTitle) => {
     setD((x) => ({
       ...x,
       contentType: item.type,
@@ -159,7 +224,15 @@ export function EntryForm() {
     setError(null);
   };
 
-  // "+ Add to my diary" from a Community title: /add?catalog=<id>&season=<id>
+  const onPick = (p: PickedTitle) => {
+    applyPick(p);
+    const dup = entries.some((e) => e.id !== stableId.current && e.catalogId === p.item.id && (e.seasonId ?? null) === (p.season?.id ?? null));
+    if (dup) return; // stay here and show "already in your diary"
+    const hasSeasons = !p.season && seasonOptions(p.item).length > 0;
+    window.setTimeout(() => (hasSeasons ? go('season') : editing ? back() : go('rating')), 160);
+  };
+
+  // "+ Add to my diary" from a Community title: /add?catalog=<id>&season=<id> → straight to the rating.
   const [sp] = useSearchParams();
   const prefilled = useRef(false);
   useEffect(() => {
@@ -170,9 +243,15 @@ export function EntryForm() {
     prefilled.current = true;
     const sid = sp.get('season');
     const opt = sid ? seasonOptions(it).find((o) => o.id === sid) : undefined;
-    onPick({ item: it });
+    applyPick({ item: it });
     if (opt) setD((x) => ({ ...x, seasonId: opt.id, title: opt.title, year: opt.year ?? x.year }));
+    navigate(path, { state: { step: 'rating', depth: 0 }, replace: true });
   }, [index, editing, sp]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A reload in the middle of adding loses the draft: start again at the first question.
+  useEffect(() => {
+    if (!editing && !d.title.trim() && step !== 'type' && step !== 'title' && !sp.get('catalog')) navigate(path, { state: { step: 'type', depth: 0 }, replace: true });
+  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (editing && ready && !existing && !savedOnce.current) {
     return (
@@ -194,7 +273,6 @@ export function EntryForm() {
     if (saving) return;
     if (!d.title.trim()) {
       setError('Please type or choose a title first.');
-      document.getElementById('title-input')?.focus();
       return;
     }
     setSaving(true);
@@ -233,8 +311,8 @@ export function EntryForm() {
       if (!editing && app.home.filters.type !== 'all' && app.home.filters.type !== d.contentType)
         app.setHome({ filters: { ...app.home.filters, type: d.contentType } });
       // Editing returns to the entry it came from; adding returns to Top Ranking.
-      if (editing) goBack(navigate, `/entry/${saved.id}`);
-      else navigate('/', { replace: true });
+      if (editing) exitFlow(() => goBack(navigate, `/entry/${saved.id}`));
+      else exitFlow(() => navigate('/', { replace: true }));
     } catch (e) {
       if (e instanceof DuplicateEntryError) {
         setDupId(e.existingId || null);
@@ -245,42 +323,151 @@ export function EntryForm() {
     }
   };
 
-  const leave = () => (dirty ? setConfirmLeave(true) : goBack(navigate));
+  // ---------- progress ----------
+  const coreSteps = CORE.filter((s) => s !== 'season' || seasons.length > 0);
+  let progress = 0;
+  let progressLabel = '';
+  if (!editing) {
+    if (coreSteps.includes(step)) {
+      const i = coreSteps.indexOf(step);
+      progress = (i + 1) / coreSteps.length;
+      progressLabel = `Step ${i + 1} of ${coreSteps.length}`;
+    } else {
+      const i = EXTRAS.indexOf(step);
+      progress = (i + 1) / EXTRAS.length;
+      progressLabel = `Extra details · ${i + 1} of ${EXTRAS.length}`;
+    }
+  }
 
-  return (
-    <div className="page narrow form-page">
-      <BackBar title={editing ? 'Edit entry' : 'Add to my diary'} onBack={leave} />
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void save();
-        }}
-        noValidate
-      >
-        <fieldset className="field">
-          <legend>Content type</legend>
-          <div className="type-buttons">
-            {CONTENT_TYPES.map((t) => (
+  // ---------- bottom buttons ----------
+  const nextExtra = (s: Step) => EXTRAS[EXTRAS.indexOf(s) + 1];
+  const saveLabel = saving ? 'Saving…' : editing ? 'Save changes' : 'Save';
+  const doneBtn = (
+    <button type="button" className="btn btn-dark" onClick={back}>
+      Done
+    </button>
+  );
+  const saveBtn = (label = saveLabel, cls = 'btn btn-primary btn-save') => (
+    <button type="button" className={cls} disabled={!canSave} aria-disabled={!canSave} onClick={() => void save()}>
+      {label}
+    </button>
+  );
+  const isEmpty = (s: Step) =>
+    s === 'genre' ? !d.genres.length && !d.customGenres.length : s === 'mood' ? !d.moods.length && !d.customMoods.length : s === 'watched' ? !d.watchedOn.length : s === 'note' ? !d.note.trim() : !d.publicReview.trim() && !d.keepPrivate;
+
+  const extrasBar = (s: Step) => {
+    if (editing) return doneBtn;
+    const n = nextExtra(s);
+    if (!n) return saveBtn();
+    return (
+      <>
+        {saveBtn('Save now', 'btn btn-outline btn-save-now')}
+        <button type="button" className="btn btn-primary" onClick={() => go(n)}>
+          {isEmpty(s) ? 'Skip' : 'Next'}
+        </button>
+      </>
+    );
+  };
+
+  // Enter key = the main button on this screen.
+  const primary = () => {
+    if (step === 'title') {
+      if (d.title.trim() && !duplicateOf) editing ? back() : go(seasons.length && !d.seasonId ? 'season' : 'rating');
+    } else if (step === 'type') go('title');
+  };
+
+  // ---------- screens ----------
+  let q = '';
+  let sub: ReactNode = null;
+  let body: ReactNode = null;
+  let bar: ReactNode = null;
+
+  switch (step) {
+    case 'review': {
+      q = 'Edit entry';
+      sub = d.title;
+      const rows: { s: Step; k: string; v: string }[] = [
+        { s: 'type', k: 'Content type', v: CONTENT_TYPE_LABEL[d.contentType] },
+        { s: 'title', k: 'Title', v: d.title + (d.year ? ` (${d.year})` : '') },
+        ...(seasons.length ? [{ s: 'season' as Step, k: 'Which part', v: d.seasonId ? seasons.find((x) => x.id === d.seasonId)?.title ?? d.title : 'Whole series' }] : []),
+        { s: 'rating', k: 'My Kimchi Rating', v: formatScoreOutOf10(d.ratingHalfSteps) },
+        { s: 'genre', k: 'Genre', v: [...d.genres.map(tagLabel), ...d.customGenres].join(', ') },
+        { s: 'mood', k: 'Mood & themes', v: [...d.moods.map(tagLabel), ...d.customMoods].join(', ') },
+        { s: 'watched', k: 'Where did I watch?', v: d.watchedOn.map((w) => serviceLabel(w.id) + (w.detail ? ` (${w.detail})` : '')).join(', ') },
+        { s: 'note', k: 'Private note', v: d.note.trim() },
+        { s: 'privacy', k: 'Public review & privacy', v: [d.publicReview.trim() ? 'Review written' : '', d.keepPrivate ? 'Kept private' : ''].filter(Boolean).join(' · ') },
+      ];
+      body = (
+        <ul className="summary-list">
+          {rows.map((r) => (
+            <li key={r.s}>
+              <button type="button" className="summary-row" onClick={() => go(r.s)}>
+                <span>
+                  <span className="k">{r.k}</span>
+                  <span className={`v${r.v ? '' : ' empty-v'}`}>{r.v || 'Not added'}</span>
+                </span>
+                <span className="go">
+                  Change <IconChevronRight className="chev" />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      );
+      bar = saveBtn();
+      break;
+    }
+    case 'type':
+      q = 'What did you watch?';
+      sub = 'Choose one.';
+      body = (
+        <div className="type-grid" role="group" aria-label="Content type">
+          {CONTENT_TYPES.map((t) => {
+            const Icon = TYPE_ICON[t];
+            const on = d.contentType === t;
+            return (
               <button
                 key={t}
                 type="button"
-                className={`type-btn${d.contentType === t ? ' is-on' : ''}`}
-                aria-pressed={d.contentType === t}
-                onClick={() => set({ contentType: t, ...(d.catalogId && index?.get(d.catalogId)?.type !== t ? { catalogId: null, seasonId: null, manual: !!d.title } : {}) })}
+                className={`type-card${on ? ' is-on' : ''}`}
+                aria-pressed={on}
+                onClick={() => {
+                  set({ contentType: t, ...(d.catalogId && index?.get(d.catalogId)?.type !== t ? { catalogId: null, seasonId: null, manual: !!d.title } : {}) });
+                  window.setTimeout(() => (editing ? back() : go('title')), 220);
+                }}
               >
-                {d.contentType === t && <span aria-hidden="true">✓ </span>}
-                {CONTENT_TYPE_LABEL[t]}
+                <span className="type-ico" aria-hidden="true">
+                  <Icon />
+                </span>
+                <span className="type-name">{CONTENT_TYPE_LABEL[t]}</span>
+                <span className="type-check" aria-hidden="true">
+                  ✓
+                </span>
               </button>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="field">
-          <label htmlFor="title-input">
-            Title <span className="req">(required)</span>
+            );
+          })}
+        </div>
+      );
+      bar = editing ? (
+        doneBtn
+      ) : (
+        <button type="button" className="btn btn-primary" onClick={() => go('title')}>
+          Next
+        </button>
+      );
+      break;
+    case 'title':
+      q = "What's the title?";
+      sub = `Type a few letters, then pick it from the list. Searching ${CONTENT_TYPE_LABEL[d.contentType]}.`;
+      body = (
+        <>
+          <label htmlFor="title-input" className="sr-only">
+            Title (required)
           </label>
           <TitleAutocomplete
             inputId="title-input"
+            inline
+            autoFocus
             index={index}
             catalogError={catalogError}
             type={d.contentType}
@@ -289,7 +476,7 @@ export function EntryForm() {
             onPick={onPick}
             onManual={(title) => set({ title, catalogId: null, seasonId: null, manual: true })}
             inDiary={inDiary}
-            onOpenExisting={(eid) => navigate(`/entry/${eid}`)}
+            onOpenExisting={(eid) => exitFlow(() => navigate(`/entry/${eid}`, { replace: true }))}
           />
           {d.catalogId && item && (
             <p className="picked">
@@ -297,16 +484,9 @@ export function EntryForm() {
               {item.year ? ` (${item.year})` : ''} · {CONTENT_TYPE_LABEL[item.type]}
             </p>
           )}
-          {!d.catalogId && d.title.trim() && (
+          {!d.catalogId && d.title.trim() && (d.manual || !index) && (
             <div className="manual-box">
-              <p className="hint">
-                {d.manual ? 'Added manually. It stays separate from the shared title list.' : 'Not chosen from the list yet. Pick a match above, or keep it as typed.'}
-              </p>
-              {!d.manual && (
-                <button type="button" className="btn" onClick={() => set({ manual: true })}>
-                  Add this title manually
-                </button>
-              )}
+              <p className="hint">{d.manual ? 'Added manually. It stays separate from the shared title list.' : 'Not chosen from the list yet.'}</p>
               <label htmlFor="year-input">Year (optional)</label>
               <input
                 id="year-input"
@@ -315,7 +495,7 @@ export function EntryForm() {
                 value={d.year ?? ''}
                 onChange={(e) => {
                   const v = e.target.value.replace(/\D/g, '').slice(0, 4);
-                  set({ year: v.length === 4 ? Number(v) : v ? Number(v) : null });
+                  set({ year: v ? Number(v) : null });
                 }}
               />
             </div>
@@ -323,36 +503,98 @@ export function EntryForm() {
           {duplicateOf && (
             <div className="notice" role="status">
               <p>“{duplicateOf.title}” is already in your diary.</p>
-              <Link className="btn btn-primary" to={`/entry/${duplicateOf.id}`}>
+              <button type="button" className="btn btn-primary" onClick={() => exitFlow(() => navigate(`/entry/${duplicateOf.id}`, { replace: true }))}>
                 Open it
-              </Link>
+              </button>
             </div>
           )}
+        </>
+      );
+      bar = (
+        <button type="submit" className="btn btn-primary" disabled={!d.title.trim() || !!duplicateOf}>
+          {editing ? 'Done' : 'Next'}
+        </button>
+      );
+      break;
+    case 'season':
+      q = 'Which part did you watch?';
+      sub = 'Each season gets its own Kimchi Rating.';
+      body = item ? (
+        <div className="chips" role="group" aria-label="Which part did you watch?">
+          <button
+            type="button"
+            className={`chip${!d.seasonId ? ' is-on' : ''}`}
+            aria-pressed={!d.seasonId}
+            onClick={() => set({ seasonId: null, title: item.title, year: item.year ?? null })}
+          >
+            <span className="chip-check" aria-hidden="true">{!d.seasonId ? '✓' : ''}</span>
+            Whole series
+          </button>
+          {seasons.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`chip${d.seasonId === s.id ? ' is-on' : ''}`}
+              aria-pressed={d.seasonId === s.id}
+              onClick={() => set({ seasonId: s.id, title: s.title, year: s.year ?? null })}
+            >
+              <span className="chip-check" aria-hidden="true">{d.seasonId === s.id ? '✓' : ''}</span>
+              Season {s.number}
+              {s.year ? ` (${s.year})` : ''}
+            </button>
+          ))}
         </div>
-
-        {seasons.length > 0 && (
-          <fieldset className="field">
-            <legend>Which part did you watch?</legend>
-            <div className="chips">
-              <button type="button" className={`chip${!d.seasonId ? ' is-on' : ''}`} aria-pressed={!d.seasonId} onClick={() => set({ seasonId: null, title: item!.title, year: item!.year ?? null })}>
-                <span className="chip-check" aria-hidden="true">{!d.seasonId ? '✓' : ''}</span>
-                Whole series
-              </button>
-              {seasons.map((s) => (
-                <button key={s.id} type="button" className={`chip${d.seasonId === s.id ? ' is-on' : ''}`} aria-pressed={d.seasonId === s.id} onClick={() => set({ seasonId: s.id, title: s.title, year: s.year ?? null })}>
-                  <span className="chip-check" aria-hidden="true">{d.seasonId === s.id ? '✓' : ''}</span>
-                  Season {s.number}
-                  {s.year ? ` (${s.year})` : ''}
-                </button>
-              ))}
+      ) : null;
+      bar = editing ? (
+        doneBtn
+      ) : (
+        <button type="button" className="btn btn-primary" disabled={!!duplicateOf} onClick={() => go('rating')}>
+          Next
+        </button>
+      );
+      if (duplicateOf)
+        body = (
+          <>
+            {body}
+            <div className="notice" role="status">
+              <p>“{duplicateOf.title}” is already in your diary.</p>
             </div>
-            <p className="hint">Each season gets its own Kimchi Rating.</p>
-          </fieldset>
-        )}
-
+          </>
+        );
+      break;
+    case 'rating':
+      q = 'How many kimchis?';
+      sub = (
+        <>
+          for <strong>{d.title || 'this title'}</strong>
+        </>
+      );
+      body = (
+        <>
+          <h2 id="rating-label" className="sr-only">
+            My Kimchi Rating
+          </h2>
+          <KimchiRatingInput labelId="rating-label" value={d.ratingHalfSteps} onChange={(ratingHalfSteps) => set({ ratingHalfSteps })} />
+        </>
+      );
+      bar = editing ? (
+        doneBtn
+      ) : (
+        <>
+          <button type="button" className="btn btn-outline" onClick={() => go('genre')}>
+            Add details
+          </button>
+          {saveBtn()}
+        </>
+      );
+      break;
+    case 'genre':
+      q = 'What genre is it?';
+      sub = 'Pick any that fit. You can skip this.';
+      body = (
         <TagPicker
           legend="Genre"
-          hint="Pick any that fit."
+          legendHidden
           tags={GENRES}
           quick={QUICK_GENRES[d.contentType]}
           selected={d.genres}
@@ -362,10 +604,16 @@ export function EntryForm() {
           moreLabel="More genres"
           searchLabel="Search genres"
         />
-
+      );
+      bar = extrasBar('genre');
+      break;
+    case 'mood':
+      q = 'How did it feel?';
+      sub = 'Pick any moods or themes that fit. You can skip this.';
+      body = (
         <TagPicker
           legend="Mood & themes"
-          hint="How did it feel? Pick any that fit."
+          legendHidden
           tags={MOODS_AND_THEMES}
           quick={QUICK_MOODS}
           selected={d.moods}
@@ -375,52 +623,102 @@ export function EntryForm() {
           moreLabel="More moods & themes"
           searchLabel="Search moods (try “fun”)"
         />
-
-        <div className="field">
-          <h2 id="rating-label" className="field-title">
-            My Kimchi Rating
-          </h2>
-          <KimchiRatingInput labelId="rating-label" value={d.ratingHalfSteps} onChange={(ratingHalfSteps) => set({ ratingHalfSteps })} />
-        </div>
-
-        <ServicePicker value={d.watchedOn} onChange={(watchedOn) => set({ watchedOn })} usage={settings.serviceUse} />
-
-        <div className="field">
-          <label htmlFor="note">What did you think? (optional)</label>
-          <textarea id="note" rows={4} maxLength={5000} value={d.note} onChange={(e) => set({ note: e.target.value })} />
-          <p className="hint">🔒 Private note. Only you can see it. It is never shared.</p>
-        </div>
-
-        <details className="field" open={!!d.publicReview || undefined}>
-          <summary>Public review and privacy (optional)</summary>
+      );
+      bar = extrasBar('mood');
+      break;
+    case 'watched':
+      q = 'Where did you watch it?';
+      sub = 'Pick all that apply. This is your own history only.';
+      body = <ServicePicker bare value={d.watchedOn} onChange={(watchedOn) => set({ watchedOn })} usage={settings.serviceUse} />;
+      bar = extrasBar('watched');
+      break;
+    case 'note':
+      q = 'What did you think?';
+      sub = '🔒 A private note. Only you can see it. It is never shared.';
+      body = (
+        <>
+          <label htmlFor="note" className="sr-only">
+            What did you think? (optional, private)
+          </label>
+          <textarea id="note" rows={6} maxLength={5000} value={d.note} onChange={(e) => set({ note: e.target.value })} placeholder="Write as much or as little as you like" />
+        </>
+      );
+      bar = extrasBar('note');
+      break;
+    case 'privacy':
+      q = 'Share a public review?';
+      sub = 'Optional. It shows on your shared ranking only if you turn on “My public reviews” in Share my ranking.';
+      body = (
+        <>
           <label htmlFor="review">Public review</label>
-          <textarea id="review" rows={3} maxLength={2000} value={d.publicReview} onChange={(e) => set({ publicReview: e.target.value })} />
-          <p className="hint">Shown on your shared ranking only if you turn on “My public reviews” in Share my ranking.</p>
+          <textarea id="review" rows={4} maxLength={2000} value={d.publicReview} onChange={(e) => set({ publicReview: e.target.value })} />
           <label className="check">
             <input type="checkbox" checked={d.keepPrivate} onChange={(e) => set({ keepPrivate: e.target.checked })} />
             Keep this title private (never shared, not in Community Ranking)
           </label>
-        </details>
+        </>
+      );
+      bar = extrasBar('privacy');
+      break;
+  }
 
-        {error && (
-          <div className="notice notice-error" role="alert">
-            <p>{error}</p>
-            {dupId && (
-              <Link className="btn" to={`/entry/${dupId}`}>
-                Open the one in my diary
-              </Link>
-            )}
-          </div>
+  const showBack = depth > 0 || step !== home;
+
+  return (
+    <div className="flow">
+      <header className="flow-top">
+        {showBack ? (
+          <button type="button" className="icon-btn" onClick={back}>
+            <IconBack />
+            <span>Back</span>
+          </button>
+        ) : (
+          <span />
         )}
-
-        <div className="save-bar">
-          <button type="button" className="btn btn-quiet" onClick={leave}>
-            Cancel
-          </button>
-          <button type="submit" className="btn btn-primary btn-save" disabled={!canSave} aria-disabled={!canSave}>
-            {saving ? 'Saving…' : editing ? 'Save changes' : 'Save'}
-          </button>
+        <div>
+          {!editing && (
+            <>
+              <div className="flow-progress" aria-hidden="true">
+                <span style={{ width: `${Math.round(progress * 100)}%` }} />
+              </div>
+              <p className="flow-step-count">{progressLabel}</p>
+            </>
+          )}
+          {editing && <p className="flow-step-count">{step === 'review' ? '' : 'Edit entry'}</p>}
         </div>
+        <button type="button" className="icon-btn" onClick={leave} aria-label={editing ? 'Close without saving' : 'Close, back to Top Ranking'}>
+          <IconClose />
+          <span className="lbl">{editing ? 'Cancel' : 'Close'}</span>
+        </button>
+      </header>
+      <h1 className="sr-only">{editing ? 'Edit entry' : 'Add to my diary'}</h1>
+
+      <form
+        className="flow-viewport"
+        onSubmit={(e) => {
+          e.preventDefault();
+          primary();
+        }}
+        noValidate
+      >
+        <div key={step} ref={panelRef} className={`flow-panel${animClass}`}>
+          <h2 className="flow-q" tabIndex={-1}>
+            {q}
+          </h2>
+          {sub && <p className="flow-sub">{sub}</p>}
+          {body}
+          {error && (
+            <div className="notice notice-error" role="alert">
+              <p>{error}</p>
+              {dupId && (
+                <Link className="btn" to={`/entry/${dupId}`}>
+                  Open the one in my diary
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="flow-bar">{bar}</div>
       </form>
 
       {confirmLeave && (
@@ -430,14 +728,15 @@ export function EntryForm() {
           footer={
             <div className="row">
               <button type="button" className="btn" onClick={() => setConfirmLeave(false)} data-autofocus>
-                Keep editing
+                Keep going
               </button>
               <button
                 type="button"
                 className="btn btn-danger"
                 onClick={() => {
                   setConfirmLeave(false);
-                  goBack(navigate);
+                  setDirty(false);
+                  exitFlow(() => goBack(navigate));
                 }}
               >
                 Leave without saving
@@ -445,7 +744,7 @@ export function EntryForm() {
             </div>
           }
         >
-          <p>Your changes on this screen have not been saved.</p>
+          <p>What you entered on these screens has not been saved.</p>
         </Sheet>
       )}
     </div>
@@ -456,8 +755,9 @@ export function BackBar({ title, onBack }: { title: string; onBack?: () => void 
   const navigate = useNavigate();
   return (
     <header className="backbar">
-      <button type="button" className="btn btn-quiet" onClick={onBack ?? (() => goBack(navigate))}>
-        ‹ Back
+      <button type="button" className="icon-btn" onClick={onBack ?? (() => goBack(navigate))}>
+        <IconBack />
+        <span>Back</span>
       </button>
       <h1>{title}</h1>
     </header>

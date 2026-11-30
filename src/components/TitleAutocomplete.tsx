@@ -22,6 +22,9 @@ interface Props {
   inDiary: Map<string, string>;
   onOpenExisting: (entryId: string) => void;
   inputId: string;
+  /** Show results in the page flow (full-screen step) instead of a floating panel. */
+  inline?: boolean;
+  autoFocus?: boolean;
 }
 
 /**
@@ -55,12 +58,13 @@ export function TitleAutocomplete(props: Props) {
   const hidden = sections.reduce((n, s) => n + s.hidden, 0);
 
   useEffect(() => {
+    if (props.inline) return;
     const onDoc = (e: MouseEvent) => {
       if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener('mousedown', onDoc);
     return () => document.removeEventListener('mousedown', onDoc);
-  }, []);
+  }, [props.inline]);
 
   const pick = (h: SearchHit) => {
     const parent = h.item.parentId ? index?.get(h.item.parentId) : undefined;
@@ -86,7 +90,7 @@ export function TitleAutocomplete(props: Props) {
   const showList = open && value.trim().length > 0;
   let n = -1;
   return (
-    <div className="ac" ref={wrap}>
+    <div className={`ac${props.inline ? ' is-inline' : ''}`} ref={wrap}>
       <input
         id={props.inputId}
         type="text"
@@ -99,6 +103,8 @@ export function TitleAutocomplete(props: Props) {
         autoCorrect="off"
         spellCheck={false}
         placeholder="Start typing a title"
+        autoFocus={props.autoFocus}
+        enterKeyHint="search"
         value={value}
         onChange={(e) => {
           props.onChange(e.target.value);

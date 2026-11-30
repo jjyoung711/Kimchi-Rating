@@ -11,6 +11,7 @@ import { BackBar } from './EntryForm';
 import { Sheet } from '../components/Sheet';
 import { WhereToWatch } from './WhereToWatch';
 import { SourceList } from './CatalogInfo';
+import { IconEdit } from '../components/Icons';
 
 export function EntryDetail() {
   const { id } = useParams();
@@ -54,7 +55,7 @@ export function EntryDetail() {
   const moods = [...e.moods.map(tagLabel), ...(e.customMoods ?? [])];
 
   return (
-    <div className="page narrow">
+    <div className="page narrow page-enter">
       <BackBar title="My entry" />
       <article className="detail">
         <p className="kicker">{CONTENT_TYPE_LABEL[e.contentType]}{e.catalogId ? '' : ' · added manually'}</p>
@@ -68,9 +69,12 @@ export function EntryDetail() {
           {e.ratingHalfSteps !== null && <KimchiRow value={e.ratingHalfSteps} />}
         </section>
 
-        <div className="row">
-          <Link to={`/entry/${e.id}/edit`} className="btn btn-primary btn-big">Edit</Link>
-          <button type="button" className="btn btn-danger" onClick={() => setConfirm(true)}>Delete</button>
+        <div className="detail-actions">
+          <Link to={`/entry/${e.id}/edit`} className="btn btn-primary btn-big">
+            <IconEdit className="ico" />
+            Edit
+          </Link>
+          <button type="button" className="btn btn-danger btn-big" onClick={() => setConfirm(true)}>Delete</button>
         </div>
 
         <dl className="facts">

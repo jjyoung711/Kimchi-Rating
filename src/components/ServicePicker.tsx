@@ -10,7 +10,7 @@ export function matchServices(q: string) {
 }
 
 /** "Where did I watch?" — your own viewing history, not a list of where titles are available. */
-export function ServicePicker({ value, onChange, usage }: { value: WatchedOn[]; onChange: (v: WatchedOn[]) => void; usage: Record<string, number> }) {
+export function ServicePicker({ value, onChange, usage, bare }: { value: WatchedOn[]; onChange: (v: WatchedOn[]) => void; usage: Record<string, number>; bare?: boolean }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const searchId = useId();
@@ -37,8 +37,8 @@ export function ServicePicker({ value, onChange, usage }: { value: WatchedOn[]; 
 
   return (
     <fieldset className="tag-picker">
-      <legend>Where did I watch?</legend>
-      <p className="hint">Pick all that apply. This is your own history only.</p>
+      <legend className={bare ? 'sr-only' : undefined}>Where did I watch?</legend>
+      {!bare && <p className="hint">Pick all that apply. This is your own history only.</p>}
       <div className="chips" role="group" aria-label="Where did I watch?">
         {list.map((id) => {
           const s = SERVICE_BY_ID[id];

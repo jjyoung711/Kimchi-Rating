@@ -20,6 +20,8 @@ interface Props {
   onCustomChange?: (tags: string[]) => void;
   moreLabel: string;
   searchLabel: string;
+  /** Keep the legend for screen readers only (the screen already has a big heading). */
+  legendHidden?: boolean;
 }
 
 /**
@@ -27,7 +29,7 @@ interface Props {
  * Selected items always stay visible, even when "More" is closed.
  * Selection is shown with a check mark and text, not colour alone.
  */
-export function TagPicker({ legend, hint, tags, quick, selected, onChange, custom = [], onCustomChange, moreLabel, searchLabel }: Props) {
+export function TagPicker({ legend, hint, tags, quick, selected, onChange, custom = [], onCustomChange, moreLabel, searchLabel, legendHidden }: Props) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const [newTag, setNewTag] = useState('');
@@ -51,7 +53,7 @@ export function TagPicker({ legend, hint, tags, quick, selected, onChange, custo
 
   return (
     <fieldset className="tag-picker">
-      <legend>{legend}</legend>
+      <legend className={legendHidden ? 'sr-only' : undefined}>{legend}</legend>
       {hint && <p className="hint">{hint}</p>}
       <div className="chips" role="group" aria-label={legend}>
         {visible.map((t) => {

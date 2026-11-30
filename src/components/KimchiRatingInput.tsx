@@ -56,10 +56,11 @@ export function KimchiRatingInput({ value, onChange, labelId }: { value: number 
   };
 
   const fills = kimchiFills(value);
+  const last = fills.reduce((acc, f, i) => (f > 0 ? i : acc), -1);
   return (
     <div className="rating-input">
       <div className="rating-readout" aria-hidden="true">
-        {value === null ? <span className="rating-none">Not rated</span> : <><strong>{formatScore(value)}</strong> / 10</>}
+        {value === null ? <span className="rating-none">Not rated yet</span> : <><strong>{formatScore(value)}</strong><span className="of"> / 10</span></>}
       </div>
       <div
         ref={trackRef}
@@ -79,8 +80,8 @@ export function KimchiRatingInput({ value, onChange, labelId }: { value: number 
         data-testid="rating-slider"
       >
         {fills.map((f, i) => (
-          <span className="rating-cell" key={i}>
-            <KimchiIcon size={40} fill={f} />
+          <span className={`rating-cell${i === last ? ' is-last' : ''}`} key={i}>
+            <KimchiIcon size={44} fill={f} />
           </span>
         ))}
       </div>
@@ -100,7 +101,7 @@ export function KimchiRatingInput({ value, onChange, labelId }: { value: number 
           Clear rating
         </button>
       </div>
-      <p className="hint">Tap or slide on the kimchis. 1 kimchi = 1 point. Half a kimchi = 0.5.</p>
+      <p className="hint center">Tap or slide across the kimchis. 1 kimchi = 1 point.</p>
     </div>
   );
 }
@@ -113,7 +114,7 @@ export function ScoreBadge({ value, label }: { value: number | null; label?: str
         <span className="score-none" aria-hidden="true">Not rated</span>
       ) : (
         <>
-          <KimchiIcon size={26} fill={1} />
+          <KimchiIcon size={30} fill={1} />
           <span aria-hidden="true">
             <strong>{formatScore(value)}</strong>
             <span className="score-max"> / 10</span>

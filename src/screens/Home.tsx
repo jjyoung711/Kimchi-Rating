@@ -18,6 +18,7 @@ import { ShareDialog } from './ShareDialog';
 import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
+import { IconChevronDown, IconSearch, IconSettings, IconShare } from '../components/Icons';
 
 const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOODS_AND_THEMES, ...FORMATS, ...WORK_TAGS].map((t) => [t.id, t.label]));
 const label = (id: string) => TAG_LABEL[id] ?? id;
@@ -126,18 +127,19 @@ export function Home() {
   const resultsLine = activeCount > 0 ? `Showing ${shownCount} of ${total}` : `${total} ${total === 1 ? 'title' : 'titles'}`;
 
   return (
-    <div className="page home">
+    <div className="page home page-enter">
       <header className="topbar">
         <Link to="/" className="brand" aria-label="Kimchi Rating, home">
-          <KimchiIcon size={36} />
+          <KimchiIcon size={40} />
           <span>Kimchi Rating</span>
         </Link>
         <div className="topbar-actions">
-          <Link to="/settings" className="btn btn-quiet">
-            Settings
+          <Link to="/settings" className="icon-btn">
+            <IconSettings />
+            <span className="lbl">Settings</span>
           </Link>
           <Link to="/add" className="btn btn-primary btn-add">
-            + Add
+            <span className="plus" aria-hidden="true">+</span> Add
           </Link>
         </div>
       </header>
@@ -160,6 +162,7 @@ export function Home() {
         </div>
 
         <div className="search-box">
+          <IconSearch />
           <label htmlFor="rank-search" className="sr-only">
             {mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
           </label>
@@ -184,7 +187,8 @@ export function Home() {
             </p>
           </div>
           {mode === 'mine' && (
-            <button type="button" className="btn" onClick={() => setSheet('share')}>
+            <button type="button" className="btn btn-outline" onClick={() => setSheet('share')}>
+              <IconShare className="ico" />
               Share my ranking
             </button>
           )}
@@ -202,15 +206,19 @@ export function Home() {
         <div className="filter-row">
           <button type="button" className={`btn${f.genres.length ? ' has-value' : ''}`} onClick={() => setSheet('genre')}>
             Genre{f.genres.length ? ` (${f.genres.length})` : ''}
+            <IconChevronDown className="chev" />
           </button>
           <button type="button" className={`btn${f.moods.length ? ' has-value' : ''}`} onClick={() => setSheet('mood')}>
             Mood{f.moods.length ? ` (${f.moods.length})` : ''}
+            <IconChevronDown className="chev" />
           </button>
           <button type="button" className={`btn${f.minRating !== null ? ' has-value' : ''}`} onClick={() => setSheet('rating')}>
             Kimchi rating{f.minRating !== null ? `: ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
+            <IconChevronDown className="chev" />
           </button>
-          <button type="button" className="btn" onClick={() => setSheet('more')}>
-            Filters
+          <button type="button" className={`btn${f.services.length + f.years.length + f.formats.length + f.workTags.length ? ' has-value' : ''}`} onClick={() => setSheet('more')}>
+            More filters
+            <IconChevronDown className="chev" />
           </button>
         </div>
 
@@ -442,8 +450,9 @@ function MyTable(props: {
   if (!props.anyEntries)
     return (
       <div className="empty">
-        <KimchiIcon size={72} />
+        <KimchiIcon size={104} />
         <h2>Your K-content story starts here.</h2>
+        <p className="subtle">Add a drama, movie, show or channel you watched and give it kimchis.</p>
         <Link to="/add" className="btn btn-primary btn-big">
           Add your first title
         </Link>
@@ -491,7 +500,7 @@ function MyTable(props: {
         return (
           <div className={`rank-row${top}`} role="row" key={e.id}>
             <span role="cell" className="c-rank" aria-label={r?.rank ? `Rank ${r.tied ? 'tied ' : ''}${r.rank}` : 'No rank, not rated'}>
-              {rank}
+              <span className="rank-num">{rank}</span>
             </span>
             <span role="cell" className="c-title">
               <button type="button" className="row-link" onClick={() => props.onOpen(e.id)}>
@@ -573,7 +582,7 @@ function CommunityTable(props: {
             const top = info?.rank && info.rank <= 3 ? ` top-${info.rank}` : '';
             return (
               <div className={`rank-row${top}`} role="row" key={props.keyOf(r)}>
-                <span role="cell" className="c-rank">{formatRank(info)}</span>
+                <span role="cell" className="c-rank"><span className="rank-num">{formatRank(info)}</span></span>
                 <span role="cell" className="c-title">
                   <button type="button" className="row-link" onClick={() => props.onOpen(r)}>
                     <span className="t">{r.title}</span>
@@ -584,7 +593,7 @@ function CommunityTable(props: {
                 </span>
                 <span role="cell" className="c-score">
                   <span className="score-badge" aria-label={`Average ${formatAverage(avg)} out of 10 kimchis from ${r.raters} ${r.raters === 1 ? 'rating' : 'ratings'}`}>
-                    <KimchiIcon size={26} />
+                    <KimchiIcon size={30} />
                     <span aria-hidden="true">
                       <strong>{formatAverage(avg)}</strong>
                       <span className="score-max"> / 10</span>

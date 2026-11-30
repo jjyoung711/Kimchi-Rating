@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { IconClose } from './Icons';
 
 /** Accessible modal sheet (no browser alert/confirm dialogs). Esc and the Close button close it. */
 export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
@@ -35,8 +36,9 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" ref={ref}>
         <div className="sheet-head">
           <h2 id="sheet-title">{title}</h2>
-          <button type="button" className="btn btn-quiet" onClick={onClose}>
-            Close
+          <button type="button" className="icon-btn" onClick={onClose}>
+            <IconClose />
+            <span>Close</span>
           </button>
         </div>
         <div className="sheet-body">{children}</div>
