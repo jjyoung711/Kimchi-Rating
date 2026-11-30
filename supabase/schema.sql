@@ -1,0 +1,360 @@
+-- =====================================================================
+-- Kimchi Rating — Supabase database setup
+-- Run this whole file once in: Supabase Dashboard > SQL Editor > New query > Run.
+-- It is safe to run again: it only creates or replaces objects.
+-- It never deletes user data (no DROP TABLE, no DELETE, no TRUNCATE).
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 1. Tables
+-- ---------------------------------------------------------------------
+
+-- Public profile (nickname + sharing choices). Email is never stored here.
+create table if not exists public.profiles (
+  id uuid primary key references auth.users (id) on delete cascade,
+  nickname text not null default 'K-Fan',
+  share_slug text not null unique
+    default substr(replace(gen_random_uuid()::text, '-', ''), 1, 12),
+  -- Personal ranking link: anyone with the link can read it while this is true.
+  ranking_public boolean not null default false,
+  -- Counting my ratings in Community Ranking (separate from the link).
+  community_opt_in boolean not null default false,
+  -- Extra details shown publicly only if the owner turns them on.
+  share_reviews boolean not null default false,
+  share_genres boolean not null default false,
+  share_moods boolean not null default false,
+  share_services boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint nickname_length check (char_length(btrim(nickname)) between 1 and 40),
+  constraint share_slug_format check (share_slug ~ '^[a-z0-9]{8,32}$')
+);
+
+-- One diary entry per row. Only the owner can read or change it.
+create table if not exists public.entries (
+  id uuid primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  content_type text not null,
+  catalog_id text,              -- shared catalog id; null for manually added titles
+  season_id text,               -- a specific season, kept apart from the whole series
+  title text not null,          -- title snapshot (or the manual title)
+  year integer,
+  genres text[] not null default '{}',
+  custom_genres text[] not null default '{}',
+  moods text[] not null default '{}',
+  custom_moods text[] not null default '{}',
+  rating_half_steps smallint,   -- 0..20 (= 0.0 .. 10.0 kimchis); null = Not rated
+  watched_on jsonb not null default '[]'::jsonb,
+  private_note text not null default '',   -- never returned by any public function
+  public_review text not null default '',  -- shown only if profile.share_reviews
+  keep_private boolean not null default false, -- never shared, never counted
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint content_type_valid check (content_type in ('drama', 'movie', 'tv_show', 'youtube')),
+  constraint rating_range check (rating_half_steps is null or rating_half_steps between 0 and 20),
+  constraint title_length check (char_length(btrim(title)) between 1 and 300),
+  constraint note_length check (char_length(private_note) <= 5000),
+  constraint review_length check (char_length(public_review) <= 2000),
+  constraint year_range check (year is null or year between 1900 and 2100),
+  constraint watched_on_is_array check (jsonb_typeof(watched_on) = 'array')
+);
+
+-- One valid rating per person per catalog title (or per season).
+-- Editing a score updates this row; it never adds a second rater.
+create unique index if not exists entries_one_per_title
+  on public.entries (user_id, catalog_id, coalesce(season_id, ''))
+  where catalog_id is not null;
+
+create index if not exists entries_user_idx on public.entries (user_id);
+create index if not exists entries_catalog_idx on public.entries (catalog_id, season_id)
+  where catalog_id is not null;
+
+-- Optional copy of the public catalog (filled by catalog_seed.sql). Read-only for everyone.
+create table if not exists public.catalog_items (
+  id text primary key,
+  content_type text not null,
+  title text not null,
+  title_ko text,
+  year integer,
+  genres text[] not null default '{}',
+  source_url text,
+  checked_at date
+);
+
+-- ---------------------------------------------------------------------
+-- 2. updated_at bookkeeping and automatic profile creation
+-- ---------------------------------------------------------------------
+create or replace function public.touch_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_touch on public.profiles;
+create trigger profiles_touch before update on public.profiles
+  for each row execute function public.touch_updated_at();
+
+drop trigger if exists entries_touch on public.entries;
+create trigger entries_touch before update on public.entries
+  for each row execute function public.touch_updated_at();
+
+-- Keep user_id fixed: an entry can never be moved to another account.
+create or replace function public.entries_keep_owner()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.user_id is distinct from old.user_id then
+    raise exception 'An entry cannot be moved to another account.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists entries_keep_owner on public.entries;
+create trigger entries_keep_owner before update on public.entries
+  for each row execute function public.entries_keep_owner();
+
+-- New sign-up -> private profile with a neutral nickname (no real name, no email).
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, nickname)
+  values (new.id, 'K-Fan ' || substr(replace(new.id::text, '-', ''), 1, 4))
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------------------------------------------------------------------
+-- 3. Row Level Security: people can only touch their own rows
+-- ---------------------------------------------------------------------
+alter table public.profiles enable row level security;
+alter table public.entries enable row level security;
+alter table public.catalog_items enable row level security;
+
+-- profiles
+drop policy if exists "profiles: owner can read" on public.profiles;
+create policy "profiles: owner can read" on public.profiles
+  for select to authenticated using (id = (select auth.uid()));
+
+drop policy if exists "profiles: owner can create" on public.profiles;
+create policy "profiles: owner can create" on public.profiles
+  for insert to authenticated with check (id = (select auth.uid()));
+
+drop policy if exists "profiles: owner can update" on public.profiles;
+create policy "profiles: owner can update" on public.profiles
+  for update to authenticated
+  using (id = (select auth.uid()))
+  with check (id = (select auth.uid()));
+
+-- entries
+drop policy if exists "entries: owner can read" on public.entries;
+create policy "entries: owner can read" on public.entries
+  for select to authenticated using (user_id = (select auth.uid()));
+
+drop policy if exists "entries: owner can create" on public.entries;
+create policy "entries: owner can create" on public.entries
+  for insert to authenticated with check (user_id = (select auth.uid()));
+
+drop policy if exists "entries: owner can update" on public.entries;
+create policy "entries: owner can update" on public.entries
+  for update to authenticated
+  using (user_id = (select auth.uid()))
+  with check (user_id = (select auth.uid()));
+
+drop policy if exists "entries: owner can delete" on public.entries;
+create policy "entries: owner can delete" on public.entries
+  for delete to authenticated using (user_id = (select auth.uid()));
+
+-- catalog: anyone may read, nobody may write through the API
+drop policy if exists "catalog: anyone can read" on public.catalog_items;
+create policy "catalog: anyone can read" on public.catalog_items
+  for select to anon, authenticated using (true);
+
+-- Table privileges: visitors (anon) get no direct table access at all.
+-- Signed-in users get only the actions their policies allow (no TRUNCATE, no DELETE of profiles).
+revoke all on public.profiles from anon, authenticated;
+revoke all on public.entries from anon, authenticated;
+revoke all on public.catalog_items from anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.entries to authenticated;
+grant select on public.catalog_items to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- 4. Public read-only functions
+-- These run with owner rights but return ONLY shared fields.
+-- They never return email, private_note, keep_private rows, or anything
+-- from people who have not turned sharing on.
+-- ---------------------------------------------------------------------
+
+-- A personal ranking page, opened by its link slug. Returns null when sharing is off.
+create or replace function public.get_public_ranking(p_slug text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'nickname', p.nickname,
+    'slug', p.share_slug,
+    'showsReviews', p.share_reviews,
+    'showsGenres', p.share_genres,
+    'showsMoods', p.share_moods,
+    'showsServices', p.share_services,
+    'entries', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', e.id,
+        'contentType', e.content_type,
+        'catalogId', e.catalog_id,
+        'seasonId', e.season_id,
+        'title', e.title,
+        'year', e.year,
+        'ratingHalfSteps', e.rating_half_steps,
+        'genres', case when p.share_genres then to_jsonb(e.genres) else '[]'::jsonb end,
+        'moods', case when p.share_moods then to_jsonb(e.moods) else '[]'::jsonb end,
+        'watchedOn', case when p.share_services
+          then coalesce((select jsonb_agg(jsonb_build_object('id', w->>'id')) from jsonb_array_elements(e.watched_on) w), '[]'::jsonb)
+          else '[]'::jsonb end,
+        'publicReview', case when p.share_reviews then e.public_review else '' end
+      ) order by e.rating_half_steps desc nulls last, e.title)
+      from public.entries e
+      where e.user_id = p.id and e.keep_private = false
+    ), '[]'::jsonb)
+  )
+  from public.profiles p
+  where p.share_slug = p_slug and p.ranking_public = true;
+$$;
+
+-- Community Ranking: average of shared ratings. Not rated is left out, a real 0 counts.
+-- One row per person per title (unique index above), so editing never adds raters.
+-- Series and individual seasons are separate rows (season_id is part of the key).
+-- Manual titles (catalog_id is null) are never merged into this ranking.
+create or replace function public.get_community_ranking(
+  p_content_type text default null,
+  p_min_raters integer default 1
+)
+returns table (
+  catalog_id text,
+  season_id text,
+  content_type text,
+  title text,
+  year integer,
+  avg_half_steps numeric,
+  raters integer,
+  moods jsonb
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with shared as (
+    select e.catalog_id, coalesce(e.season_id, '') as season_key, e.content_type, e.title, e.year,
+           e.rating_half_steps, e.moods, p.share_moods
+    from public.entries e
+    join public.profiles p on p.id = e.user_id
+    where p.community_opt_in = true
+      and e.keep_private = false
+      and e.catalog_id is not null
+      and e.rating_half_steps is not null
+      and (p_content_type is null or e.content_type = p_content_type)
+  ),
+  grouped as (
+    select
+      catalog_id,
+      season_key,
+      mode() within group (order by content_type) as content_type,
+      mode() within group (order by title) as title,
+      mode() within group (order by year) as year,
+      avg(rating_half_steps)::numeric as avg_half_steps,
+      count(*)::integer as raters
+    from shared
+    group by catalog_id, season_key
+  )
+  select
+    g.catalog_id,
+    nullif(g.season_key, '') as season_id,
+    g.content_type,
+    coalesce(c.title, g.title) as title,
+    coalesce(c.year, g.year) as year,
+    g.avg_half_steps,
+    g.raters,
+    coalesce((
+      -- moods only from people who chose to share moods
+      select jsonb_object_agg(mm.m, mm.n) from (
+        select m, count(*) as n
+        from shared s2, unnest(s2.moods) m
+        where s2.catalog_id = g.catalog_id and s2.season_key = g.season_key and s2.share_moods = true
+        group by m
+      ) mm
+    ), '{}'::jsonb) as moods
+  from grouped g
+  -- a season row uses the season's own catalog entry when there is one
+  left join public.catalog_items c on c.id = coalesce(nullif(g.season_key, ''), g.catalog_id)
+  where g.raters >= greatest(coalesce(p_min_raters, 1), 1)
+  order by g.avg_half_steps desc, 4;
+$$;
+
+-- People who rated a title in Community Ranking AND share their ranking link.
+-- Used to link nicknames to their public ranking pages.
+create or replace function public.get_community_raters(p_catalog_id text, p_season_id text default null)
+returns table (nickname text, slug text, rating_half_steps smallint)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.nickname, p.share_slug, e.rating_half_steps
+  from public.entries e
+  join public.profiles p on p.id = e.user_id
+  where e.catalog_id = p_catalog_id
+    and coalesce(e.season_id, '') = coalesce(p_season_id, '')
+    and e.keep_private = false
+    and e.rating_half_steps is not null
+    and p.community_opt_in = true
+    and p.ranking_public = true
+  order by e.rating_half_steps desc, p.nickname;
+$$;
+
+-- Delete my account and everything in it (entries and profile cascade).
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Please sign in first.';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.get_public_ranking(text) from public;
+revoke all on function public.get_community_ranking(text, integer) from public;
+revoke all on function public.get_community_raters(text, text) from public;
+revoke all on function public.delete_my_account() from public;
+revoke all on function public.handle_new_user() from public, anon, authenticated;
+grant execute on function public.get_public_ranking(text) to anon, authenticated;
+grant execute on function public.get_community_ranking(text, integer) to anon, authenticated;
+grant execute on function public.get_community_raters(text, text) to anon, authenticated;
+grant execute on function public.delete_my_account() to authenticated;
+
+-- Done. Next: (optional) run supabase/catalog_seed.sql to copy catalog titles.

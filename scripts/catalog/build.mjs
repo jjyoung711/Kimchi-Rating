@@ -1,0 +1,329 @@
+#!/usr/bin/env node
+// Catalog pipeline: read raw source files -> normalise -> de-duplicate -> validate -> publish.
+// Re-runnable. Never touches anyone's diary. Item ids are kept stable in catalog/id-map.json
+// so diary entries keep pointing at the same title after a catalog update.
+//
+//   node scripts/catalog/build.mjs
+//
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  CONFIG, ITEMS_DIR, OUT_APP, OUT_CATALOG, OUT_REVIEW, RAW_DIR, ROOT,
+  hasHangul, mapGenres, normalizeTitle, readTsv, slug, writeJson, yearOf,
+} from './lib.mjs';
+
+const RESEARCH_DATE = CONFIG.researchDate;
+const START = CONFIG.scopeStartYear;
+const END = Math.min(CONFIG.scopeEndYear, Number(RESEARCH_DATE.slice(0, 4)));
+const ID_MAP_FILE = path.join(ROOT, 'catalog', 'id-map.json');
+const idMap = fs.existsSync(ID_MAP_FILE) ? JSON.parse(fs.readFileSync(ID_MAP_FILE, 'utf8')) : {};
+
+const review = []; // items that failed a check; never shown in the app catalog
+const candidates = [];
+
+function src(sourceKey, url, supports) {
+  const cfg = CONFIG.sources[sourceKey] ?? {};
+  return { url, checkedAt: cfg.checkedAt ?? RESEARCH_DATE, supports, publisher: cfg.publisher ?? sourceKey };
+}
+
+function cleanTitle(t) {
+  return String(t || '').replace(/\s+/g, ' ').trim();
+}
+
+function add(c, file) {
+  c.title = cleanTitle(c.title);
+  c.file = file;
+  if (!c.title) return review.push({ ...c, reason: 'missing English title' });
+  candidates.push(c);
+}
+
+// ---------- 1. Collect from raw files ----------
+for (const f of fs.readdirSync(RAW_DIR).filter((f) => f.endsWith('.tsv')).sort()) {
+  const full = path.join(RAW_DIR, f);
+  const { source, rows } = readTsv(full);
+  if (!source) continue;
+  let m;
+  if ((m = /^wikipedia-films-(\d{4})\.tsv$/.exec(f))) {
+    const fileYear = Number(m[1]);
+    for (const [title, ko, date, genre] of rows) {
+      const year = yearOf(date) ?? fileYear;
+      add({
+        type: 'movie', title, titleKo: hasHangul(ko) ? ko : undefined, year, releaseDate: date,
+        genres: mapGenres(genre), sources: [src('wikipedia-films', source.url, ['title', 'year', 'type', 'korean_title'])],
+        flags: [
+          ...(hasHangul(ko) ? [] : ['no-korean-title']),
+          ...(year !== fileYear ? ['year-differs-from-list'] : []),
+          ...(/\(/.test(title) ? ['title-has-note'] : []),
+        ],
+      }, f);
+    }
+  } else if ((m = /^wikipedia-tv-(\d{4})\.tsv$/.exec(f))) {
+    const fileYear = Number(m[1]);
+    for (const [kind, title, ko, network, date] of rows) {
+      const year = yearOf(date) ?? fileYear;
+      add({
+        type: kind === 'D' ? 'drama' : kind === 'S' ? 'tv_show' : 'unknown',
+        title, titleKo: hasHangul(ko) ? ko : undefined, year, releaseDate: /^\d{4}/.test(date || '') ? date : undefined,
+        network: network || undefined, genres: [],
+        sources: [src('wikipedia-tv', source.url, kind === 'U' ? ['title', 'year'] : ['title', 'year', 'type'])],
+        flags: [...(kind === 'U' ? ['type-unclear'] : []), ...(date ? [] : ['no-date'])],
+      }, f);
+    }
+  } else if (/^wikipedia-korean-dramas-index/.test(f)) {
+    for (const [title, first, last, network] of rows) {
+      const year = Number(first) || null;
+      const endYear = Number(last) || undefined;
+      if (!year) continue;
+      if (year < START && !(endYear && endYear >= START)) continue; // out of scope
+      add({
+        type: 'drama', title, year, endYear, network: network || undefined, genres: [],
+        sources: [src('wikipedia-korean-dramas-index', source.url, ['title', 'year', 'type'])], flags: [],
+      }, f);
+    }
+  } else if (/^wikipedia-tv-shows-articles/.test(f)) {
+    for (const [url, title, ko, genre, network, first, last, scripted, country] of rows) {
+      if (title === 'FAILED' || !first) continue;
+      if (country && !/korea/i.test(country)) {
+        review.push({ title, reason: `country of origin is "${country}"`, file: f });
+        continue;
+      }
+      const year = yearOf(first);
+      const ongoing = /present/i.test(last || '');
+      const endYear = yearOf(last) ?? undefined;
+      if (!year) continue;
+      if (year < START && !(ongoing || (endYear && endYear >= START))) continue;
+      const coProduction = country && /[;,]/.test(country);
+      add({
+        type: /^yes/i.test(scripted) ? 'drama' : 'tv_show',
+        // Wikipedia article titles carry disambiguation like "(TV program)"; drop it.
+        title: title.replace(/\s*\((?:[^)]*\b(?:TV|television|program|programme|series|show|game show)\b[^)]*)\)\s*$/i, ''),
+        notes: coProduction ? `Co-production (${country}); included because South Korea is a country of origin on the source.` : undefined,
+        titleKo: hasHangul(ko) ? ko : undefined,
+        year, endYear, ongoing, releaseDate: first, network: network || undefined, genres: mapGenres(genre),
+        sources: [src('wikipedia-tv-shows-articles', url, ['title', 'year', 'type', 'korean_title', 'network'])], flags: [],
+      }, f);
+    }
+  } else if (/^wikipedia-youtube-most-subscribed/.test(f)) {
+    const asOf = source.note || '';
+    for (const [name, subsM, lang, category, url] of rows) {
+      const count = Math.round(parseFloat(subsM) * 1_000_000);
+      const latin = (name.match(/[A-Za-z][A-Za-z0-9 .&'-]*/g) || []).join(' ').trim();
+      add({
+        type: 'youtube', title: name,
+        altTitles: hasHangul(name) && latin ? [latin] : [],
+        genres: mapGenres(category),
+        youtube: {
+          channelId: null, url: url || '', origin: 'unclassified',
+          subscribers: Number.isFinite(count) ? { count, asOf: asOf.replace(/^as of /i, ''), source: source.url } : undefined,
+          language: lang, category,
+        },
+        sources: [src('wikipedia-youtube-most-subscribed', source.url, ['channel_name', 'subscribers', 'country'])], flags: [],
+      }, f);
+    }
+  } else if (/^viki-examples/.test(f)) {
+    for (const [url, title, year, country, genres, eps, engsubs, ko] of rows) {
+      if (title === 'FAILED') continue;
+      const s = src('viki-examples', url, ['title', 'year', 'type', 'genres', 'english_subtitles']);
+      add({
+        type: 'drama', title, titleKo: hasHangul(ko) ? ko : undefined, year: Number(year), genres: mapGenres(genres),
+        externalIds: { viki: url.split('/tv/')[1] ?? url }, sources: [s], flags: [],
+        facts: engsubs === 'yes' ? { englishSubtitlesOrOverseas: s } : undefined,
+        preferredTitle: true,
+      }, f);
+    }
+  }
+}
+
+// TMDB raw files from collect-tmdb.mjs (only present after you run it with your own token).
+// TMDB genre ids: 10764 Reality, 10767 Talk, 10763 News -> K-TV Show; 18 Drama, 10766 Soap -> K-Drama.
+const TMDB_GENRE = { 28: 'action', 12: 'adventure', 16: 'animation', 35: 'comedy', 80: 'crime', 99: 'documentary', 18: 'drama', 10751: 'family',
+  14: 'fantasy', 36: 'historical', 27: 'horror', 10402: 'music', 9648: 'mystery', 10749: 'romance', 878: 'sci_fi', 53: 'thriller', 10752: 'war',
+  10759: 'action', 10765: 'fantasy', 10768: 'war', 10764: 'reality', 10767: 'talk_show' };
+for (const f of fs.readdirSync(RAW_DIR).filter((x) => /^tmdb-(movie|tv)-\d{4}\.json$/.test(x)).sort()) {
+  for (const r of JSON.parse(fs.readFileSync(path.join(RAW_DIR, f), 'utf8'))) {
+    const g = r.genreIds ?? [];
+    const type = r.kind === 'movie' ? 'movie' : g.some((x) => [10764, 10767, 10763].includes(x)) ? 'tv_show' : g.some((x) => [18, 10766].includes(x)) ? 'drama' : 'unknown';
+    add({
+      type, title: r.title, titleKo: hasHangul(r.originalTitle) ? r.originalTitle : undefined, year: yearOf(r.date), releaseDate: r.date,
+      genres: [...new Set(g.map((x) => TMDB_GENRE[x]).filter(Boolean))], externalIds: { tmdb: `${r.kind}/${r.tmdbId}` },
+      sources: [{ url: r.source, checkedAt: r.checkedAt, supports: type === 'unknown' ? ['title', 'year'] : ['title', 'year', 'type'], publisher: 'TMDB' }],
+      flags: [...(type === 'unknown' ? ['type-unclear'] : []), ...(hasHangul(r.originalTitle) ? [] : ['no-korean-title'])],
+    }, f);
+  }
+}
+
+// Hand-curated items (catalog/items/*.json), each already in CatalogItem shape with sources.
+if (fs.existsSync(ITEMS_DIR)) {
+  for (const f of fs.readdirSync(ITEMS_DIR).filter((x) => x.endsWith('.json'))) {
+    for (const it of JSON.parse(fs.readFileSync(path.join(ITEMS_DIR, f), 'utf8'))) add({ flags: [], ...it }, f);
+  }
+}
+
+// ---------- 2. Resolve unclear types using another independent source ----------
+const keyOf = (type, title, year) => `${type}|${normalizeTitle(title)}|${year ?? ''}`;
+const known = new Map();
+for (const c of candidates) if (c.type !== 'unknown') known.set(keyOf(c.type, c.title, c.year), c.type);
+for (const c of candidates.filter((x) => x.type === 'unknown')) {
+  const asDrama = known.get(keyOf('drama', c.title, c.year));
+  const asShow = known.get(keyOf('tv_show', c.title, c.year));
+  if (asDrama && !asShow) { c.type = 'drama'; c.flags = c.flags.filter((x) => x !== 'type-unclear'); }
+  else if (asShow && !asDrama) { c.type = 'tv_show'; c.flags = c.flags.filter((x) => x !== 'type-unclear'); }
+}
+
+// ---------- 3. De-duplicate (same type + normalised title + year = same work) ----------
+const merged = new Map();
+for (const c of candidates) {
+  const k = keyOf(c.type, c.title, c.year);
+  const cur = merged.get(k);
+  if (!cur) { merged.set(k, { ...c, files: [c.file], sources: [...c.sources], altTitles: [...(c.altTitles ?? [])] }); continue; }
+  cur.files.push(c.file);
+  for (const s of c.sources) if (!cur.sources.some((x) => x.url === s.url)) cur.sources.push(s);
+  if (c.preferredTitle && c.title !== cur.title) { cur.altTitles.push(cur.title); cur.title = c.title; cur.preferredTitle = true; }
+  else if (c.title !== cur.title && !cur.altTitles.includes(c.title)) cur.altTitles.push(c.title);
+  for (const a of c.altTitles ?? []) if (!cur.altTitles.includes(a) && a !== cur.title) cur.altTitles.push(a);
+  cur.titleKo ??= c.titleKo;
+  cur.network ??= c.network;
+  cur.releaseDate ??= c.releaseDate;
+  cur.endYear = Math.max(cur.endYear ?? 0, c.endYear ?? 0) || undefined;
+  cur.ongoing = cur.ongoing || c.ongoing;
+  if (!cur.genres.length) cur.genres = c.genres;
+  cur.externalIds = { ...(cur.externalIds ?? {}), ...(c.externalIds ?? {}) };
+  cur.facts = { ...(cur.facts ?? {}), ...(c.facts ?? {}) };
+  cur.youtube ??= c.youtube;
+  // a second independent listing clears "type unclear"
+  cur.flags = cur.flags.filter((f) => c.flags.includes(f));
+}
+
+// ---------- 4. Cross-year conflicts: the same work listed with two different first years ----------
+const byTitle = new Map();
+for (const it of merged.values()) {
+  const k = `${it.type}|${normalizeTitle(it.title)}`;
+  if (!byTitle.has(k)) byTitle.set(k, []);
+  byTitle.get(k).push(it);
+}
+for (const group of byTitle.values()) {
+  if (group.length < 2) continue;
+  for (let i = 0; i < group.length; i++) {
+    for (let j = i + 1; j < group.length; j++) {
+      const a = group[i], b = group[j];
+      const sameKo = a.titleKo && a.titleKo === b.titleKo;
+      const sameNetwork = a.network && b.network && a.network.split(/[ /]/)[0] === b.network.split(/[ /]/)[0];
+      if (!(sameKo || sameNetwork)) continue; // different works that share a title (remakes, etc.)
+      const sa = new Set(a.files).size, sb = new Set(b.files).size;
+      if (sa === sb) { a.conflict = b.conflict = true; }
+      else (sa < sb ? a : b).conflict = true;
+    }
+  }
+}
+
+// ---------- 5. Validate ----------
+const published = [];
+for (const it of merged.values()) {
+  const reasons = [];
+  if (!['drama', 'movie', 'tv_show', 'youtube'].includes(it.type)) reasons.push('content type not confirmed by a source');
+  if (it.type !== 'youtube') {
+    if (!it.year) reasons.push('year not confirmed');
+    else if (it.year > END) reasons.push('outside collection range');
+    else if (it.year < START && !(it.ongoing || (it.endYear ?? 0) >= START)) reasons.push('before 2010 and not airing in 2010+');
+  }
+  if (it.releaseDate && /^\d{4}-\d{2}-\d{2}$/.test(it.releaseDate) && it.releaseDate > RESEARCH_DATE) reasons.push('release date is after the research date');
+  if (!it.sources.length || it.sources.some((s) => !s.url || !s.checkedAt)) reasons.push('missing source URL or check date');
+  if (it.conflict) reasons.push('same work listed with different years; needs manual check');
+  if (it.flags.includes('no-korean-title')) reasons.push('no Korean title on the source; Korean production not confirmed');
+  if (it.flags.includes('title-has-note')) reasons.push('title contains an editorial note');
+  if (it.flags.includes('type-unclear')) reasons.push('content type not confirmed by a source');
+  if (reasons.length) { review.push({ title: it.title, year: it.year, type: it.type, reason: [...new Set(reasons)].join('; '), sources: it.sources.map((s) => s.url) }); continue; }
+  published.push(it);
+}
+
+// ---------- 6. Stable ids + season links ----------
+const PREFIX = { drama: 'kd', movie: 'km', tv_show: 'ks', youtube: 'ky' };
+const usedIds = new Set(Object.values(idMap));
+for (const it of published) {
+  const k = keyOf(it.type, it.title, it.year);
+  let id = idMap[k];
+  if (!id) {
+    const base = `${PREFIX[it.type]}-${slug(it.title)}${it.year ? '-' + it.year : ''}`;
+    id = base;
+    for (let n = 2; usedIds.has(id); n++) id = `${base}-${n}`;
+    idMap[k] = id;
+    usedIds.add(id);
+  }
+  it.id = id;
+}
+const byNorm = new Map();
+for (const it of published) if (it.type === 'drama' || it.type === 'tv_show') {
+  const k = `${it.type}|${normalizeTitle(it.title)}`;
+  if (!byNorm.has(k)) byNorm.set(k, []);
+  byNorm.get(k).push(it);
+}
+for (const it of published) {
+  if (it.type !== 'drama' && it.type !== 'tv_show') continue;
+  const m = /^(.*\S)\s+(?:season\s+)?(\d{1,2})$/i.exec(it.title);
+  if (!m || Number(m[2]) < 2) continue;
+  const parents = (byNorm.get(`${it.type}|${normalizeTitle(m[1])}`) ?? []).filter((p) => (p.year ?? 0) <= (it.year ?? 0));
+  if (parents.length !== 1) continue;
+  const parent = parents[0];
+  parent.seasons ??= [];
+  parent.seasons.push({ id: it.id, number: Number(m[2]), title: it.title, year: it.year });
+  it.parentId = parent.id;
+}
+
+// ---------- 7. Publish ----------
+const out = published
+  .map((it) => {
+    const englishTitleSource = it.sources.find((s) => s.supports.includes('title') || s.supports.includes('channel_name'));
+    const item = {
+      id: it.id, type: it.type, title: it.title,
+      ...(it.titleKo ? { titleKo: it.titleKo } : {}),
+      ...(it.altTitles?.length ? { altTitles: [...new Set(it.altTitles)].filter((a) => a !== it.title) } : {}),
+      ...(it.year ? { year: it.year } : {}),
+      ...(it.endYear && it.endYear !== it.year ? { endYear: it.endYear } : {}),
+      ...(it.ongoing ? { ongoing: true } : {}),
+      ...(it.releaseDate ? { releaseDate: it.releaseDate } : {}),
+      ...(it.network ? { network: it.network } : {}),
+      ...(it.notes ? { notes: it.notes } : {}),
+      genres: it.genres ?? [],
+      ...(it.seasons ? { seasons: it.seasons.sort((a, b) => a.number - b.number) } : {}),
+      ...(it.parentId ? { parentId: it.parentId } : {}),
+      ...(it.externalIds && Object.keys(it.externalIds).length ? { externalIds: it.externalIds } : {}),
+      ...(it.youtube ? { youtube: it.youtube } : {}),
+      facts: { englishTitle: englishTitleSource, ...(it.facts ?? {}) },
+      sources: it.sources,
+      verification: 'source-listed',
+    };
+    if (!item.altTitles?.length) delete item.altTitles;
+    return item;
+  })
+  .sort((a, b) => a.type.localeCompare(b.type) || a.title.localeCompare(b.title) || (a.year ?? 0) - (b.year ?? 0));
+
+writeJson(ID_MAP_FILE, Object.fromEntries(Object.entries(idMap).sort()));
+writeJson(OUT_CATALOG, { generatedAt: RESEARCH_DATE, scope: `${START}-${END}`, count: out.length, items: out });
+writeJson(OUT_REVIEW, { count: review.length, items: review });
+// App copy: smaller (no per-source "supports" lists), loaded lazily and cached offline.
+fs.mkdirSync(path.dirname(OUT_APP), { recursive: true });
+fs.writeFileSync(OUT_APP, JSON.stringify({ version: RESEARCH_DATE, items: out }));
+console.log(`catalog: ${out.length} published, ${review.length} in review queue`);
+
+// ---- "Where can I watch?" data (separate from the catalog) ----
+// Each file in catalog/availability/ is a JSON array of rows:
+// { catalogId, country, serviceId, offer, link?, source, sourceUrl, checkedAt, englishSubtitles? }
+const AVAIL_DIR = path.join(ROOT, 'catalog', 'availability');
+const OFFERS = new Set(['subscription', 'free', 'free_with_ads', 'rent', 'buy']);
+const ids = new Set(out.map((i) => i.id));
+const avail = [];
+let availRejected = 0;
+if (fs.existsSync(AVAIL_DIR)) {
+  for (const f of fs.readdirSync(AVAIL_DIR).filter((x) => x.endsWith('.json')).sort()) {
+    for (const r of JSON.parse(fs.readFileSync(path.join(AVAIL_DIR, f), 'utf8'))) {
+      const ok =
+        ids.has(r.catalogId) && /^[A-Z]{2}$/.test(r.country ?? '') && r.serviceId && OFFERS.has(r.offer) &&
+        /^https:\/\//.test(r.sourceUrl ?? '') && /^\d{4}-\d{2}-\d{2}$/.test(r.checkedAt ?? '') && r.checkedAt <= RESEARCH_DATE &&
+        (!r.link || /^https:\/\//.test(r.link));
+      if (ok) avail.push(r);
+      else availRejected++;
+    }
+  }
+}
+fs.writeFileSync(path.join(path.dirname(OUT_APP), 'availability.json'), JSON.stringify({ version: RESEARCH_DATE, items: avail }));
+console.log(`availability: ${avail.length} rows${availRejected ? `, ${availRejected} rejected (missing source, date or catalog id)` : ''}`);

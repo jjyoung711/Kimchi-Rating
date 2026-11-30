@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { Home } from './screens/Home';
+import { EntryForm } from './screens/EntryForm';
+import { EntryDetail } from './screens/EntryDetail';
+import { Settings } from './screens/Settings';
+import { About } from './screens/About';
+import { Privacy, Terms } from './screens/Legal';
+import { AuthCallback } from './screens/AuthCallback';
+import { PublicRanking } from './screens/PublicRanking';
+import { CommunityDetail } from './screens/CommunityDetail';
+import { Splash } from './screens/Splash';
+import { Toasts } from './components/Toasts';
+import { useApp } from './state/AppContext';
+import { loadCatalog } from './state/catalog';
+
+const SPLASH_MS = 1100;
+
+export function App() {
+  const loc = useLocation();
+  // The splash shows once when the app opens on the home screen, never on in-app navigation,
+  // and never for shared links or the sign-in return page.
+  const [splash, setSplash] = useState(() => loc.pathname === '/');
+  const { online } = useApp();
+
+  useEffect(() => {
+    void loadCatalog().catch(() => undefined);
+    if (!splash) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const t = window.setTimeout(() => setSplash(false), reduce ? 600 : SPLASH_MS);
+    return () => window.clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const h1 = document.querySelector('h1');
+    if (loc.pathname !== '/') window.scrollTo(0, 0);
+    document.title = h1?.textContent ? `${h1.textContent} · Kimchi Rating` : 'Kimchi Rating';
+  }, [loc.pathname]);
+
+  if (splash) return <Splash />;
+  return (
+    <>
+      {!online && <div className="offline-bar" role="status">You are offline. Your diary still works on this device.</div>}
+      <div id="app-body">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/add" element={<EntryForm />} />
+          <Route path="/entry/:id" element={<EntryDetail />} />
+          <Route path="/entry/:id/edit" element={<EntryForm key="edit" />} />
+          <Route path="/community/:catalogId" element={<CommunityDetail />} />
+          <Route path="/r/:slug" element={<PublicRanking />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/auth/callback" element={<AuthCallback />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+      <Toasts />
+    </>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="page narrow empty">
+      <h1>Page not found</h1>
+      <a className="btn btn-primary" href="/">Go to Top Ranking</a>
+    </div>
+  );
+}

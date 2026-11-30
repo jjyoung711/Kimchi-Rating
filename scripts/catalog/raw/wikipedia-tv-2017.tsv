@@ -1,0 +1,10 @@
+SOURCE	https://en.wikipedia.org/wiki/2017_in_South_Korean_television	7
+U		Tooniverse	2017-07-20
+U	The Package	더 패키지	JTBC	2017-10-13
+U	Andante		KBS1	2017-09-24
+U	Argon		tvN	2017-09-04
+U	Avengers Social Club		tvN	2017-10-11
+U	Criminal Minds		tvN	2017-07-26
+U	The Haunted House: Birth of the Ghost Ball X		Tooniverse	2017-11-09
+
+Caveats (not part of the TSV): The fetched page text was short (about 1,789 characters) and its section headings did not come through, so KIND is U for every row because the page does not state genre. The rows are the only 2017 premieres the extracted text shows. Those are the Launches table and the First Aired tables. The rest of the article may have been dropped in extraction, so this list may be incomplete. Korean titles are not on the page. The Criminal Minds row uses tvN from the premiere table. The end-date table lists JTBC for it, which conflicts. The Haunted House row is a launch with a July 20 date and no year on the page, and the year 2017 comes from the article title.

@@ -1,0 +1,136 @@
+import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { KimchiIcon } from './KimchiIcon';
+import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS } from '../domain/rating';
+
+/**
+ * 0–10 kimchi rating in 0.5 steps. One kimchi = 1 point, half a kimchi = 0.5.
+ * One wide slider (tap or drag anywhere on it), big −0.5 / +0.5 buttons,
+ * keyboard arrows, and "Clear rating". Starts as "Not rated" (null).
+ */
+export function KimchiRatingInput({ value, onChange, labelId }: { value: number | null; onChange: (v: number | null) => void; labelId: string }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+
+  const fromPointer = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    // Each kimchi is 1/10 of the width; left half of a kimchi = .5, right half = full.
+    onChange(clampHalfSteps(Math.ceil(ratio * MAX_HALF_STEPS - 0.15)));
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    dragging.current = true;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    fromPointer(e.clientX);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragging.current) fromPointer(e.clientX);
+  };
+  const onPointerUp = () => {
+    dragging.current = false;
+  };
+
+  const step = (delta: number) => {
+    if (value === null) onChange(delta > 0 ? clampHalfSteps(delta) : 0);
+    else onChange(clampHalfSteps(value + delta));
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, () => void> = {
+      ArrowRight: () => step(1),
+      ArrowUp: () => step(1),
+      ArrowLeft: () => step(-1),
+      ArrowDown: () => step(-1),
+      PageUp: () => step(2),
+      PageDown: () => step(-2),
+      Home: () => onChange(0),
+      End: () => onChange(MAX_HALF_STEPS),
+    };
+    const fn = keys[e.key];
+    if (fn) {
+      e.preventDefault();
+      fn();
+    }
+  };
+
+  const fills = kimchiFills(value);
+  return (
+    <div className="rating-input">
+      <div className="rating-readout" aria-hidden="true">
+        {value === null ? <span className="rating-none">Not rated</span> : <><strong>{formatScore(value)}</strong> / 10</>}
+      </div>
+      <div
+        ref={trackRef}
+        className={`rating-track${value === null ? ' is-unrated' : ''}`}
+        role="slider"
+        tabIndex={0}
+        aria-labelledby={labelId}
+        aria-valuemin={0}
+        aria-valuemax={10}
+        aria-valuenow={value === null ? undefined : value / 2}
+        aria-valuetext={ariaScore(value)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onKeyDown={onKeyDown}
+        data-testid="rating-slider"
+      >
+        {fills.map((f, i) => (
+          <span className="rating-cell" key={i}>
+            <KimchiIcon size={40} fill={f} />
+          </span>
+        ))}
+      </div>
+      <div className="rating-scale" aria-hidden="true">
+        <span>0</span>
+        <span>5</span>
+        <span>10</span>
+      </div>
+      <div className="rating-buttons">
+        <button type="button" className="btn btn-big" onClick={() => step(-1)} disabled={value === 0} aria-label="Minus half a kimchi">
+          − 0.5
+        </button>
+        <button type="button" className="btn btn-big" onClick={() => step(1)} disabled={value === MAX_HALF_STEPS} aria-label="Plus half a kimchi">
+          + 0.5
+        </button>
+        <button type="button" className="btn btn-quiet" onClick={() => onChange(null)} disabled={value === null}>
+          Clear rating
+        </button>
+      </div>
+      <p className="hint">Tap or slide on the kimchis. 1 kimchi = 1 point. Half a kimchi = 0.5.</p>
+    </div>
+  );
+}
+
+/** Compact score for lists: one kimchi + "9.5 / 10". */
+export function ScoreBadge({ value, label }: { value: number | null; label?: string }) {
+  return (
+    <span className="score-badge" aria-label={label ?? ariaScore(value)}>
+      {value === null ? (
+        <span className="score-none" aria-hidden="true">Not rated</span>
+      ) : (
+        <>
+          <KimchiIcon size={26} fill={1} />
+          <span aria-hidden="true">
+            <strong>{formatScore(value)}</strong>
+            <span className="score-max"> / 10</span>
+          </span>
+        </>
+      )}
+    </span>
+  );
+}
+
+/** Read-only row of ten kimchis (detail screen). */
+export function KimchiRow({ value }: { value: number | null }) {
+  return (
+    <span className="kimchi-row" role="img" aria-label={ariaScore(value)}>
+      {kimchiFills(value).map((f, i) => (
+        <KimchiIcon key={i} size={28} fill={f} />
+      ))}
+    </span>
+  );
+}

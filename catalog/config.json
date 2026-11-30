@@ -1,0 +1,41 @@
+{
+  "scopeStartYear": 2010,
+  "scopeEndYear": 2026,
+  "researchDate": "2026-11-30",
+  "cutoffNote": "Collection end date is the earlier of 2026-12-31 and the research date. Nothing released after the research date is included.",
+  "sources": {
+    "wikipedia-films": {
+      "publisher": "Wikipedia",
+      "type": "movie",
+      "checkedAt": "2026-11-30",
+      "license": "Text CC BY-SA 4.0. Titles and dates are facts; attribution given on the About / Data sources page."
+    },
+    "wikipedia-tv": {
+      "publisher": "Wikipedia",
+      "checkedAt": "2026-11-30",
+      "license": "Text CC BY-SA 4.0."
+    },
+    "wikipedia-korean-dramas-index": {
+      "publisher": "Wikipedia",
+      "type": "drama",
+      "checkedAt": "2026-11-30",
+      "license": "Text CC BY-SA 4.0."
+    },
+    "wikipedia-tv-shows-articles": {
+      "publisher": "Wikipedia",
+      "checkedAt": "2026-11-30",
+      "license": "Text CC BY-SA 4.0."
+    },
+    "wikipedia-youtube-most-subscribed": {
+      "publisher": "Wikipedia",
+      "type": "youtube",
+      "checkedAt": "2026-11-30",
+      "license": "Text CC BY-SA 4.0."
+    },
+    "viki-examples": {
+      "publisher": "Rakuten Viki",
+      "checkedAt": "2026-11-30",
+      "license": "Facts only (title, year, genres, subtitle languages). No images or descriptions copied."
+    }
+  }
+}
