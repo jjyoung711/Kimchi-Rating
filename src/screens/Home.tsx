@@ -19,6 +19,7 @@ import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
 import { ScrollRow } from '../components/ScrollRow';
+import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
 import { IconChevronDown, IconSearch, IconSettings, IconShare } from '../components/Icons';
 
 const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOODS_AND_THEMES, ...FORMATS, ...WORK_TAGS].map((t) => [t.id, t.label]));
@@ -26,7 +27,7 @@ const label = (id: string) => TAG_LABEL[id] ?? id;
 
 const PAGE = 60;
 
-type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'share';
+type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'share' | 'install';
 
 export function Home() {
   const app = useApp();
@@ -36,6 +37,10 @@ export function Home() {
   const f = home.filters;
   const mode = home.mode;
   const [sheet, setSheet] = useState<Sheets>(null);
+  // First visit in a browser: offer once to put the app on the home screen.
+  useEffect(() => {
+    if (!isStandalone() && !installOfferSeen()) setSheet('install');
+  }, []);
   const community = useCommunity(mode === 'community');
   const setFilters = (patch: Partial<FilterState>) => setHome({ filters: { ...f, ...patch }, shown: PAGE });
 
@@ -379,6 +384,46 @@ export function Home() {
         </Sheet>
       )}
       {sheet === 'share' && <ShareDialog onClose={() => setSheet(null)} />}
+      {sheet === 'install' && (
+        <Sheet
+          title="Put it on your phone?"
+          onClose={() => {
+            markInstallOfferSeen();
+            setSheet(null);
+          }}
+          footer={
+            <div className="row">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  markInstallOfferSeen();
+                  setSheet(null);
+                }}
+              >
+                Not now
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                data-autofocus
+                onClick={() => {
+                  markInstallOfferSeen();
+                  setSheet(null);
+                  navigate('/install');
+                }}
+              >
+                Show me how
+              </button>
+            </div>
+          }
+        >
+          <div className="install-offer">
+            <KimchiIcon size={96} />
+            <p>Open Kimchi Rating from your home screen, like any app.</p>
+          </div>
+        </Sheet>
+      )}
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { AuthCallback } from './screens/AuthCallback';
 import { PublicRanking } from './screens/PublicRanking';
 import { CommunityDetail } from './screens/CommunityDetail';
 import { Splash } from './screens/Splash';
+import { InstallGuide } from './screens/InstallGuide';
 import { Toasts } from './components/Toasts';
 import { useApp } from './state/AppContext';
 import { loadCatalog } from './state/catalog';
@@ -51,6 +52,7 @@ export function App() {
           <Route path="/r/:slug" element={<PublicRanking />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/about" element={<About />} />
+          <Route path="/install" element={<InstallGuide />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/auth/callback" element={<AuthCallback />} />

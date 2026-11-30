@@ -128,6 +128,11 @@ export function Settings() {
         )}
       </section>
 
+      <section className="card" aria-labelledby="in-h">
+        <h2 id="in-h">Put the app on your phone</h2>
+        <Link to="/install" className="btn btn-primary">How to install</Link>
+      </section>
+
       <section className="card" aria-labelledby="bk-h">
         <h2 id="bk-h">Backup</h2>
         <div className="row">

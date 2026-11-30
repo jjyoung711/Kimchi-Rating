@@ -16,6 +16,33 @@ const check = (name, ok, extra = '') => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: Number(process.env.DSF || 1), hasTouch: true });
   const page = await ctx.newPage();
+  // First visit shows the install offer once; check it, then continue.
+  await page.goto(B + '/');
+  await page.waitForSelector('.sheet:has-text("Put it on your phone?")', { timeout: 5000 });
+  check('install offer on first visit', true);
+  await page.click('.sheet button:has-text("Show me how")');
+  await page.waitForSelector('text=Which phone do you have?');
+  await page.click('.phone-choice button:has-text("iPhone")');
+  for (let k = 0; k < 4; k++) {
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `${SHOTS}/install-ios-${k + 1}.png` });
+    await page.click('.flow-bar button');
+  }
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: `${SHOTS}/install-ios-5.png` });
+  await page.click('.flow-bar button:has-text("Done")');
+  await page.goto(B + '/install');
+  await page.waitForSelector('text=Which phone do you have?');
+  await page.screenshot({ path: `${SHOTS}/install-choose.png` });
+  await page.click('.phone-choice button:has-text("Other phones")');
+  for (let k = 0; k < 3; k++) {
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `${SHOTS}/install-android-${k + 1}.png` });
+    await page.click('.flow-bar button');
+  }
+  await page.goto(B + '/');
+  await page.waitForTimeout(1500);
+  check('install offer only once', (await page.locator('.sheet').count()) === 0);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
