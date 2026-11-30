@@ -10,17 +10,9 @@ import { ShareDialog } from './ShareDialog';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 import type { DiaryEntry } from '../domain/types';
 
-const SYNC_TEXT = {
-  'local-only': 'Saved on this device only.',
-  synced: 'Saved online in your account.',
-  pending: 'Some changes are saved on this device and waiting to go online (Pending sync).',
-  offline: 'You are offline. Changes are saved on this device and will go online later.',
-  error: 'Could not reach the online save right now. Your changes are kept on this device.',
-} as const;
-
 export function Settings() {
   const app = useApp();
-  const { user, profile, entries, settings, updateSettings, syncStatus, syncNow, signInWithGoogle, signOut, toast, saveEntry, online, deleteAllEntries } = app;
+  const { user, profile, entries, settings, updateSettings, syncNow, signInWithGoogle, signOut, toast, saveEntry, online, deleteAllEntries } = app;
   const [resetOpen, setResetOpen] = useState(false);
   const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -105,13 +97,12 @@ export function Settings() {
       <section className="card" aria-labelledby="acc-h">
         <h2 id="acc-h">Account</h2>
         {!supabaseConfigured ? (
-          <p>Online accounts are not set up for this copy of the app. Your diary is saved on this device.</p>
+          <p className="subtle">Saved on this device.</p>
         ) : user ? (
           <>
             <p>
-              Signed in{profile ? ` as ${profile.nickname}` : ''}. <span className="subtle">({user.email})</span>
+              {profile?.nickname ?? user.email}
             </p>
-            <p>{SYNC_TEXT[syncStatus]}</p>
             {pendingCount > 0 && <p className="pill">{pendingCount} waiting to go online</p>}
             <div className="row">
               <button type="button" className="btn" disabled={!online} onClick={() => void syncNow()}>Save online now</button>
@@ -130,8 +121,6 @@ export function Settings() {
           </>
         ) : (
           <>
-            <p>You are using Kimchi Rating without an account. Your diary is saved in this browser on this device only.</p>
-            <p className="hint">Sign in with Google to keep your diary online, use it on other devices, and share your ranking if you want to.</p>
             <button type="button" className="btn btn-primary" onClick={() => signInWithGoogle().catch((e) => toast({ text: (e as Error).message, tone: 'error' }))}>
               Sign in with Google
             </button>
@@ -141,20 +130,17 @@ export function Settings() {
 
       <section className="card" aria-labelledby="bk-h">
         <h2 id="bk-h">Backup</h2>
-        <p>Save a copy of your diary as a file. You can bring it back later with Import.</p>
         <div className="row">
           <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
           <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
         </div>
-        <p className="hint">Backup files include your private notes. Keep them somewhere safe.</p>
-        <label htmlFor="import-file" className="btn">Import a backup file…</label>
+        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
         <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
-        <p className="hint">Importing never replaces an entry without asking you first.</p>
       </section>
 
       <section className="card" aria-labelledby="pl-h">
         <h2 id="pl-h">Where can I watch?</h2>
-        <label htmlFor="set-country">Country for availability</label>
+        <label htmlFor="set-country" className="sr-only">Country for availability</label>
         <select id="set-country" value={settings.country} onChange={(e) => updateSettings({ country: e.target.value })}>
           {COUNTRIES.map((c) => (
             <option key={c.code} value={c.code}>{c.label}</option>
@@ -173,7 +159,6 @@ export function Settings() {
 
       <section className="card danger-zone" aria-labelledby="rs-h">
         <h2 id="rs-h">Start over</h2>
-        <p>Delete every title you added, with its Kimchi Rating and notes{user ? ', on this device and online' : ''}. Your settings{user ? ' and account' : ''} stay.</p>
         <button type="button" className="btn btn-danger" onClick={() => setResetOpen(true)} disabled={!entries.length}>
           Delete all my titles…
         </button>
@@ -182,7 +167,6 @@ export function Settings() {
       {user && supabaseConfigured && (
         <section className="card danger-zone" aria-labelledby="dz-h">
           <h2 id="dz-h">Delete my account</h2>
-          <p>This deletes your account, your online diary and your shared ranking. It cannot be undone. Export a backup first if you want to keep your entries.</p>
           <button type="button" className="btn btn-danger" onClick={() => setDel(true)}>Delete my account…</button>
         </section>
       )}
@@ -217,8 +201,7 @@ export function Settings() {
             </div>
           }
         >
-          <p>All {entries.length} titles in your diary, with their Kimchi Ratings and notes, will be deleted{user ? ' here and online. They also leave your shared ranking and Community Ranking' : ''}. This cannot be undone.</p>
-          <p>Want a copy first?</p>
+          <p>This cannot be undone.</p>
           <button type="button" className="btn btn-outline" onClick={exportJson}>Export backup first</button>
         </Sheet>
       )}
