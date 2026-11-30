@@ -95,6 +95,48 @@ export function Home() {
     return { total: base.length, visible, ranks, keyOf };
   }, [community.rows, f, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Quick results under the search box, across every type, so they show above the phone keyboard.
+  const quick = useMemo(() => {
+    const q = normalizeTitle(f.query);
+    if (!q) return [];
+    const hit = (names: (string | undefined)[]) => {
+      let best = -1;
+      for (const n of names) {
+        if (!n) continue;
+        const t = normalizeTitle(n);
+        const i = t.startsWith(q) ? 0 : t.split(' ').some((w) => w.startsWith(q)) ? 1 : t.includes(q) ? 2 : -1;
+        if (i >= 0 && (best < 0 || i < best)) best = i;
+      }
+      return best;
+    };
+    if (mode === 'mine') {
+      return entries
+        .map((e) => {
+          const item = e.catalogId ? getItem(e.catalogId) : undefined;
+          return { e, m: hit([e.title, item?.title, item?.titleKo, ...(item?.altTitles ?? [])]) };
+        })
+        .filter((x) => x.m >= 0)
+        .sort((a, b) => a.m - b.m || (b.e.ratingHalfSteps ?? -1) - (a.e.ratingHalfSteps ?? -1) || a.e.title.localeCompare(b.e.title))
+        .slice(0, 8)
+        .map(({ e }) => ({ key: e.id, title: e.title, sub: [CONTENT_TYPE_LABEL[e.contentType], e.year].filter(Boolean).join(' · '), score: e.ratingHalfSteps, open: () => navigate(`/entry/${e.id}/edit`) }));
+    }
+    return (community.rows ?? [])
+      .map((r) => {
+        const item = getItem(r.catalogId);
+        return { r, m: hit([r.title, item?.title, item?.titleKo, ...(item?.altTitles ?? [])]) };
+      })
+      .filter((x) => x.m >= 0)
+      .sort((a, b) => a.m - b.m || b.r.avgHalfSteps - a.r.avgHalfSteps)
+      .slice(0, 8)
+      .map(({ r }) => ({
+        key: `${r.catalogId}|${r.seasonId ?? ''}`,
+        title: r.title,
+        sub: [CONTENT_TYPE_LABEL[r.contentType], r.year].filter(Boolean).join(' · '),
+        score: Math.round(r.avgHalfSteps),
+        open: () => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`),
+      }));
+  }, [f.query, mode, entries, community.rows, index]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const activeCount = countActiveFilters(f) + (f.query.trim() ? 1 : 0);
   const total = mode === 'mine' ? mine.total : comm.total;
   const shownCount = mode === 'mine' ? mine.visible.length : comm.visible.length;
@@ -171,10 +213,38 @@ export function Home() {
             placeholder={mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
             value={f.query}
             onChange={(e) => setFilters({ query: e.target.value })}
+            onFocus={(e) => {
+              const el = e.currentTarget;
+              window.setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250);
+            }}
             autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
             enterKeyHint="search"
           />
         </div>
+        {f.query.trim() && (
+          <div className="quick-results" role="region" aria-label="Search results">
+            {quick.length === 0 ? (
+              <p className="quick-empty">No match</p>
+            ) : (
+              <ul>
+                {quick.map((r) => (
+                  <li key={r.key}>
+                    <button type="button" className="quick-row" onClick={r.open}>
+                      <span>
+                        <span className="t">{r.title}</span>
+                        <span className="s">{r.sub}</span>
+                      </span>
+                      <ScoreBadge value={r.score} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
         <div className="title-row">
           <h1>Top Ranking</h1>
@@ -227,7 +297,7 @@ export function Home() {
             </button>
           </div>
         )}
-        <p className="results-line" aria-live="polite">
+        <p className={activeCount > 0 ? 'results-line' : 'sr-only'} aria-live="polite">
           {resultsLine}
         </p>
 
@@ -476,7 +546,7 @@ function MyTable(props: {
     );
   return (
     <div className="rank-table" role="table" aria-label="My ranking">
-      <div className="rank-head" role="row">
+      <div className="rank-head sr-only" role="row">
         <span role="columnheader" className="c-rank">Rank</span>
         <span role="columnheader" className="c-title">Title</span>
         <span role="columnheader" className="c-extra">Genre &amp; mood</span>
@@ -563,7 +633,7 @@ function CommunityTable(props: {
       )}
       {props.rows.length > 0 && (
         <div className="rank-table" role="table" aria-label="Community ranking">
-          <div className="rank-head" role="row">
+          <div className="rank-head sr-only" role="row">
             <span role="columnheader" className="c-rank">Rank</span>
             <span role="columnheader" className="c-title">Title</span>
             <span role="columnheader" className="c-score">Average Kimchi Rating</span>

@@ -159,6 +159,17 @@ const check = (name, ok, extra = '') => {
   await page.click('.backbar button:has-text("Back")');
   await page.waitForSelector('h1:has-text("Top Ranking")');
 
+  // --- search my rankings: quick results across all types, tap opens edit
+  await page.fill('#rank-search', 'zz');
+  await page.waitForTimeout(200);
+  check('quick search finds a K-Movie entry', (await page.locator('.quick-row').count()) === 1);
+  await shot('09b-search');
+  await page.click('.quick-row');
+  await page.waitForSelector('.summary-list');
+  check('quick result opens edit', page.url().endsWith('/edit'));
+  await page.goBack();
+  await page.waitForSelector('h1:has-text("Top Ranking")');
+  await page.fill('#rank-search', '');
   // --- filters keep the real rank
   await page.click('.filter-row button:has-text("Kimchi")');
   await page.click('.sheet button:has-text("8.5+")');
