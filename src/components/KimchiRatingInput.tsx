@@ -7,7 +7,7 @@ import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS } f
  * One wide slider (tap or drag anywhere on it), big −0.5 / +0.5 buttons,
  * keyboard arrows, and "Clear rating". Starts as "Not rated" (null).
  */
-export function KimchiRatingInput({ value, onChange, labelId }: { value: number | null; onChange: (v: number | null) => void; labelId: string }) {
+export function KimchiRatingInput({ value, onChange, labelId, allowClear = false }: { value: number | null; onChange: (v: number | null) => void; labelId: string; allowClear?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -97,11 +97,12 @@ export function KimchiRatingInput({ value, onChange, labelId }: { value: number 
         <button type="button" className="btn btn-big" onClick={() => step(1)} disabled={value === MAX_HALF_STEPS} aria-label="Plus half a kimchi">
           + 0.5
         </button>
-        <button type="button" className="btn btn-quiet" onClick={() => onChange(null)} disabled={value === null}>
-          Clear rating
-        </button>
+        {allowClear && value !== null && (
+          <button type="button" className="btn btn-quiet" onClick={() => onChange(null)}>
+            Clear rating
+          </button>
+        )}
       </div>
-      <p className="hint center">Tap or slide across the kimchis. 1 kimchi = 1 point.</p>
     </div>
   );
 }

@@ -101,6 +101,7 @@ export function TitleAutocomplete(props: Props) {
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
         autoComplete="off"
         autoCorrect="off"
+        autoCapitalize="none"
         spellCheck={false}
         placeholder="Start typing a title"
         autoFocus={props.autoFocus}

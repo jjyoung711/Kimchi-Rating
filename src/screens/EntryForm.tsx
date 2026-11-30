@@ -84,7 +84,7 @@ export function EntryForm() {
   const { id } = useParams();
   const editing = !!id;
   const app = useApp();
-  const { entries, saveEntry, settings, updateSettings, toast, ready } = app;
+  const { entries, saveEntry, settings, updateSettings, toast, ready, deleteEntry, restoreEntry } = app;
   const { index, error: catalogError } = useCatalog();
   const navigate = useNavigate();
   const loc = useLocation();
@@ -114,6 +114,7 @@ export function EntryForm() {
   const [dupId, setDupId] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   // A stable id for a new entry: pressing Save twice updates the same entry instead of adding two.
   const stableId = useRef(id ?? newId());
   const savedOnce = useRef(false);
@@ -163,12 +164,14 @@ export function EntryForm() {
   }, [existing, loadedFor]);
 
   // Keep the bottom buttons above the on-screen keyboard.
+  const [kbOpen, setKbOpen] = useState(false);
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return;
     const update = () => {
       const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
       document.documentElement.style.setProperty('--kb', `${kb}px`);
+      setKbOpen(kb > 120);
     };
     vv.addEventListener('resize', update);
     vv.addEventListener('scroll', update);
@@ -187,6 +190,12 @@ export function EntryForm() {
     if (step === 'title') return; // the title box takes focus itself
     panelRef.current?.querySelector<HTMLElement>('.flow-q')?.focus({ preventScroll: true });
   }, [step]);
+
+  useEffect(() => {
+    if (step !== 'title' || !kbOpen) return;
+    const el = document.getElementById('title-input');
+    if (el && document.activeElement === el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [kbOpen, step]);
 
   const set = (patch: Partial<Draft>) => {
     setD((x) => ({ ...x, ...patch }));
@@ -328,15 +337,10 @@ export function EntryForm() {
   let progress = 0;
   let progressLabel = '';
   if (!editing) {
-    if (coreSteps.includes(step)) {
-      const i = coreSteps.indexOf(step);
-      progress = (i + 1) / coreSteps.length;
-      progressLabel = `Step ${i + 1} of ${coreSteps.length}`;
-    } else {
-      const i = EXTRAS.indexOf(step);
-      progress = (i + 1) / EXTRAS.length;
-      progressLabel = `Extra details · ${i + 1} of ${EXTRAS.length}`;
-    }
+    const all = [...coreSteps, ...EXTRAS];
+    const i = Math.max(0, all.indexOf(step));
+    progress = (i + 1) / all.length;
+    progressLabel = `Step ${i + 1} of ${all.length}`;
   }
 
   // ---------- bottom buttons ----------
@@ -414,12 +418,27 @@ export function EntryForm() {
           ))}
         </ul>
       );
+      body = (
+        <>
+          {body}
+          <div className="summary-more">
+            {existing && (
+              <Link className="btn btn-quiet" to={`/entry/${existing.id}`} onClick={(e) => { e.preventDefault(); exitFlow(() => navigate(`/entry/${existing.id}`, { replace: true })); }}>
+                See full details
+              </Link>
+            )}
+            <button type="button" className="btn btn-quiet btn-delete" onClick={() => setConfirmDelete(true)}>
+              Delete this entry
+            </button>
+          </div>
+        </>
+      );
       bar = saveBtn();
       break;
     }
     case 'type':
       q = 'What did you watch?';
-      sub = 'Choose one.';
+      sub = null;
       body = (
         <div className="type-grid" role="group" aria-label="Content type">
           {CONTENT_TYPES.map((t) => {
@@ -458,7 +477,7 @@ export function EntryForm() {
       break;
     case 'title':
       q = "What's the title?";
-      sub = `Type a few letters, then pick it from the list. Searching ${CONTENT_TYPE_LABEL[d.contentType]}.`;
+      sub = null;
       body = (
         <>
           <label htmlFor="title-input" className="sr-only">
@@ -574,23 +593,20 @@ export function EntryForm() {
           <h2 id="rating-label" className="sr-only">
             My Kimchi Rating
           </h2>
-          <KimchiRatingInput labelId="rating-label" value={d.ratingHalfSteps} onChange={(ratingHalfSteps) => set({ ratingHalfSteps })} />
+          <KimchiRatingInput labelId="rating-label" allowClear={editing} value={d.ratingHalfSteps} onChange={(ratingHalfSteps) => set({ ratingHalfSteps })} />
         </>
       );
       bar = editing ? (
         doneBtn
       ) : (
-        <>
-          <button type="button" className="btn btn-outline" onClick={() => go('genre')}>
-            Add details
-          </button>
-          {saveBtn()}
-        </>
+        <button type="button" className="btn btn-primary" onClick={() => go('genre')}>
+          Next
+        </button>
       );
       break;
     case 'genre':
       q = 'What genre is it?';
-      sub = 'Pick any that fit. You can skip this.';
+      sub = 'Optional';
       body = (
         <TagPicker
           legend="Genre"
@@ -609,7 +625,7 @@ export function EntryForm() {
       break;
     case 'mood':
       q = 'How did it feel?';
-      sub = 'Pick any moods or themes that fit. You can skip this.';
+      sub = 'Optional';
       body = (
         <TagPicker
           legend="Mood & themes"
@@ -628,13 +644,13 @@ export function EntryForm() {
       break;
     case 'watched':
       q = 'Where did you watch it?';
-      sub = 'Pick all that apply. This is your own history only.';
+      sub = 'Optional';
       body = <ServicePicker bare value={d.watchedOn} onChange={(watchedOn) => set({ watchedOn })} usage={settings.serviceUse} />;
       bar = extrasBar('watched');
       break;
     case 'note':
       q = 'What did you think?';
-      sub = '🔒 A private note. Only you can see it. It is never shared.';
+      sub = '🔒 Only you can see this.';
       body = (
         <>
           <label htmlFor="note" className="sr-only">
@@ -647,7 +663,7 @@ export function EntryForm() {
       break;
     case 'privacy':
       q = 'Share a public review?';
-      sub = 'Optional. It shows on your shared ranking only if you turn on “My public reviews” in Share my ranking.';
+      sub = 'Optional';
       body = (
         <>
           <label htmlFor="review">Public review</label>
@@ -663,6 +679,9 @@ export function EntryForm() {
   }
 
   const showBack = depth > 0 || step !== home;
+  // While typing a title with the keyboard open, the suggestion list needs the space:
+  // hide the bottom button (picking a title moves on; the keyboard's search key = Next).
+  const hideBar = step === 'title' && kbOpen && !!d.title.trim() && !d.catalogId;
 
   return (
     <div className="flow">
@@ -718,8 +737,46 @@ export function EntryForm() {
             </div>
           )}
         </div>
-        <div className="flow-bar">{bar}</div>
+        {!hideBar && <div className="flow-bar">{bar}</div>}
       </form>
+
+      {confirmDelete && existing && (
+        <Sheet
+          title="Delete this entry?"
+          onClose={() => setConfirmDelete(false)}
+          footer={
+            <div className="row">
+              <button type="button" className="btn" data-autofocus onClick={() => setConfirmDelete(false)}>
+                Keep it
+              </button>
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={async () => {
+                  setConfirmDelete(false);
+                  try {
+                    const old = await deleteEntry(existing.id);
+                    savedOnce.current = true;
+                    setDirty(false);
+                    exitFlow(() => navigate('/', { replace: true }));
+                    toast({
+                      text: `Deleted “${existing.title}”.`,
+                      actionLabel: 'Undo',
+                      onAction: () => old && void restoreEntry(old).then(() => toast({ text: `Restored “${old.title}”.`, tone: 'ok' })),
+                    });
+                  } catch (err) {
+                    toast({ text: `Could not delete. ${(err as Error).message}`, tone: 'error' });
+                  }
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          }
+        >
+          <p>“{existing.title}” and your Kimchi Rating and note for it will be removed. You can undo right after.</p>
+        </Sheet>
+      )}
 
       {confirmLeave && (
         <Sheet

@@ -18,6 +18,7 @@ import { ShareDialog } from './ShareDialog';
 import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
+import { ScrollRow } from '../components/ScrollRow';
 import { IconChevronDown, IconSearch, IconSettings, IconShare } from '../components/Icons';
 
 const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOODS_AND_THEMES, ...FORMATS, ...WORK_TAGS].map((t) => [t.id, t.label]));
@@ -95,7 +96,6 @@ export function Home() {
   }, [community.rows, f, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeCount = countActiveFilters(f) + (f.query.trim() ? 1 : 0);
-  const typeLabel = f.type === 'all' ? 'All content' : CONTENT_TYPE_LABEL[f.type];
   const total = mode === 'mine' ? mine.total : comm.total;
   const shownCount = mode === 'mine' ? mine.visible.length : comm.visible.length;
 
@@ -177,14 +177,7 @@ export function Home() {
         </div>
 
         <div className="title-row">
-          <div>
-            <h1>Top Ranking</h1>
-            <p className="subtle">
-              {typeLabel} · {total} {total === 1 ? 'title' : 'titles'} ·{' '}
-              {f.type === 'all' ? 'Ranked across all content' : `Ranked within ${CONTENT_TYPE_LABEL[f.type]}`}
-              {mode === 'community' && ' · Average of shared ratings'}
-            </p>
-          </div>
+          <h1>Top Ranking</h1>
           {mode === 'mine' && (
             <button type="button" className="btn btn-outline" onClick={() => setSheet('share')}>
               <IconShare className="ico" />
@@ -193,16 +186,16 @@ export function Home() {
           )}
         </div>
 
-        <div className="type-tabs" role="group" aria-label="Content type">
+        <ScrollRow className="type-tabs" label="Content type">
           {(['all', ...CONTENT_TYPES] as const).map((t) => (
             <button key={t} type="button" className={`seg${f.type === t ? ' is-on' : ''}`} aria-pressed={f.type === t} onClick={() => setFilters({ type: t })}>
               {f.type === t && <span aria-hidden="true">✓ </span>}
               {t === 'all' ? 'All' : CONTENT_TYPE_LABEL[t as ContentType]}
             </button>
           ))}
-        </div>
+        </ScrollRow>
 
-        <div className="filter-row">
+        <ScrollRow className="filter-row" label="Filters">
           <button type="button" className={`btn${f.genres.length ? ' has-value' : ''}`} onClick={() => setSheet('genre')}>
             Genre{f.genres.length ? ` (${f.genres.length})` : ''}
             <IconChevronDown className="chev" />
@@ -219,7 +212,7 @@ export function Home() {
             More filters
             <IconChevronDown className="chev" />
           </button>
-        </div>
+        </ScrollRow>
 
         {chips.length > 0 && (
           <div className="active-chips" aria-label="Active filters">
@@ -250,7 +243,7 @@ export function Home() {
             filtered={activeCount > 0}
             onClear={clearAll}
             onAll={() => setFilters({ type: 'all' })}
-            onOpen={(id) => navigate(`/entry/${id}`)}
+            onOpen={(id) => navigate(`/entry/${id}/edit`)}
             loadError={app.loadError}
           />
         ) : (
