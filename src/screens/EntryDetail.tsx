@@ -111,6 +111,7 @@ export function EntryDetail() {
       {confirm && (
         <Sheet
           title="Delete this entry?"
+          confirm
           onClose={() => setConfirm(false)}
           footer={
             <div className="row">
@@ -118,9 +119,7 @@ export function EntryDetail() {
               <button type="button" className="btn btn-danger" onClick={doDelete}>Delete</button>
             </div>
           }
-        >
-          <p>“{e.title}” and your Kimchi Rating and note for it will be removed. You can undo right after.</p>
-        </Sheet>
+        />
       )}
     </div>
   );

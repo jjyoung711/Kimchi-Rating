@@ -637,3 +637,9 @@ html, body { overscroll-behavior-y: none; }
 .summary-row .go .pencil { width: 20px; height: 20px; color: #c9c3bb; stroke-width: 1.6; }
 .summary-row:hover .go .pencil { color: var(--muted); }
 .summary-list { margin-top: 1rem; }
+
+/* Minimal confirm: title + two equal buttons side by side */
+.sheet-confirm .sheet-head { padding-bottom: 0.4rem; }
+.sheet-confirm .sheet-foot { border-top: 0; }
+.sheet-confirm .sheet-foot .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
+.sheet-confirm .sheet-foot .row .btn { width: 100%; justify-content: center; }

@@ -753,6 +753,7 @@ export function EntryForm() {
       {confirmDelete && existing && (
         <Sheet
           title="Delete this entry?"
+          confirm
           onClose={() => setConfirmDelete(false)}
           footer={
             <div className="row">
@@ -783,19 +784,18 @@ export function EntryForm() {
               </button>
             </div>
           }
-        >
-          <p>“{existing.title}” and your Kimchi Rating and review for it will be removed. You can undo right after.</p>
-        </Sheet>
+        />
       )}
 
       {confirmLeave && (
         <Sheet
           title="Leave without saving?"
+          confirm
           onClose={() => setConfirmLeave(false)}
           footer={
             <div className="row">
               <button type="button" className="btn" onClick={() => setConfirmLeave(false)} data-autofocus>
-                Keep going
+                Stay
               </button>
               <button
                 type="button"
@@ -806,13 +806,11 @@ export function EntryForm() {
                   exitFlow(() => goBack(navigate));
                 }}
               >
-                Leave without saving
+                Leave
               </button>
             </div>
           }
-        >
-          <p>What you entered on these screens has not been saved.</p>
-        </Sheet>
+        />
       )}
     </div>
   );

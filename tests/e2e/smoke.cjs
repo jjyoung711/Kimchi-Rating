@@ -241,7 +241,7 @@ const check = (name, ok, extra = '') => {
   check('draft survives reload', (await step()) === before && (await page.content()).includes('Train to Busan'), `${before} -> ${await step()}`);
   await page.click('.flow-top button:has-text("Close")').catch(() => page.click('.flow-top button'));
   await page.waitForTimeout(300);
-  if (await page.locator('button:has-text("Leave without saving")').count()) await page.click('button:has-text("Leave without saving")');
+  if (await page.locator('.sheet-foot button:has-text("Leave")').count()) await page.click('.sheet-foot button:has-text("Leave")');
   await page.waitForTimeout(500);
   await page.goto(B + '/add');
   await page.waitForTimeout(600);
@@ -258,7 +258,7 @@ const check = (name, ok, extra = '') => {
   // --- Settings: delete all my titles
   await page.click('.danger-zone button:has-text("My data")');
   check('reset sheet shows count', (await page.locator('.sheet h2').innerText()).startsWith('Delete all 3'), await page.locator('.sheet h2').innerText());
-  await page.click('.sheet-foot button:has-text("Delete all")');
+  await page.click('.sheet-foot button.btn-danger');
   await page.waitForTimeout(500);
   await page.goto(B + '/');
   await page.waitForSelector('h1:has-text("Top Ranking")');

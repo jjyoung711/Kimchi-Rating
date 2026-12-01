@@ -432,6 +432,7 @@ export function Home() {
       {sheet === 'install' && (
         <Sheet
           title="Put it on your phone?"
+          confirm
           onClose={() => {
             markInstallOfferSeen();
             setSheet(null);
