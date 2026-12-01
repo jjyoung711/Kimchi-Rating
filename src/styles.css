@@ -704,3 +704,10 @@ html, body { overscroll-behavior-y: none; }
 .clear-filters-row { display: flex; justify-content: flex-end; margin: -0.1rem 0 0.2rem; }
 .clear-filters { background: none; border: 0; font: inherit; font-size: 0.85rem; color: var(--muted); padding: 0.3rem 0.1rem; cursor: pointer; }
 .clear-filters:hover { color: var(--text); text-decoration: underline; }
+.backup-row { display: flex; gap: 0.5rem; flex-wrap: nowrap; }
+.backup-row .btn-soft { flex: 1; justify-content: center; background: #f6f4f1; color: #8f8981; font-weight: 600; min-height: 46px; margin: 0; }
+.backup-row .btn-soft:hover { color: var(--text); }
+.page.settings-page { padding-bottom: 1.2rem; }
+.settings-foot { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 1rem 0 0; border-top: 1px solid var(--line); font-size: 0.82rem; color: #a9a39b; }
+.settings-foot a { color: #a9a39b; text-decoration: none; }
+.settings-foot a:hover { color: var(--muted); }

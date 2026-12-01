@@ -184,22 +184,21 @@ export function Settings() {
 
       <section className="card" aria-labelledby="bk-h">
         <h2 id="bk-h">Backup</h2>
-        <div className="row">
-          <button type="button" className="btn" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
-          <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
+        <div className="backup-row">
+          <button type="button" className="btn btn-soft" onClick={exportJson} disabled={!entries.length} aria-label="Export backup (JSON)">JSON</button>
+          <button type="button" className="btn btn-soft" onClick={exportCsv} disabled={!entries.length} aria-label="Export for spreadsheets (CSV)">CSV</button>
+          <label htmlFor="import-file" className="btn btn-soft import-btn" aria-label="Import a backup file">File</label>
         </div>
-        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
         <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
       </section>
 
-      <section className="card" aria-labelledby="ab-h">
-        <h2 id="ab-h">About</h2>
-        <ul className="link-list">
-          <li><Link to="/about">About &amp; data sources</Link></li>
-          <li><Link to="/privacy">Privacy</Link></li>
-          <li><Link to="/terms">Terms</Link></li>
-        </ul>
-      </section>
+      <nav className="settings-foot" aria-label="About">
+        <Link to="/about">About &amp; data sources</Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/privacy">Privacy</Link>
+        <span aria-hidden="true">·</span>
+        <Link to="/terms">Terms</Link>
+      </nav>
 
       {resetOpen && (
         <Sheet
