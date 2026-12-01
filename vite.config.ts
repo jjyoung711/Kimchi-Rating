@@ -31,7 +31,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/index.html',
         // Never cache Supabase API calls in the service worker; the diary has its own offline copy.
-        navigateFallbackDenylist: [/^\/auth\/v1\//, /^\/rest\/v1\//],
+        navigateFallbackDenylist: [/^\/auth\/v1\//, /^\/rest\/v1\//, /^\/\.well-known\//],
         cleanupOutdatedCaches: true,
         // Once the app asks a waiting version to take over, it takes over this page too (then the page reloads once).
         clientsClaim: true,
