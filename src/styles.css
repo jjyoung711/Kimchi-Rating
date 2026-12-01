@@ -598,3 +598,19 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 /* Title pages: no boxes around sections, just space and a thin line between them */
 .detail section:not(.detail-score), .detail .where { box-shadow: none; border-radius: 0; padding: 1.1rem 0 0.4rem; margin: 1rem 0 0; border-top: 1px solid var(--line); background: none; }
 .detail .where select { max-width: 100%; }
+.pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 1.2rem 0 0.4rem; }
+.pager-btn { min-width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; font-variant-numeric: tabular-nums; }
+.pager-btn.is-on { background: var(--text); color: #fff; }
+.pager-btn:disabled { opacity: 0.35; cursor: default; }
+.level-card { display: flex; align-items: center; gap: 1rem; margin: 1.4rem 0 0.6rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius-lg); }
+.level-art { width: 88px; height: 88px; object-fit: contain; flex: none; }
+.level-body { flex: 1; min-width: 0; }
+.level-name { margin: 0 0 0.5rem; font-weight: 750; font-size: 1.12rem; }
+.level-num { color: var(--red); font-weight: 800; margin-right: 0.2em; }
+.level-gauge { height: 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.level-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f08a5d, var(--red)); transition: width 0.8s var(--ease); }
+.level-sub { margin: 0.35rem 0 0; text-align: right; color: var(--muted); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .level-fill { transition: none; } }
+.level-fill { animation: level-grow 1.1s var(--ease) both; }
+@keyframes level-grow { from { width: 0; } }
+@media (prefers-reduced-motion: reduce) { .level-fill { animation: none; } }
