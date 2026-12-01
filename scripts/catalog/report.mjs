@@ -48,15 +48,15 @@ ${[...pubs.entries()].sort((a, b) => b[1] - a[1]).map(([u, n]) => `- ${u} — ${
 
 ## Known gaps
 
-- "YYYY in South Korean television" pages for 2010–2015 and 2019 could not be read during research, and some other years were only partly readable. K-Drama coverage for those years is thin.
-- The Wikipedia "List of Korean dramas" index could be read only up to titles starting with M; N–Z titles come only from the per-year pages.
-- K-TV Show coverage is small (only article-confirmed shows). A list of 100+ non-scripted shows without verified years was not published.
-- K-YouTube Channels: only channels on Wikipedia's most-subscribed list. Channel IDs are empty until checked with the YouTube Data API (\`npm run catalog:collect:youtube\`).
+- Titles come from Wikipedia list pages plus English Wikipedia categories (TV series debuts by year, TV/film genres, variety/reality/music/talk shows, films by year) checked against Wikidata (\`collect-wikipedia-categories.mjs\`). Titles without a Wikipedia article or list entry are not included.
+- TV articles whose categories do not say clearly whether they are a drama or a non-scripted show are left out (see \`skipped\` in \`scripts/catalog/raw/wikipedia-categories.json\`).
+- K-YouTube Channels: Wikipedia's most-subscribed list plus Korean channels with a Wikipedia article and an official channel ID on Wikidata (\`collect-youtube-wikipedia.mjs\`).
 - Genres come only from sources that list them; award, format and independent/commercial tags are not filled yet.
 - "Where can I watch?" has no verified availability rows yet (\`catalog/availability/\`).
 
 ## How to add more (repeatable)
 
+1. \`NODE_USE_ENV_PROXY=1 node scripts/catalog/collect-wikipedia-categories.mjs\` and \`collect-youtube-wikipedia.mjs\` (Wikipedia + Wikidata; no key needed).
 1. \`TMDB_API_READ_TOKEN=... npm run catalog:collect:tmdb\` (writes raw files with source URLs and the date).
 2. \`YOUTUBE_API_KEY=... npm run catalog:collect:youtube\`.
 3. \`npm run catalog:build\` then \`npm run catalog:validate\` and \`npm run catalog:report\`.

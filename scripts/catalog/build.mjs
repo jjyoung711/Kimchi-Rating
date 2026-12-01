@@ -152,6 +152,21 @@ for (const f of fs.readdirSync(RAW_DIR).filter((x) => /^tmdb-(movie|tv)-\d{4}\.j
   }
 }
 
+// Korean YouTube channels with an official channel id on Wikidata (collect-youtube-wikipedia.mjs).
+const YT_FILE = path.join(RAW_DIR, 'youtube-wikipedia.json');
+if (fs.existsSync(YT_FILE)) {
+  const yt = JSON.parse(fs.readFileSync(YT_FILE, 'utf8'));
+  for (const c of yt.items) {
+    const s1 = { url: c.wikipedia, checkedAt: yt.checkedAt, supports: ['channel_name', 'country'], publisher: 'Wikipedia' };
+    const s2 = { url: c.wikidata, checkedAt: yt.checkedAt, supports: ['youtube_channel_id', ...(c.titleKo ? ['korean_title'] : [])], publisher: 'Wikidata' };
+    add({
+      type: 'youtube', title: c.title, titleKo: c.titleKo, genres: [],
+      youtube: { channelId: c.channelId, url: `https://www.youtube.com/channel/${c.channelId}`, origin: c.origin },
+      sources: [s1, s2], flags: [],
+    }, path.basename(YT_FILE));
+  }
+}
+
 // Hand-curated items (catalog/items/*.json), each already in CatalogItem shape with sources.
 if (fs.existsSync(ITEMS_DIR)) {
   for (const f of fs.readdirSync(ITEMS_DIR).filter((x) => x.endsWith('.json'))) {
@@ -189,7 +204,7 @@ for (const c of candidates) {
   if (!cur.genres.length) cur.genres = c.genres;
   cur.externalIds = { ...(cur.externalIds ?? {}), ...(c.externalIds ?? {}) };
   cur.facts = { ...(cur.facts ?? {}), ...(c.facts ?? {}) };
-  cur.youtube ??= c.youtube;
+  if (c.youtube && !cur.youtube?.channelId) cur.youtube = { ...(cur.youtube ?? {}), ...c.youtube, subscribers: cur.youtube?.subscribers ?? c.youtube.subscribers };
   // a second independent listing clears "type unclear"
   cur.flags = cur.flags.filter((f) => c.flags.includes(f));
 }
@@ -234,6 +249,61 @@ if (fs.existsSync(KO_FILE)) {
   }
 }
 
+// ---------- 4c. More titles from Wikipedia categories + Wikidata (collect-wikipedia-categories.mjs) ----------
+// A title already in the catalog (same English or Korean name, year within one) is never added twice;
+// it only gains a missing Korean title / an alternative English title.
+const CAT_FILE = path.join(RAW_DIR, 'wikipedia-categories.json');
+if (fs.existsSync(CAT_FILE)) {
+  const extra = JSON.parse(fs.readFileSync(CAT_FILE, 'utf8'));
+  const byName = new Map(); // normalised name -> items
+  const index = (name, it) => {
+    const k = normalizeTitle(name ?? '');
+    if (!k) return;
+    if (!byName.has(k)) byName.set(k, []);
+    if (!byName.get(k).includes(it)) byName.get(k).push(it);
+  };
+  const indexItem = (it) => [it.title, it.titleKo, ...(it.altTitles ?? [])].forEach((n) => index(n, it));
+  for (const it of merged.values()) indexItem(it);
+  const near = (a, b) => a.year && b.year && Math.abs(a.year - b.year) <= 1;
+  const seenWd = new Set();
+  let added = 0, enriched = 0;
+  for (const x of extra.items) {
+    if (x.wikidata && seenWd.has(x.wikidata)) continue;
+    if (x.wikidata) seenWd.add(x.wikidata);
+    const same = [x.title, ...(x.altTitles ?? []), x.titleKo]
+      .flatMap((n) => byName.get(normalizeTitle(n ?? '')) ?? [])
+      .filter((it) => it.type !== 'youtube' && near(it, x) && (it.type === x.type || it.type === 'unknown' || x.type !== 'movie' && it.type !== 'movie'));
+    const wdSrc = x.wikidata && { url: x.wikidata, checkedAt: extra.checkedAt, supports: ['korean_title', 'country'], publisher: 'Wikidata' };
+    if (same.length) {
+      const cur = same[0];
+      if (!cur.titleKo && x.titleKo && wdSrc) {
+        cur.titleKo = x.titleKo;
+        cur.facts = { ...(cur.facts ?? {}), koreanTitle: wdSrc };
+        cur.sources.push(wdSrc);
+        cur.flags = (cur.flags ?? []).filter((f) => f !== 'no-korean-title');
+        enriched++;
+      }
+      for (const a of [x.title, ...(x.altTitles ?? [])]) {
+        if (normalizeTitle(a) !== normalizeTitle(cur.title) && !(cur.altTitles ?? []).some((b) => normalizeTitle(b) === normalizeTitle(a))) (cur.altTitles ??= []).push(a);
+      }
+      indexItem(cur);
+      continue;
+    }
+    const wpSrc = { url: x.wikipedia, checkedAt: extra.checkedAt, supports: ['title', 'year', 'type'], publisher: 'Wikipedia' };
+    const it = {
+      type: x.type, title: x.title, altTitles: x.altTitles ?? [], titleKo: x.titleKo, year: x.year, endYear: x.endYear,
+      releaseDate: x.releaseDate, genres: [], sources: [wpSrc, ...(wdSrc ? [wdSrc] : [])],
+      facts: x.titleKo && wdSrc ? { koreanTitle: wdSrc } : undefined, files: [path.basename(CAT_FILE)], flags: [],
+    };
+    let k = keyOf(it.type, it.title, it.year);
+    if (merged.has(k)) continue;
+    merged.set(k, it);
+    indexItem(it);
+    added++;
+  }
+  console.log(`wikipedia categories: ${added} added, ${enriched} existing titles got a Korean title`);
+}
+
 // ---------- 5. Validate ----------
 const published = [];
 for (const it of merged.values()) {
@@ -242,7 +312,7 @@ for (const it of merged.values()) {
   if (it.type !== 'youtube') {
     if (!it.year) reasons.push('year not confirmed');
     else if (it.year > END) reasons.push('outside collection range');
-    else if (it.year < START && !(it.ongoing || (it.endYear ?? 0) >= START)) reasons.push('before 2010 and not airing in 2010+');
+    else if (it.year < START && !(it.ongoing || (it.endYear ?? 0) >= START)) reasons.push(`before ${START} and not airing in ${START}+`);
   }
   if (it.releaseDate && /^\d{4}-\d{2}-\d{2}$/.test(it.releaseDate) && it.releaseDate > RESEARCH_DATE) reasons.push('release date is after the research date');
   if (!it.sources.length || it.sources.some((s) => !s.url || !s.checkedAt)) reasons.push('missing source URL or check date');
@@ -320,7 +390,13 @@ writeJson(OUT_CATALOG, { generatedAt: RESEARCH_DATE, scope: `${START}-${END}`, c
 writeJson(OUT_REVIEW, { count: review.length, items: review });
 // App copy: smaller (no per-source "supports" lists), loaded lazily and cached offline.
 fs.mkdirSync(path.dirname(OUT_APP), { recursive: true });
-fs.writeFileSync(OUT_APP, JSON.stringify({ version: RESEARCH_DATE, items: out }));
+// Kept small on purpose: every phone downloads this once per catalog version (then it is cached offline).
+const appItems = out.map(({ facts, verification, genres, ...it }) => ({
+  ...it,
+  genres: genres ?? [],
+  ...(facts?.englishSubtitlesOrOverseas ? { facts: { englishSubtitlesOrOverseas: facts.englishSubtitlesOrOverseas } } : {}),
+}));
+fs.writeFileSync(OUT_APP, JSON.stringify({ version: RESEARCH_DATE, items: appItems }));
 console.log(`catalog: ${out.length} published, ${review.length} in review queue`);
 
 // ---- "Where can I watch?" data (separate from the catalog) ----

@@ -51,10 +51,10 @@ export function About() {
       )}
       <h4>Known gaps</h4>
       <ul>
-        <li>K-Drama coverage is thinner for 2010–2015 and 2019, and for titles starting with N–Z, because some source pages could not be read during research.</li>
-        <li>K-TV Shows and K-YouTube Channels have only a small number of checked titles so far.</li>
+        <li>Only titles with a Wikipedia article or list entry are included, so some smaller titles may still be missing.</li>
+        <li>K-YouTube Channels: only Korean channels with a Wikipedia article and an official channel ID on Wikidata.</li>
         <li>Genres are filled in only where a source listed them. Award, format and “independent film” tags are not filled in yet.</li>
-        <li>YouTube channel IDs and current subscriber counts are not included until they are checked with the official YouTube API.</li>
+        <li>Current YouTube subscriber counts are not included until they are checked with the official YouTube API.</li>
       </ul>
       <p>Titles that looked uncertain (for example, two different years for the same work) were kept out of the list and put in a review list instead of being guessed.</p>
 
