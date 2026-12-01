@@ -713,3 +713,10 @@ html, body { overscroll-behavior-y: none; }
 .settings-foot a:hover { color: var(--muted); }
 .tag.tag-genre { background: #f2f0ec; color: #5f5a53; }
 .big-tags + .big-tags { margin-top: -0.4rem; }
+/* In-app pull to refresh */
+.ptr { display: flex; align-items: center; justify-content: center; overflow: hidden; height: 0; transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.ptr.is-dragging { transition: none; }
+.ptr-kimchi { display: inline-flex; transition: opacity 0.2s; }
+.ptr.is-busy .ptr-kimchi { animation: ptr-spin 0.8s linear infinite; opacity: 1 !important; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ptr.is-busy .ptr-kimchi { animation-duration: 2.4s; } }

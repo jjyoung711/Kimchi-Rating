@@ -6,6 +6,7 @@
  */
 let apply: ((reload?: boolean) => Promise<void>) | null = null;
 let waiting = false;
+let registration: ServiceWorkerRegistration | null = null;
 
 const busy = () => /^\/(add|entry\/[^/]+\/edit)\/?$/.test(window.location.pathname) || !!document.querySelector('.sheet');
 
@@ -26,6 +27,7 @@ export async function startUpdates() {
     // A phone app left open for days still picks up new versions: check when it comes back on screen, and hourly.
     onRegisteredSW(_url, reg) {
       if (!reg) return;
+      registration = reg;
       const check = () => {
         if (navigator.onLine) void reg.update().catch(() => undefined);
       };
@@ -36,4 +38,10 @@ export async function startUpdates() {
       window.setInterval(check, 60 * 60 * 1000);
     },
   });
+}
+
+/** Pull-to-refresh: look for a new version now; if one is ready, switch to it. */
+export async function checkForUpdateNow() {
+  if (registration && navigator.onLine) await registration.update().catch(() => undefined);
+  applyUpdateIfCalm();
 }

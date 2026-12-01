@@ -4,6 +4,8 @@ import { useApp } from '../state/AppContext';
 import { WheelPicker, type WheelOption } from '../components/WheelPicker';
 import { KimchiRange, rangeLabel } from '../components/KimchiRange';
 import { useBackClose } from '../lib/backClose';
+import { PullToRefresh } from '../components/PullToRefresh';
+import { checkForUpdateNow } from '../lib/updates';
 import { useCatalog } from '../state/catalog';
 import { useCommunity, type CommunityRow } from '../state/community';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type ContentType, type DiaryEntry } from '../domain/types';
@@ -236,6 +238,7 @@ export function Home() {
         </div>
       </header>
 
+      <PullToRefresh onRefresh={() => Promise.all([community.reload(), app.syncNow().catch(() => app.reload()), checkForUpdateNow()])} />
       <main id="main" onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd}>
         {app.user && <ImportGuestBanner />}
         <div className="mode-switch" role="group" aria-label="Which ranking">
