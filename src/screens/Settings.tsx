@@ -157,16 +157,6 @@ export function Settings() {
         <Link to="/install" className="btn btn-primary">How to install</Link>
       </section>
 
-      <section className="card" aria-labelledby="bk-h">
-        <h2 id="bk-h">Backup</h2>
-        <div className="row">
-          <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
-          <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
-        </div>
-        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
-        <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
-      </section>
-
       <section className="card" aria-labelledby="pl-h">
         <h2 id="pl-h">Where can I watch?</h2>
         <label htmlFor="set-country" className="sr-only">Country for availability</label>
@@ -199,6 +189,16 @@ export function Settings() {
           <button type="button" className="btn btn-danger" onClick={() => setDel(true)}>Delete my account…</button>
         </section>
       )}
+
+      <section className="card" aria-labelledby="bk-h">
+        <h2 id="bk-h">Backup</h2>
+        <div className="row">
+          <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
+          <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
+        </div>
+        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
+        <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
+      </section>
 
       {resetOpen && (
         <Sheet
