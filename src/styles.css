@@ -528,6 +528,9 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .signin-actions { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 0.6rem; align-items: stretch; }
 .btn-google { gap: 0.7rem; }
 .google-g { display: inline-flex; background: #fff; border-radius: 50%; padding: 4px; }
+.btn-apple { gap: 0.6rem; background: #000; color: #fff; border-color: #000; }
+.btn-apple:hover:not(:disabled) { background: #222; }
+.apple-logo { display: inline-flex; margin-top: -3px; }
 .signin-legal { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
 .signin-legal a { color: var(--muted); }
 .kimchi-gauge { margin: 0.5rem 0 0; }
@@ -760,3 +763,10 @@ html, body { overscroll-behavior-y: none; }
 .svc-icon.svc-method { background: #fff; color: var(--muted); }
 .svc-icon.svc-method svg { width: 1.05em; height: 1.05em; }
 .chip-svc .chip-check { margin-left: 0.1em; }
+
+/* ---------- iPhone app (App Store build): keep content below the clock / notch ---------- */
+html.native-app body { padding-top: env(safe-area-inset-top); }
+html.native-app body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #fff; z-index: 45;
+}
+html.native-app .topbar, html.native-app .backbar, html.native-app .flow-top { top: env(safe-area-inset-top); }

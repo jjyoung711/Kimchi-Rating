@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { isNativeApp } from '../lib/native';
+import { listenForNativeAuthReturn, nativeAppleSignIn, nativeGoogleSignIn } from '../lib/nativeAuth';
 import type { Session, User } from '@supabase/supabase-js';
 import type { AppSettings, DiaryEntry } from '../domain/types';
 import { AccountRepo, LocalRepo, type DiaryRepo, type SyncStatus } from '../storage/repo';
@@ -59,6 +61,8 @@ interface AppState {
   refreshProfile: () => Promise<void>;
   updateProfile: (patch: Partial<Profile>) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
+  /** iPhone app only. */
+  signInWithApple: () => Promise<void>;
   signOut: () => Promise<void>;
   syncStatus: SyncStatus;
   syncNow: () => Promise<void>;
@@ -137,6 +141,13 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     setToasts((all) => [...all.slice(-2), { ...t, id }]);
     window.setTimeout(() => setToasts((all) => all.filter((x) => x.id !== id)), t.onAction ? 9000 : 5000);
   }, []);
+
+  // iPhone app: Google sign-in comes back through a com.kimchirating.app:// link.
+  useEffect(() => {
+    if (!supabase || !isNativeApp) return;
+    void listenForNativeAuthReturn(supabase, (text) => toast({ text, tone: 'error' }));
+  }, [toast]);
+
   const dismissToast = useCallback((id: number) => setToasts((all) => all.filter((x) => x.id !== id)), []);
 
   const reload = useCallback(async () => {
@@ -284,11 +295,17 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     } catch {
       /* ignore */
     }
+    if (isNativeApp) return nativeGoogleSignIn(supabase);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: `${window.location.origin}/auth/callback` },
     });
     if (error) throw new Error('Google sign-in is not available right now. Please try again later.');
+  }, []);
+
+  const signInWithApple = useCallback(async () => {
+    if (!supabase) throw new Error('Online accounts are not set up for this app yet.');
+    await nativeAppleSignIn(supabase);
   }, []);
 
   const signOut = useCallback(async () => {
@@ -321,6 +338,7 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     refreshProfile,
     updateProfile,
     signInWithGoogle,
+    signInWithApple,
     signOut,
     syncStatus,
     syncNow,

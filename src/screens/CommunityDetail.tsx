@@ -12,6 +12,8 @@ import { KimchiGauge, ScoreBadge } from '../components/KimchiRatingInput';
 import { tagLabel } from '../taxonomy/labels';
 import { BackBar } from './EntryForm';
 import { WhereToWatch } from './WhereToWatch';
+import { CONTACT } from './Legal';
+import { blockPerson, blockedPeople } from '../lib/blocked';
 
 export function CommunityDetail() {
   const { catalogId = '' } = useParams();
@@ -19,7 +21,8 @@ export function CommunityDetail() {
   const seasonId = sp.get('season');
   const { rows, state, reload } = useCommunity(true);
   const { index } = useCatalog();
-  const { entries, user, toast } = useApp();
+  const { entries, user, toast, profile } = useApp();
+  const [blocked, setBlocked] = useState<string[]>(() => blockedPeople());
   const [raters, setRaters] = useState<Rater[] | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [manage, setManage] = useState<Rater | null>(null);
@@ -61,7 +64,7 @@ export function CommunityDetail() {
   const mine = entries.find((e) => e.catalogId === catalogId && (e.seasonId ?? null) === (seasonId ?? null));
   const title = row?.title ?? item?.title ?? 'Title';
   // Everyone sees written reviews. An admin also sees rating-only rows so they can remove them.
-  const reviews = (raters ?? []).filter((r) => r.review?.trim() || (isAdmin && r.entry_id));
+  const reviews = (raters ?? []).filter((r) => (r.review?.trim() || (isAdmin && r.entry_id)) && !blocked.includes(r.slug));
   const moods = row ? Object.entries(row.moods).sort((a, b) => b[1] - a[1]) : [];
   // Genres people picked (with counts); before anyone picked one, the catalog's genres without counts.
   const pickedGenres = row ? Object.entries(row.genres ?? {}).sort((a, b) => b[1] - a[1]) : [];
@@ -136,8 +139,8 @@ export function CommunityDetail() {
                       <span className="comment-name">{r.nickname}</span>
                       {r.rating_half_steps != null && <span className="comment-score">{r.rating_half_steps / 2}</span>}
                       {r.updated_at && <span className="comment-date">{new Date(r.updated_at).toLocaleDateString()}</span>}
-                      {isAdmin && r.entry_id && (
-                        <button type="button" className="comment-more" aria-label={`Manage ${r.nickname}'s entry`} onClick={() => setManage(r)}>
+                      {(isAdmin ? r.entry_id : r.review?.trim() && r.slug !== profile?.share_slug) && (
+                        <button type="button" className="comment-more" aria-label={`More for ${r.nickname}'s review`} onClick={() => setManage(r)}>
                           ⋯
                         </button>
                       )}
@@ -152,14 +155,41 @@ export function CommunityDetail() {
         {manage && (
           <Sheet title={manage.nickname} onClose={() => !busy && setManage(null)}>
             <div className="stack">
-              {manage.review?.trim() && (
+              {manage.review?.trim() && manage.slug !== profile?.share_slug && (
+                <>
+                  <a
+                    className="btn btn-outline btn-wide"
+                    href={`mailto:${CONTACT}?subject=${encodeURIComponent('Report a review')}&body=${encodeURIComponent(
+                      `Title: ${title}\nWritten by: ${manage.nickname} (${manage.slug})\nReview: ${manage.review}\n\nWhat is wrong with it:\n`,
+                    )}`}
+                    onClick={() => setManage(null)}
+                  >
+                    Report review
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-wide"
+                    onClick={() => {
+                      blockPerson(manage.slug);
+                      setBlocked(blockedPeople());
+                      setManage(null);
+                      toast({ text: `${manage.nickname} is blocked. You will not see their reviews.`, tone: 'ok' });
+                    }}
+                  >
+                    Block {manage.nickname}
+                  </button>
+                </>
+              )}
+              {isAdmin && manage.entry_id && manage.review?.trim() && (
                 <button type="button" className="btn btn-outline btn-wide" disabled={busy} onClick={() => void adminAction(adminClearReview, 'Review removed.')}>
                   Delete review only
                 </button>
               )}
-              <button type="button" className="btn btn-danger btn-wide" disabled={busy} onClick={() => void adminAction(adminDeleteEntry, 'Rating and review removed.')}>
-                Delete rating and review
-              </button>
+              {isAdmin && manage.entry_id && (
+                <button type="button" className="btn btn-danger btn-wide" disabled={busy} onClick={() => void adminAction(adminDeleteEntry, 'Rating and review removed.')}>
+                  Delete rating and review
+                </button>
+              )}
               <button type="button" className="btn btn-quiet btn-wide" data-autofocus disabled={busy} onClick={() => setManage(null)}>
                 Cancel
               </button>

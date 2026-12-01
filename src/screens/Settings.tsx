@@ -9,11 +9,13 @@ import { Sheet } from '../components/Sheet';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 import type { DiaryEntry } from '../domain/types';
 import { isStandalone } from '../lib/install';
+import { blockedPeople, unblockAll } from '../lib/blocked';
 
 export function Settings() {
   const app = useApp();
   const { user, profile, entries, settings, updateSettings, signInWithGoogle, signOut, toast, saveEntry, deleteAllEntries, updateProfile } = app;
   const [resetOpen, setResetOpen] = useState(false);
+  const [blockedCount, setBlockedCount] = useState(() => blockedPeople().length);
   const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const [plan, setPlan] = useState<(ImportPlan & { errors: string[]; replace: Set<string> }) | null>(null);
@@ -184,6 +186,23 @@ export function Settings() {
           )}
         </div>
       </section>
+
+      {blockedCount > 0 && (
+        <section className="card" aria-labelledby="bl-h">
+          <h2 id="bl-h">Blocked people <span className="count">{blockedCount}</span></h2>
+          <button
+            type="button"
+            className="btn btn-soft"
+            onClick={() => {
+              unblockAll();
+              setBlockedCount(0);
+              toast({ text: 'Everyone is unblocked.', tone: 'ok' });
+            }}
+          >
+            Unblock all
+          </button>
+        </section>
+      )}
 
       <section className="card" aria-labelledby="bk-h">
         <h2 id="bk-h">Backup</h2>

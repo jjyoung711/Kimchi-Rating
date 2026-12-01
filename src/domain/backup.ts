@@ -1,3 +1,4 @@
+import { isNativeApp } from '../lib/native';
 import { CONTENT_TYPES, CONTENT_TYPE_LABEL, type ContentType, type DiaryEntry } from './types';
 import { isValidHalfSteps, formatScore } from './rating';
 import { normalizeTitle } from './normalize';
@@ -170,6 +171,14 @@ export function toCsv(entries: DiaryEntry[], labelOf: (id: string) => string): s
 
 export function downloadText(filename: string, text: string, type: string) {
   const blob = new Blob([text], { type });
+  // In the iPhone app a download link does nothing, so hand the file to the phone's share sheet (Save to Files, Mail, ...).
+  if (isNativeApp && typeof File !== 'undefined' && navigator.canShare) {
+    const file = new File([blob], filename, { type });
+    if (navigator.canShare({ files: [file] })) {
+      void navigator.share({ files: [file], title: filename }).catch(() => undefined);
+      return;
+    }
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

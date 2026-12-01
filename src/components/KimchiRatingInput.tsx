@@ -1,3 +1,4 @@
+import { tapFeel } from '../lib/native';
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { KimchiIcon } from './KimchiIcon';
 import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS } from '../domain/rating';
@@ -8,6 +9,11 @@ import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS } f
  * keyboard arrows, and "Clear rating". Starts as "Not rated" (null).
  */
 export function KimchiRatingInput({ value, onChange, labelId, allowClear = false }: { value: number | null; onChange: (v: number | null) => void; labelId: string; allowClear?: boolean }) {
+  // A light tap on the phone each time the score changes (iPhone app only).
+  const change = (v: number | null) => {
+    if (v !== value) void tapFeel();
+    onChange(v);
+  };
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -17,7 +23,7 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
     const r = el.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
     // Each kimchi is 1/10 of the width; left half of a kimchi = .5, right half = full.
-    onChange(clampHalfSteps(Math.ceil(ratio * MAX_HALF_STEPS - 0.15)));
+    change(clampHalfSteps(Math.ceil(ratio * MAX_HALF_STEPS - 0.15)));
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -33,8 +39,8 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
   };
 
   const step = (delta: number) => {
-    if (value === null) onChange(delta > 0 ? clampHalfSteps(delta) : 0);
-    else onChange(clampHalfSteps(value + delta));
+    if (value === null) change(delta > 0 ? clampHalfSteps(delta) : 0);
+    else change(clampHalfSteps(value + delta));
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -45,8 +51,8 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
       ArrowDown: () => step(-1),
       PageUp: () => step(2),
       PageDown: () => step(-2),
-      Home: () => onChange(0),
-      End: () => onChange(MAX_HALF_STEPS),
+      Home: () => change(0),
+      End: () => change(MAX_HALF_STEPS),
     };
     const fn = keys[e.key];
     if (fn) {
@@ -98,7 +104,7 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
           + 0.5
         </button>
         {allowClear && value !== null && (
-          <button type="button" className="btn btn-quiet" onClick={() => onChange(null)}>
+          <button type="button" className="btn btn-quiet" onClick={() => change(null)}>
             Clear rating
           </button>
         )}

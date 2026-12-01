@@ -1,0 +1,52 @@
+# iPhone app build for the App Store, run on Codemagic's cloud Macs (no Mac needed).
+# Start it by hand in Codemagic: Start new build > workflow "iPhone app to TestFlight".
+#
+# Needs one environment variable group in Codemagic named "app_store" (all marked Secure):
+#   APP_STORE_CONNECT_ISSUER_ID     - Issuer ID from App Store Connect > Users and Access > Integrations
+#   APP_STORE_CONNECT_KEY_IDENTIFIER - Key ID of the API key (role: App Manager)
+#   APP_STORE_CONNECT_PRIVATE_KEY   - the whole text of the downloaded AuthKey_XXXX.p8 file
+#   CERTIFICATE_PRIVATE_KEY         - private key Codemagic uses to make/reuse the distribution certificate
+# None of these values belong in this repository.
+workflows:
+  ios-testflight:
+    name: iPhone app to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      groups:
+        - app_store
+      vars:
+        BUNDLE_ID: com.kimchirating.app
+        # Public values (already in the website). The publishable key is safe to ship in an app.
+        VITE_SUPABASE_URL: https://thotxcuzckkxcriknqqp.supabase.co
+        VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_CoUUhlu8EN-ji_Ex452SIg_Om7vKEBo
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Build the web app
+        script: npm run build
+      - name: Copy it into the iPhone project
+        script: npx cap sync ios
+      - name: Signing certificate and profile (created automatically the first time)
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build number
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+          grep -m1 CURRENT_PROJECT_VERSION ios/App/App.xcodeproj/project.pbxproj
+      - name: Build the app file (.ipa)
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true

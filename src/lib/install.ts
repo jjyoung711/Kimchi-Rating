@@ -1,3 +1,4 @@
+import { isNativeApp } from './native';
 /** Helpers for "install the app" (add to home screen). */
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -50,6 +51,7 @@ export function isPlayApp() {
 /** Already opened from the home screen icon, or from the Google Play app. */
 export function isStandalone() {
   return (
+    isNativeApp ||
     isPlayApp() ||
     window.matchMedia?.('(display-mode: standalone)').matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true

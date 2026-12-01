@@ -29,3 +29,22 @@ const b64 = (await sharp(SRC).resize(64, 64).png().toBuffer()).toString('base64'
 fs.writeFileSync(path.join(out, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><image width="64" height="64" href="data:image/png;base64,${b64}"/></svg>`);
 fs.rmSync(path.join(out, 'kimchi.svg'), { force: true });
 console.log('icons written to public/icons');
+
+// iPhone app (ios/): a 1024 icon with no transparency (Apple rejects alpha) and the white launch screen.
+const iosAssets = path.join(ROOT, 'ios', 'App', 'App', 'Assets.xcassets');
+if (fs.existsSync(iosAssets)) {
+  const icon = path.join(iosAssets, 'AppIcon.appiconset', 'AppIcon-512@2x.png');
+  const art = await sharp(SRC).resize(840, 840).png().toBuffer();
+  await sharp({ create: { width: 1024, height: 1024, channels: 3, background: '#ffffff' } })
+    .composite([{ input: art, gravity: 'center' }])
+    .removeAlpha()
+    .png()
+    .toFile(icon);
+  const splashArt = await sharp(SRC).resize(560, 560).png().toBuffer();
+  for (const name of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) {
+    await sharp({ create: { width: 2732, height: 2732, channels: 3, background: '#ffffff' } })
+      .composite([{ input: splashArt, gravity: 'center' }])
+      .png()
+      .toFile(path.join(iosAssets, 'Splash.imageset', name));
+  }
+}
