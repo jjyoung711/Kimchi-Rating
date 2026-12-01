@@ -16,6 +16,7 @@ import { supabaseConfigured } from './lib/supabase';
 import { Toasts } from './components/Toasts';
 import { useApp } from './state/AppContext';
 import { loadCatalog } from './state/catalog';
+import { applyUpdateIfCalm } from './lib/updates';
 
 const SPLASH_MS = 1100;
 
@@ -38,6 +39,8 @@ export function App() {
     const h1 = document.querySelector('h1');
     if (loc.pathname !== '/') window.scrollTo(0, 0);
     document.title = h1?.textContent ? `${h1.textContent} · Kimchi Rating` : 'Kimchi Rating';
+    // A downloaded app update is switched to on a calm screen, never in the middle of adding a title.
+    applyUpdateIfCalm();
   }, [loc.pathname]);
 
   // Sign-in is required. Only the legal pages, the install guide and the sign-in return page open without it.
