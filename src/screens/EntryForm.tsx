@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type CatalogItem, type ContentType, type DiaryEntry, type WatchedOn } from '../domain/types';
+import { HotList } from '../components/HotList';
 import { TitleAutocomplete, type PickedTitle } from '../components/TitleAutocomplete';
 import { TagPicker } from '../components/TagPicker';
 import { KimchiRatingInput } from '../components/KimchiRatingInput';
@@ -538,6 +539,9 @@ export function EntryForm() {
             inDiary={inDiary}
             onOpenExisting={(eid) => exitFlow(() => navigate(`/entry/${eid}`, { replace: true }))}
           />
+          {!d.title.trim() && !d.catalogId && (
+            <HotList index={index} type={d.contentType} inDiary={inDiary} onPick={(it) => onPick({ item: it })} />
+          )}
           {d.catalogId && item && (
             <p className="picked">
               ✓ {item.title}
