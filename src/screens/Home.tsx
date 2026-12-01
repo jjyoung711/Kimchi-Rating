@@ -2,15 +2,15 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TouchEvent 
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
 import { WheelPicker, type WheelOption } from '../components/WheelPicker';
+import { KimchiRange, rangeLabel } from '../components/KimchiRange';
 import { useBackClose } from '../lib/backClose';
 import { useCatalog } from '../state/catalog';
 import { useCommunity, type CommunityRow } from '../state/community';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type ContentType, type DiaryEntry } from '../domain/types';
 import { computeRanks, formatRank, type RankInfo } from '../domain/ranking';
-import { countActiveFilters, EMPTY_FILTERS, entryMatches, genresMatch, MIN_RATING_OPTIONS, type FilterState } from '../domain/filters';
+import { countActiveFilters, EMPTY_FILTERS, entryMatches, genresMatch, ratingPasses, type FilterState } from '../domain/filters';
 import { GENRES, FORMATS, WORK_TAGS } from '../taxonomy/genres';
 import { MOODS_AND_THEMES } from '../taxonomy/moods';
-import { SERVICES, serviceLabel } from '../taxonomy/services';
 import { normalizeTitle } from '../domain/normalize';
 import { KimchiIcon } from '../components/KimchiIcon';
 import { KimchiScore, ScoreBadge } from '../components/KimchiRatingInput';
@@ -37,10 +37,6 @@ type Drops = null | 'genre' | 'mood' | 'rating' | 'more';
 const tagName = (list: { id: string; label: string }[], id: string) => list.find((t) => t.id === id)?.label ?? id;
 const GENRE_WHEEL: WheelOption<string | null>[] = [{ value: null, label: 'Any genre' }, ...GENRES.map((g) => ({ value: g.id, label: g.label }))];
 const MOOD_WHEEL: WheelOption<string | null>[] = [{ value: null, label: 'Any mood' }, ...MOODS_AND_THEMES.map((m) => ({ value: m.id, label: m.label }))];
-const RATING_WHEEL: WheelOption<number | null>[] = [
-  { value: null, label: 'Any rating' },
-  ...MIN_RATING_OPTIONS.filter((o) => o.value !== null && o.value >= 2).reverse().map((o) => ({ value: o.value, label: o.label })),
-];
 
 export function Home() {
   const app = useApp();
@@ -60,6 +56,11 @@ export function Home() {
       return () => window.clearTimeout(t);
     }
   }, [drop]);
+  // Filters that no longer have a control (watched on, format, work tags) are dropped.
+  useEffect(() => {
+    if (f.services.length || f.formats.length || f.workTags.length) setFilters({ services: [], formats: [], workTags: [] });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const ratingOn = f.minRating !== null || f.maxRating != null;
   const toggleDrop = (d: Exclude<Drops, null>) => setDrop((cur) => (cur === d ? null : d));
   useBackClose(drop !== null, () => setDrop(null));
   // First visit in a browser: offer once to put the app on the home screen.
@@ -139,7 +140,7 @@ export function Home() {
         // Genre uses the shared catalog; mood uses moods from everyone.
         if (f.genres.length && !genresMatch(item?.genres ?? [], f.genres)) return false;
         if (f.moods.length && !f.moods.some((m) => (r.moods[m] ?? 0) > 0)) return false;
-        if (f.minRating !== null && r.avgHalfSteps < f.minRating) return false;
+        if (!ratingPasses(r.avgHalfSteps, f.minRating, f.maxRating ?? null)) return false;
         if (f.years.length && !(r.year && f.years.includes(r.year))) return false;
         if (f.formats.length && !f.formats.some((x) => item?.formats?.includes(x))) return false;
         if (f.workTags.length && !f.workTags.some((x) => item?.tags?.includes(x))) return false;
@@ -215,18 +216,6 @@ export function Home() {
 
   const clearAll = () => setHome({ filters: { ...EMPTY_FILTERS, type: f.type }, shown: PAGE, page: 0 });
 
-  const chips: { key: string; text: string; remove: () => void }[] = [
-    ...(f.query.trim() ? [{ key: 'q', text: `“${f.query.trim()}”`, remove: () => setFilters({ query: '' }) }] : []),
-    ...f.genres.map((g) => ({ key: `g-${g}`, text: label(g), remove: () => setFilters({ genres: f.genres.filter((x) => x !== g) }) })),
-    ...f.moods.map((m) => ({ key: `m-${m}`, text: label(m), remove: () => setFilters({ moods: f.moods.filter((x) => x !== m) }) })),
-    ...(f.minRating !== null ? [{ key: 'r', text: `Kimchi ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}`, remove: () => setFilters({ minRating: null }) }] : []),
-    ...f.services.map((s) => ({ key: `s-${s}`, text: `Watched on ${serviceLabel(s)}`, remove: () => setFilters({ services: f.services.filter((x) => x !== s) }) })),
-    ...(f.years.length
-      ? [{ key: 'years', text: f.years.length === 1 ? String(f.years[0]) : `${Math.min(...f.years)}–${Math.max(...f.years)}`, remove: () => setFilters({ years: [] }) }]
-      : []),
-    ...f.formats.map((x) => ({ key: `f-${x}`, text: label(x), remove: () => setFilters({ formats: f.formats.filter((v) => v !== x) }) })),
-    ...f.workTags.map((x) => ({ key: `w-${x}`, text: label(x), remove: () => setFilters({ workTags: f.workTags.filter((v) => v !== x) }) })),
-  ];
 
   const resultsLine = activeCount > 0 ? `Showing ${shownCount} of ${total}` : `${total} ${total === 1 ? 'title' : 'titles'}`;
 
@@ -327,12 +316,12 @@ export function Home() {
             {f.moods.length ? tagName(MOODS_AND_THEMES, f.moods[0]) + (f.moods.length > 1 ? ` +${f.moods.length - 1}` : '') : 'Mood'}
             <IconChevronDown className="chev" />
           </button>
-          <button type="button" aria-expanded={drop === 'rating'} className={`btn${f.minRating !== null ? ' has-value' : ''}${drop === 'rating' ? ' is-open' : ''}`} onClick={() => toggleDrop('rating')}>
-            Kimchi{f.minRating !== null ? ` ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
+          <button type="button" aria-expanded={drop === 'rating'} className={`btn${ratingOn ? ' has-value' : ''}${drop === 'rating' ? ' is-open' : ''}`} onClick={() => toggleDrop('rating')}>
+            Kimchi{ratingOn ? ` ${rangeLabel(f.minRating ?? 0, f.maxRating ?? 20)}` : ''}
             <IconChevronDown className="chev" />
           </button>
-          <button type="button" aria-expanded={drop === 'more'} className={`btn${f.services.length + f.years.length + f.formats.length + f.workTags.length ? ' has-value' : ''}${drop === 'more' ? ' is-open' : ''}`} onClick={() => toggleDrop('more')}>
-            More
+          <button type="button" aria-expanded={drop === 'more'} className={`btn${f.years.length ? ' has-value' : ''}${drop === 'more' ? ' is-open' : ''}`} onClick={() => toggleDrop('more')}>
+            {f.years.length ? (f.years.length === 1 ? String(f.years[0]) : `${Math.min(...f.years)}–${Math.max(...f.years)}`) : 'Year'}
             <IconChevronDown className="chev" />
           </button>
         </ScrollRow>
@@ -346,29 +335,16 @@ export function Home() {
               <WheelPicker label="Mood & themes" options={MOOD_WHEEL} value={f.moods[0] ?? null} onChange={(v) => setFilters({ moods: v ? [v] : [] })} />
             )}
             {shownDrop === 'rating' && (
-              <WheelPicker label="Kimchi Rating" options={RATING_WHEEL} value={f.minRating} onChange={(minRating) => setFilters({ minRating })} />
+              <KimchiRange min={f.minRating ?? 0} max={f.maxRating ?? 20} onChange={(lo, hi) => setFilters(lo === 0 && hi === 20 ? { minRating: null, maxRating: null } : { minRating: lo, maxRating: hi })} />
             )}
-            {shownDrop === 'more' && <MoreFilters f={f} setFilters={setFilters} mode={mode} />}
+            {shownDrop === 'more' && <div className="year-drop"><YearRange value={f.years} onChange={(years) => setFilters({ years })} /></div>}
             <button type="button" className="filter-drop-done" onClick={() => setDrop(null)}>
               Show {shownCount} {shownCount === 1 ? 'result' : 'results'}
             </button>
           </div>
         </div>
 
-        {chips.length > 0 && (
-          <div className="active-chips" aria-label="Active filters">
-            {chips.map((c) => (
-              <button key={c.key} type="button" className="chip is-on" onClick={c.remove}>
-                {c.text} <span aria-hidden="true">✕</span>
-                <span className="sr-only"> remove filter</span>
-              </button>
-            ))}
-            <button type="button" className="btn btn-link" onClick={clearAll}>
-              Clear all
-            </button>
-          </div>
-        )}
-        <p className={activeCount > 0 ? 'results-line' : 'sr-only'} aria-live="polite">
+        <p className="sr-only" aria-live="polite">
           {resultsLine}
         </p>
 
@@ -472,62 +448,6 @@ export function Home() {
           </div>
         </Sheet>
       )}
-    </div>
-  );
-}
-
-function MoreFilters({ f, setFilters, mode }: { f: FilterState; setFilters: (p: Partial<FilterState>) => void; mode: 'mine' | 'community' }) {
-  const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  return (
-    <div className="stack">
-      {mode === 'mine' && (
-        <fieldset className="tag-picker">
-          <legend>Watched on</legend>
-          <div className="chips">
-            {SERVICES.map((s) => {
-              const on = f.services.includes(s.id);
-              return (
-                <button key={s.id} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => setFilters({ services: toggle(f.services, s.id) })}>
-                  <span className="chip-check" aria-hidden="true">{on ? '✓' : '+'}</span>
-                  {s.label}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      )}
-      <fieldset className="tag-picker">
-        <legend>Year</legend>
-        <YearRange value={f.years} onChange={(years) => setFilters({ years })} />
-      </fieldset>
-      <fieldset className="tag-picker">
-        <legend>Format</legend>
-        <div className="chips">
-          {FORMATS.map((t) => {
-            const on = f.formats.includes(t.id);
-            return (
-              <button key={t.id} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => setFilters({ formats: toggle(f.formats, t.id) })}>
-                <span className="chip-check" aria-hidden="true">{on ? '✓' : '+'}</span>
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      <fieldset className="tag-picker">
-        <legend>Independent / Commercial / Award-winning</legend>
-        <div className="chips">
-          {WORK_TAGS.map((t) => {
-            const on = f.workTags.includes(t.id);
-            return (
-              <button key={t.id} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => setFilters({ workTags: toggle(f.workTags, t.id) })}>
-                <span className="chip-check" aria-hidden="true">{on ? '✓' : '+'}</span>
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
     </div>
   );
 }

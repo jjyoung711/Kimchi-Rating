@@ -206,7 +206,7 @@ const check = (name, ok, extra = '') => {
   // --- filters keep the real rank
   await page.click('.filter-row button:has-text("Kimchi")');
   await page.waitForTimeout(500);
-  await page.click('.wheel-item:has-text("8.5+")');
+  await page.locator('.kimchi-range input').first().fill('17');
   await page.waitForTimeout(900);
   await shot('10-filter-sheet');
   await page.click('.filter-drop-done');

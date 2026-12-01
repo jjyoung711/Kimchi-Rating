@@ -95,14 +95,13 @@ export function Settings() {
       <BackBar title="Settings & backup" />
 
       <section className="card" aria-labelledby="acc-h">
-        <h2 id="acc-h">Account</h2>
+        <h2 id="acc-h">{user && profile ? <label htmlFor="nick">Nickname</label> : 'Account'}</h2>
         {!supabaseConfigured ? (
           <p className="subtle">Saved on this device.</p>
         ) : user ? (
           <>
             {profile && (
               <div className="field">
-                <label htmlFor="nick">Nickname</label>
                 <div className="row">
                   <input id="nick" value={nick ?? profile.nickname} maxLength={40} onChange={(e) => setNick(e.target.value)} />
                   {nick !== null && nick.trim() && nick.trim() !== profile.nickname && (

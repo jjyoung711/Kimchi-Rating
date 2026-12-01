@@ -682,3 +682,9 @@ html, body { overscroll-behavior-y: none; }
 .settings-page .danger-zone .btn-danger { background: var(--red); color: #fff; }
 .settings-page .danger-zone .btn-danger:hover { background: var(--red-press); }
 .settings-page .link-list a { color: inherit; }
+.year-drop { padding: 0.8rem 0.25rem 0.2rem; }
+.kimchi-range { padding: 0.6rem 0.25rem 0.2rem; }
+.kimchi-range-value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.kimchi-range-icons { display: flex; justify-content: space-between; padding: 0 2px; }
+.kimchi-range-icons .is-off { opacity: 0.18; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s; }
+.kimchi-range-icons .is-on { opacity: 1; transition: opacity 0.2s, filter 0.2s; transform: scale(1.06); }
