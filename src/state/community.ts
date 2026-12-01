@@ -13,6 +13,8 @@ export interface CommunityRow {
   raters: number;
   /** Mood id -> how many sharing users picked it. Only from users who share moods. */
   moods: Record<string, number>;
+  /** Genre id -> how many people picked it (empty until the community_genres migration is run). */
+  genres: Record<string, number>;
 }
 
 const CACHE_KEY = 'kimchi-rating:community-cache';
@@ -44,6 +46,7 @@ export async function fetchCommunity(): Promise<CommunityRow[]> {
     avgHalfSteps: Number(r.avg_half_steps),
     raters: Number(r.raters),
     moods: (r.moods as Record<string, number>) ?? {},
+    genres: (r.genres as Record<string, number>) ?? {},
   }));
 }
 

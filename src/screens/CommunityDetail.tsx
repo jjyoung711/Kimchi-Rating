@@ -63,6 +63,9 @@ export function CommunityDetail() {
   // Everyone sees written reviews. An admin also sees rating-only rows so they can remove them.
   const reviews = (raters ?? []).filter((r) => r.review?.trim() || (isAdmin && r.entry_id));
   const moods = row ? Object.entries(row.moods).sort((a, b) => b[1] - a[1]) : [];
+  // Genres people picked (with counts); before anyone picked one, the catalog's genres without counts.
+  const pickedGenres = row ? Object.entries(row.genres ?? {}).sort((a, b) => b[1] - a[1]) : [];
+  const genres: [string, number | null][] = pickedGenres.length ? pickedGenres : (item?.genres ?? []).map((g) => [g, null]);
 
   return (
     <div className="page narrow">
@@ -87,6 +90,16 @@ export function CommunityDetail() {
             <p className="subtle">No ratings for this title yet.</p>
           )}
         </section>
+
+        {genres.length > 0 && (
+          <div className="row-tags big-tags" aria-label="Genres">
+            {genres.slice(0, 6).map(([id, n]) => (
+              <span key={id} className="tag tag-genre">
+                {tagLabel(id)} {n !== null && <b>{n}</b>}
+              </span>
+            ))}
+          </div>
+        )}
 
         {moods.length > 0 && (
           <div className="row-tags big-tags" aria-label="Moods people picked">

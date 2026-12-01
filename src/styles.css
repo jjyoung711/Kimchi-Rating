@@ -711,3 +711,5 @@ html, body { overscroll-behavior-y: none; }
 .settings-foot { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 1rem 0 0; border-top: 1px solid var(--line); font-size: 0.82rem; color: #a9a39b; }
 .settings-foot a { color: #a9a39b; text-decoration: none; }
 .settings-foot a:hover { color: var(--muted); }
+.tag.tag-genre { background: #f2f0ec; color: #5f5a53; }
+.big-tags + .big-tags { margin-top: -0.4rem; }

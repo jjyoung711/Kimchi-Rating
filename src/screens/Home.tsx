@@ -138,7 +138,7 @@ export function Home() {
           if (!names.some((n) => normalizeTitle(n).includes(q))) return false;
         }
         // Genre uses the shared catalog; mood uses moods from everyone.
-        if (f.genres.length && !genresMatch(item?.genres ?? [], f.genres)) return false;
+        if (f.genres.length && !genresMatch([...(item?.genres ?? []), ...Object.keys(r.genres ?? {})], f.genres)) return false;
         if (f.moods.length && !f.moods.some((m) => (r.moods[m] ?? 0) > 0)) return false;
         if (!ratingPasses(r.avgHalfSteps, f.minRating, f.maxRating ?? null)) return false;
         if (f.years.length && !(r.year && f.years.includes(r.year))) return false;
@@ -384,6 +384,7 @@ export function Home() {
             onClear={clearAll}
             onRetry={community.reload}
             koOf={koOf}
+            genresOf={(id) => (id.startsWith('manual:') ? [] : index?.get(id)?.genres ?? [])}
             onOpen={(r) => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`)}
           />
         )}
@@ -545,6 +546,12 @@ function MyTable(props: {
   );
 }
 
+/** Most-picked genre from people's ratings; falls back to the catalog's first genre. */
+function topGenre(r: CommunityRow, catalogGenres: string[]): string | undefined {
+  const picked = Object.entries(r.genres ?? {}).sort((a, b) => b[1] - a[1]);
+  return picked[0]?.[0] ?? catalogGenres[0];
+}
+
 function CommunityTable(props: {
   state: string;
   checkedAt: string | null;
@@ -558,6 +565,7 @@ function CommunityTable(props: {
   onClear: () => void;
   onRetry: () => void;
   onOpen: (r: CommunityRow) => void;
+  genresOf: (id: string) => string[];
   koOf: (id: string | null | undefined) => string | undefined;
 }) {
   if (props.state === 'not-configured' || !supabaseConfigured)
@@ -598,7 +606,8 @@ function CommunityTable(props: {
             const avg = r.avgHalfSteps / 2;
             const top = info?.rank && info.rank <= 3 ? ` top-${info.rank}` : '';
             const ko = r.catalogId.startsWith('manual:') ? undefined : props.koOf(r.seasonId ?? r.catalogId) ?? props.koOf(r.catalogId);
-            const moods = Object.entries(r.moods).sort((x, y) => y[1] - x[1]).slice(0, 3);
+            const genre = topGenre(r, props.genresOf(r.catalogId));
+            const moods = Object.entries(r.moods).sort((x, y) => y[1] - x[1]).slice(0, genre ? 2 : 3);
             const meta = [props.showType ? CONTENT_TYPE_LABEL[r.contentType] : null, r.year].filter(Boolean).join(' · ');
             return (
               <div className={`rank-row${top}`} role="row" key={props.keyOf(r)}>
@@ -607,8 +616,9 @@ function CommunityTable(props: {
                   <button type="button" className="row-link" onClick={() => props.onOpen(r)}>
                     <span className="t">{r.title}</span>
                     <span className="s">{[ko, meta].filter(Boolean).join(' · ')}</span>
-                    {moods.length > 0 && (
+                    {(genre || moods.length > 0) && (
                       <span className="row-tags">
+                        {genre && <span className="tag tag-genre">{label(genre)}</span>}
                         {moods.map(([id]) => (
                           <span key={id} className="tag">{label(id)}</span>
                         ))}
