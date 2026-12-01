@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { IconClose } from './Icons';
 
-/** Accessible modal sheet (no browser alert/confirm dialogs). Esc and the Close button close it. */
+/** Accessible modal sheet (no browser alert/confirm dialogs). Esc, the Close button and the phone's Back button close it. */
 export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
@@ -28,7 +28,20 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
     };
     document.addEventListener('keydown', onKey);
     document.body.classList.add('no-scroll');
+    // The phone's Back button closes the sheet instead of leaving the screen:
+    // add a history entry for the open sheet and close when it is popped.
+    const mark = `sheet-${Math.random().toString(36).slice(2)}`;
+    let popped = false;
+    window.history.pushState({ ...(window.history.state ?? {}), sheet: mark }, '');
+    const onPop = () => {
+      popped = true;
+      closeRef.current();
+    };
+    window.addEventListener('popstate', onPop);
     return () => {
+      window.removeEventListener('popstate', onPop);
+      // Closed some other way: drop our history entry, unless the app already moved to another screen.
+      if (!popped && (window.history.state as { sheet?: string } | null)?.sheet === mark) window.history.back();
       document.removeEventListener('keydown', onKey);
       document.body.classList.remove('no-scroll');
       (prevFocus.current as HTMLElement | null)?.focus?.();

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TouchEvent as RTouchEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
@@ -47,6 +47,28 @@ export function Home() {
   const community = useCommunity(mode === 'community');
   useRelinkManualEntries(ready, entries, index, app.saveEntry);
   const koOf = (id: string | null | undefined) => (id ? index?.get(id)?.titleKo : undefined);
+  // Swipe left / right on the list to switch between Everyone and Mine.
+  const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
+  const onSwipeStart = (e: RTouchEvent) => {
+    const el = e.target as HTMLElement;
+    if (e.touches.length !== 1 || el.closest('.type-tabs, .filter-row, .chips, input, textarea, select, .year-range, .sheet-backdrop')) {
+      swipe.current = null;
+      return;
+    }
+    const t = e.touches[0];
+    swipe.current = { x: t.clientX, y: t.clientY, t: Date.now() };
+  };
+  const onSwipeEnd = (e: RTouchEvent) => {
+    const s0 = swipe.current;
+    swipe.current = null;
+    if (!s0) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - s0.x;
+    const dy = t.clientY - s0.y;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - s0.t > 800) return;
+    const next = dx < 0 ? 'mine' : 'community';
+    if (next !== mode) setHome({ mode: next, shown: PAGE, page: 0 });
+  };
   const setFilters = (patch: Partial<FilterState>) => setHome({ filters: { ...f, ...patch }, shown: PAGE, page: 0 });
 
   // Restore the list position after coming back from a detail or edit screen.
@@ -203,7 +225,7 @@ export function Home() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" onTouchStart={onSwipeStart} onTouchEnd={onSwipeEnd}>
         {app.user && <ImportGuestBanner />}
         <div className="mode-switch" role="group" aria-label="Which ranking">
           {(['community', 'mine'] as const).map((m) => (
