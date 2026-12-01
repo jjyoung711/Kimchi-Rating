@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CatalogIndex } from '../../src/domain/searchIndex';
 import { normalizeTitle } from '../../src/domain/normalize';
 import catalog from '../../src/generated/catalog.json';
+import config from '../../catalog/config.json';
 import type { CatalogItem } from '../../src/domain/types';
 import { matchTags } from '../../src/components/TagPicker';
 import { MOODS_AND_THEMES } from '../../src/taxonomy/moods';
@@ -50,6 +51,12 @@ describe('title search', () => {
     const typo = index.search('Decendants', 'drama');
     expect(names(typo.otherMatches)).toContain('Descendants of the Sun (2016)');
   });
+  it('finds titles added from Wikipedia categories, by English or Korean name', () => {
+    expect(names(index.search('My Mister', 'drama').inType)).toContain('My Mister (2018)');
+    expect(names(index.search('나의 아저씨', 'drama').inType)).toContain('My Mister (2018)');
+    expect(names(index.search('솔로지옥', 'tv_show').inType)).toContain("Single's Inferno (2021)");
+    expect(names(index.search('겨울연가', 'drama').inType)).toContain('Winter Sonata (2002)');
+  });
   it('every catalog item has a source URL and a check date', () => {
     for (const it of index.all()) {
       expect(it.sources.length, it.id).toBeGreaterThan(0);
@@ -57,8 +64,9 @@ describe('title search', () => {
         expect(s.url).toMatch(/^https:\/\//);
         expect(s.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
-      // Long-running series that started earlier are in scope only if they aired in 2010 or later.
-      if (it.year && it.year < 2010) expect(it.ongoing || (it.endYear ?? 0) >= 2010, it.id).toBe(true);
+      // Long-running series that started earlier are in scope only if they aired in the scope start year or later.
+      const start = config.scopeStartYear;
+      if (it.year && it.year < start) expect(it.ongoing || (it.endYear ?? 0) >= start, it.id).toBe(true);
       if (it.year) expect(it.year).toBeLessThanOrEqual(2026);
     }
   });

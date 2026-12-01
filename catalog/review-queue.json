@@ -1,5 +1,5 @@
 {
- "count": 124,
+ "count": 122,
  "items": [
   {
    "type": "unknown",
@@ -180,15 +180,6 @@
    ]
   },
   {
-   "title": "1987: When the Day Comes",
-   "year": 2017,
-   "type": "movie",
-   "reason": "no Korean title on the source; Korean production not confirmed",
-   "sources": [
-    "https://en.wikipedia.org/wiki/List_of_South_Korean_films_of_2017"
-   ]
-  },
-  {
    "title": "Land of Happiness",
    "year": 2018,
    "type": "movie",
@@ -234,15 +225,6 @@
    ]
   },
   {
-   "title": "Mickey 17",
-   "year": 2025,
-   "type": "movie",
-   "reason": "no Korean title on the source; Korean production not confirmed",
-   "sources": [
-    "https://en.wikipedia.org/wiki/List_of_South_Korean_films_of_2025"
-   ]
-  },
-  {
    "title": "The Assassin(s)",
    "year": 2026,
    "type": "movie",
@@ -257,7 +239,8 @@
    "type": "drama",
    "reason": "same work listed with different years; needs manual check",
    "sources": [
-    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q24248000"
    ]
   },
   {
@@ -266,7 +249,8 @@
    "type": "drama",
    "reason": "same work listed with different years; needs manual check",
    "sources": [
-    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q25893524"
    ]
   },
   {
@@ -338,7 +322,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2021_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2021_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q105409979"
    ]
   },
   {
@@ -356,7 +341,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q111190615"
    ]
   },
   {
@@ -365,7 +351,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q108869539"
    ]
   },
   {
@@ -428,7 +415,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130211747"
    ]
   },
   {
@@ -437,7 +425,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q111820593"
    ]
   },
   {
@@ -446,7 +435,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q124611023"
    ]
   },
   {
@@ -455,7 +445,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131399905"
    ]
   },
   {
@@ -473,7 +464,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131429579"
    ]
   },
   {
@@ -482,7 +474,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q124128670"
    ]
   },
   {
@@ -500,7 +493,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130372681"
    ]
   },
   {
@@ -509,7 +503,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q123819546"
    ]
   },
   {
@@ -518,7 +513,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133635461"
    ]
   },
   {
@@ -527,7 +523,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131746501"
    ]
   },
   {
@@ -536,7 +533,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q127411915"
    ]
   },
   {
@@ -545,7 +543,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130377383"
    ]
   },
   {
@@ -563,7 +562,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131837705"
    ]
   },
   {
@@ -572,7 +572,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q117353211"
    ]
   },
   {
@@ -581,7 +582,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131416790"
    ]
   },
   {
@@ -590,7 +592,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q132144235"
    ]
   },
   {
@@ -599,7 +602,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131702215"
    ]
   },
   {
@@ -617,7 +621,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133163955"
    ]
   },
   {
@@ -635,7 +640,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q122854712"
    ]
   },
   {
@@ -653,7 +659,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q126679425"
    ]
   },
   {
@@ -671,7 +678,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133521033"
    ]
   },
   {
@@ -680,7 +688,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133042255"
    ]
   },
   {
@@ -689,7 +698,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131541824"
    ]
   },
   {
@@ -698,7 +708,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131717910"
    ]
   },
   {
@@ -707,7 +718,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131717000"
    ]
   },
   {
@@ -716,7 +728,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134105230"
    ]
   },
   {
@@ -725,7 +738,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133894482"
    ]
   },
   {
@@ -734,7 +748,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131393572"
    ]
   },
   {
@@ -743,7 +758,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131469214"
    ]
   },
   {
@@ -752,7 +768,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134542307"
    ]
   },
   {
@@ -761,7 +778,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133265118"
    ]
   },
   {
@@ -770,7 +788,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131437744"
    ]
   },
   {
@@ -779,7 +798,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131453436"
    ]
   },
   {
@@ -788,7 +808,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134485950"
    ]
   },
   {
@@ -815,7 +836,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135295160"
    ]
   },
   {
@@ -824,7 +846,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q132859860"
    ]
   },
   {
@@ -833,7 +856,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134704538"
    ]
   },
   {
@@ -842,7 +866,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135208941"
    ]
   },
   {
@@ -851,7 +876,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130597380"
    ]
   },
   {
@@ -860,7 +886,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q132888605"
    ]
   },
   {
@@ -869,7 +896,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134654601"
    ]
   },
   {
@@ -878,7 +906,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134029447"
    ]
   },
   {
@@ -887,7 +916,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134318846"
    ]
   },
   {
@@ -896,7 +926,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134892131"
    ]
   },
   {
@@ -905,7 +936,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130784396"
    ]
   },
   {
@@ -923,7 +955,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130213443"
    ]
   },
   {
@@ -932,7 +965,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130596425"
    ]
   },
   {
@@ -941,7 +975,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131724637"
    ]
   },
   {
@@ -950,7 +985,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q132130031"
    ]
   },
   {
@@ -959,7 +995,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135673232"
    ]
   },
   {
@@ -977,7 +1014,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135552567"
    ]
   },
   {
@@ -986,7 +1024,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q134720217"
    ]
   },
   {
@@ -995,7 +1034,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q136298745"
    ]
   },
   {
@@ -1004,7 +1044,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133753965"
    ]
   },
   {
@@ -1013,7 +1054,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135458251"
    ]
   },
   {
@@ -1022,7 +1064,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135043115"
    ]
   },
   {
@@ -1031,7 +1074,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q132209543"
    ]
   },
   {
@@ -1040,7 +1084,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q136243480"
    ]
   },
   {
@@ -1049,7 +1094,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q136584785"
    ]
   },
   {
@@ -1058,7 +1104,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135818774"
    ]
   },
   {
@@ -1067,7 +1114,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131302259"
    ]
   },
   {
@@ -1103,7 +1151,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q131822507"
    ]
   },
   {
@@ -1112,7 +1161,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135923528"
    ]
   },
   {
@@ -1121,7 +1171,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q133448548"
    ]
   },
   {
@@ -1130,7 +1181,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q136642313"
    ]
   },
   {
@@ -1139,7 +1191,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q118366920"
    ]
   },
   {
@@ -1148,7 +1201,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q135293697"
    ]
   },
   {

@@ -1,8 +1,8 @@
 /**
- * Two-handle year slider (2010–2026). Drag either handle; put both on the same year for a single year.
+ * Two-handle year slider (1990–2026). Drag either handle; put both on the same year for a single year.
  * value = [] means "any year"; otherwise the list of years in the chosen range.
  */
-export const YEAR_MIN = 2010;
+export const YEAR_MIN = 1990;
 export const YEAR_MAX = 2026;
 
 export function YearRange({ value, onChange }: { value: number[]; onChange: (years: number[]) => void }) {
