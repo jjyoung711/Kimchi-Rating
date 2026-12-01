@@ -136,6 +136,8 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(500);
   check('watched step', (await step()) === 'Where did you watch it?');
   await page.locator('.chip:has-text("Rakuten Viki")').click();
+  await page.locator('.chip:has-text("Netflix")').click();
+  await shot('06b-add-watched');
   await page.click('button:has-text("Next")');
   await page.waitForTimeout(500);
   check('review step', (await step()) === 'Write a review');
@@ -189,7 +191,7 @@ const check = (name, ok, extra = '') => {
   await page.waitForSelector('text=My entry');
   check('kimchi gauge on detail', (await page.locator('.kimchi-gauge .kimchi').count()) === 10);
   await shot('08-detail', true);
-  await page.click('.backbar button:has-text("Back")');
+  await page.click('.backbar button[aria-label="Back"]');
   await page.waitForSelector('h1:has-text("Top Ranking")');
 
   // --- search my rankings: quick results across all types, tap opens edit
@@ -205,9 +207,18 @@ const check = (name, ok, extra = '') => {
   await page.fill('#rank-search', '');
   // --- filters keep the real rank
   await page.click('.filter-row button:has-text("Kimchi")');
-  await page.click('.sheet button:has-text("8.5+")');
+  await page.waitForTimeout(500);
+  {
+    const bx = await page.locator('[data-testid="kimchi-range"]').boundingBox();
+    const cx = (n) => bx.x + (bx.width * (n - 0.5)) / 10;
+    await page.mouse.move(cx(8), bx.y + bx.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(cx(10), bx.y + bx.height / 2, { steps: 4 });
+    await page.mouse.up();
+  }
+  await page.waitForTimeout(900);
   await shot('10-filter-sheet');
-  await page.click('.sheet-foot button');
+  await page.click('.filter-drop-done');
   const filtered = await page.locator('.rank-row').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
   check('min rating filter', filtered.length === 2, filtered.join(' | '));
 
@@ -239,7 +250,7 @@ const check = (name, ok, extra = '') => {
   await page.reload();
   await page.waitForTimeout(1200);
   check('draft survives reload', (await step()) === before && (await page.content()).includes('Train to Busan'), `${before} -> ${await step()}`);
-  await page.click('.flow-top button:has-text("Close")').catch(() => page.click('.flow-top button'));
+  await page.click('.flow-top button[aria-label^="Close"]').catch(() => page.click('.flow-top button'));
   await page.waitForTimeout(300);
   if (await page.locator('.sheet-foot button:has-text("Leave")').count()) await page.click('.sheet-foot button:has-text("Leave")');
   await page.waitForTimeout(500);

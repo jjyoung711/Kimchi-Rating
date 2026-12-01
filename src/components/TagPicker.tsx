@@ -19,7 +19,7 @@ interface Props {
   custom?: string[];
   onCustomChange?: (tags: string[]) => void;
   moreLabel: string;
-  searchLabel: string;
+  searchLabel?: string;
   /** Keep the legend for screen readers only (the screen already has a big heading). */
   legendHidden?: boolean;
 }
@@ -29,20 +29,19 @@ interface Props {
  * Selected items always stay visible, even when "More" is closed.
  * Selection is shown with a check mark and text, not colour alone.
  */
-export function TagPicker({ legend, hint, tags, quick, selected, onChange, custom = [], onCustomChange, moreLabel, searchLabel, legendHidden }: Props) {
+export function TagPicker({ legend, hint, tags, quick, selected, onChange, custom = [], onCustomChange, moreLabel, legendHidden }: Props) {
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState('');
   const [newTag, setNewTag] = useState('');
-  const searchId = useId();
+  const ownId = useId();
   const byId = useMemo(() => new Map(tags.map((t) => [t.id, t])), [tags]);
 
   const toggle = (id: string) => onChange(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
 
   const visible = useMemo(() => {
-    if (open) return matchTags(tags, q);
+    if (open) return tags;
     const ids = [...quick, ...selected.filter((s) => !quick.includes(s))];
     return ids.map((id) => byId.get(id)).filter(Boolean) as TagDef[];
-  }, [open, q, tags, quick, selected, byId]);
+  }, [open, tags, quick, selected, byId]);
 
   const addCustom = () => {
     const t = newTag.trim().slice(0, 40);
@@ -77,30 +76,30 @@ export function TagPicker({ legend, hint, tags, quick, selected, onChange, custo
       <button type="button" className="btn btn-link" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? 'Show fewer' : moreLabel}
       </button>
-      {open && (
-        <div className="tag-more">
-          <label htmlFor={searchId}>{searchLabel}</label>
-          <input id={searchId} type="search" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
-          {onCustomChange && (
-            <div className="row">
-              <input
-                aria-label="Add your own tag"
-                placeholder="Add your own tag"
-                value={newTag}
-                maxLength={40}
-                onChange={(e) => setNewTag(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    addCustom();
-                  }
-                }}
-              />
-              <button type="button" className="btn" onClick={addCustom} disabled={!newTag.trim()}>
+      {open && onCustomChange && (
+        <div className="tag-more tag-own">
+          <label htmlFor={ownId} className="tag-own-label">Add your own</label>
+          <div className="tag-own-field">
+            <input
+              id={ownId}
+              value={newTag}
+              maxLength={40}
+              enterKeyHint="done"
+              autoComplete="off"
+              onChange={(e) => setNewTag(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  addCustom();
+                }
+              }}
+            />
+            {newTag.trim() && (
+              <button type="button" className="tag-own-add" onClick={addCustom}>
                 Add
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       )}
     </fieldset>

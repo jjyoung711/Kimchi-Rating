@@ -15,6 +15,8 @@ export interface FilterState {
   genres: string[];
   moods: string[];
   minRating: number | null;
+  /** Upper end of the Kimchi range in half-steps; null/absent = no upper limit. */
+  maxRating?: number | null;
   services: string[];
   years: number[];
   formats: string[];
@@ -27,6 +29,7 @@ export const EMPTY_FILTERS: FilterState = {
   genres: [],
   moods: [],
   minRating: null,
+  maxRating: null,
   services: [],
   years: [],
   formats: [],
@@ -55,15 +58,15 @@ export function anyOf<T>(have: T[], wanted: T[]): boolean {
   return wanted.some((w) => have.includes(w));
 }
 
-export function ratingPasses(halfSteps: number | null, min: number | null): boolean {
-  if (min === null) return true; // Any rating, Not rated included
+export function ratingPasses(halfSteps: number | null, min: number | null, max: number | null = null): boolean {
+  if (min === null && max == null) return true; // Any rating, Not rated included
   if (halfSteps === null) return false;
-  return halfSteps >= min;
+  return halfSteps >= (min ?? 0) && (max == null || halfSteps <= max);
 }
 
 export function countActiveFilters(f: FilterState): number {
   return (
-    f.genres.length + f.moods.length + (f.minRating !== null ? 1 : 0) + f.services.length + f.years.length + f.formats.length + f.workTags.length
+    f.genres.length + f.moods.length + (f.minRating !== null || f.maxRating != null ? 1 : 0) + f.services.length + f.years.length + f.formats.length + f.workTags.length
   );
 }
 
@@ -83,7 +86,7 @@ export function entryMatches(
   // The user's own genres always win (edited genres are applied).
   if (!genresMatch(e.genres, f.genres)) return false;
   if (!anyOf(e.moods, f.moods)) return false;
-  if (!ratingPasses(e.ratingHalfSteps, f.minRating)) return false;
+  if (!ratingPasses(e.ratingHalfSteps, f.minRating, f.maxRating ?? null)) return false;
   if (!anyOf(e.watchedOn.map((w) => w.id), f.services)) return false;
   if (f.years.length && !(e.year != null && f.years.includes(e.year))) return false;
   if (f.formats.length || f.workTags.length) {
