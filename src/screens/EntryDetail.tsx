@@ -64,7 +64,7 @@ export function EntryDetail() {
         {e.syncState === 'pending' && <p className="pill">Pending sync — saved on this device, not online yet</p>}
 
         <section className="detail-score" aria-label={`My Kimchi Rating: ${ariaScore(e.ratingHalfSteps)}`}>
-          <h3>My Kimchi Rating</h3>
+          <h3 className="sr-only">My Kimchi Rating</h3>
           {e.ratingHalfSteps !== null ? (
             <KimchiGauge score={e.ratingHalfSteps / 2} label={ariaScore(e.ratingHalfSteps)} caption={formatScoreOutOf10(e.ratingHalfSteps)} />
           ) : (

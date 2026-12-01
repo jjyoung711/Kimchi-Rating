@@ -11,7 +11,8 @@ import { MOODS_AND_THEMES, QUICK_MOODS } from '../taxonomy/moods';
 import { SERVICES, serviceLabel } from '../taxonomy/services';
 import { normalizeTitle } from '../domain/normalize';
 import { KimchiIcon } from '../components/KimchiIcon';
-import { ScoreBadge } from '../components/KimchiRatingInput';
+import { KimchiScore, ScoreBadge } from '../components/KimchiRatingInput';
+import { useRelinkManualEntries } from '../state/relink';
 import { TagPicker } from '../components/TagPicker';
 import { Sheet } from '../components/Sheet';
 import { formatAverage } from '../domain/rating';
@@ -41,6 +42,8 @@ export function Home() {
     if (!isStandalone() && !installOfferSeen()) setSheet('install');
   }, []);
   const community = useCommunity(mode === 'community');
+  useRelinkManualEntries(ready, entries, index, app.saveEntry);
+  const koOf = (id: string | null | undefined) => (id ? index?.get(id)?.titleKo : undefined);
   const setFilters = (patch: Partial<FilterState>) => setHome({ filters: { ...f, ...patch }, shown: PAGE });
 
   // Restore the list position after coming back from a detail or edit screen.
@@ -176,7 +179,7 @@ export function Home() {
     <div className="page home page-enter">
       <header className="topbar">
         <Link to="/" className="brand" aria-label="Kimchi Rating, home">
-          <KimchiIcon size={40} />
+          <KimchiIcon size={46} />
           <span className="brand-name">Kimchi Rating</span>
         </Link>
         <div className="topbar-actions">
@@ -192,7 +195,7 @@ export function Home() {
       <main id="main">
         {app.user && <ImportGuestBanner />}
         <div className="mode-switch" role="group" aria-label="Which ranking">
-          {(['mine', 'community'] as const).map((m) => (
+          {(['community', 'mine'] as const).map((m) => (
             <button
               key={m}
               type="button"
@@ -200,8 +203,7 @@ export function Home() {
               aria-pressed={mode === m}
               onClick={() => setHome({ mode: m, shown: PAGE })}
             >
-              {mode === m && <span aria-hidden="true">✓ </span>}
-              {m === 'mine' ? 'My Ranking' : 'Community Ranking'}
+              {m === 'mine' ? 'Mine' : 'Everyone'}
             </button>
           ))}
         </div>
@@ -250,9 +252,7 @@ export function Home() {
           </div>
         )}
 
-        <div className="title-row">
-          <h1>Top Ranking</h1>
-        </div>
+        <h1 className="sr-only">Top Ranking</h1>
 
         <ScrollRow className="type-tabs" label="Content type">
           {(['all', ...CONTENT_TYPES] as const).map((t) => (
@@ -273,7 +273,7 @@ export function Home() {
             <IconChevronDown className="chev" />
           </button>
           <button type="button" className={`btn${f.minRating !== null ? ' has-value' : ''}`} onClick={() => setSheet('rating')}>
-            Kimchi rating{f.minRating !== null ? `: ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
+            Kimchi{f.minRating !== null ? `: ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
             <IconChevronDown className="chev" />
           </button>
           <button type="button" className={`btn${f.services.length + f.years.length + f.formats.length + f.workTags.length ? ' has-value' : ''}`} onClick={() => setSheet('more')}>
@@ -313,6 +313,7 @@ export function Home() {
             onAll={() => setFilters({ type: 'all' })}
             onOpen={(id) => navigate(`/entry/${id}/edit`)}
             loadError={app.loadError}
+            koOf={koOf}
           />
         ) : (
           <CommunityTable
@@ -327,6 +328,7 @@ export function Home() {
             filtered={activeCount > 0}
             onClear={clearAll}
             onRetry={community.reload}
+            koOf={koOf}
             onOpen={(r) => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`)}
           />
         )}
@@ -519,18 +521,8 @@ function MoreFilters({ f, setFilters, entries, mode }: { f: FilterState; setFilt
   );
 }
 
-function subline(e: DiaryEntry, showType: boolean) {
-  const bits: string[] = [];
-  if (showType) bits.push(CONTENT_TYPE_LABEL[e.contentType]);
-  if (e.year) bits.push(String(e.year));
-  const tags = [...e.genres.map(label), ...(e.customGenres ?? []), ...e.moods.map(label), ...(e.customMoods ?? [])];
-  if (tags.length) bits.push(tags.slice(0, 2).join(', ') + (tags.length > 2 ? ` +${tags.length - 2}` : ''));
-  const svc = e.watchedOn.map((w) => (w.id === 'other' && w.detail ? w.detail : serviceLabel(w.id)));
-  if (svc.length) bits.push(svc.slice(0, 1).join(', ') + (svc.length > 1 ? ` +${svc.length - 1}` : ''));
-  return bits;
-}
-
 function MyTable(props: {
+  koOf: (id: string | null | undefined) => string | undefined;
   ready: boolean;
   entries: DiaryEntry[];
   ranks: Map<string, RankInfo>;
@@ -594,8 +586,9 @@ function MyTable(props: {
         const r = props.ranks.get(e.id);
         const rank = formatRank(r);
         const top = r?.rank && r.rank <= 3 ? ` top-${r.rank}` : '';
-        const bits = subline(e, props.showType);
-        const tags = [...e.genres.map(label), ...(e.customGenres ?? []), ...e.moods.map(label), ...(e.customMoods ?? [])];
+        const tags = [...e.moods.map(label), ...(e.customMoods ?? []), ...e.genres.map(label), ...(e.customGenres ?? [])];
+        const ko = props.koOf(e.catalogId);
+        const meta = [props.showType ? CONTENT_TYPE_LABEL[e.contentType] : null, e.year].filter(Boolean).join(' · ');
         return (
           <div className={`rank-row${top}`} role="row" key={e.id}>
             <span role="cell" className="c-rank" aria-label={r?.rank ? `Rank ${r.tied ? 'tied ' : ''}${r.rank}` : 'No rank, not rated'}>
@@ -604,14 +597,19 @@ function MyTable(props: {
             <span role="cell" className="c-title">
               <button type="button" className="row-link" onClick={() => props.onOpen(e.id)}>
                 <span className="t">{e.title}</span>
-                <span className="s">{bits.join(' · ')}</span>
+                <span className="s">{[ko, meta].filter(Boolean).join(' · ')}</span>
+                {tags.length > 0 && (
+                  <span className="row-tags">
+                    {tags.slice(0, 2).map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </span>
+                )}
                 {e.syncState === 'pending' && <span className="pill">Pending sync</span>}
               </button>
             </span>
-            <span role="cell" className="c-extra">{tags.slice(0, 3).join(', ')}{tags.length > 3 ? ` +${tags.length - 3}` : ''}</span>
-            <span role="cell" className="c-extra">{e.watchedOn.map((w) => serviceLabel(w.id)).join(', ')}</span>
             <span role="cell" className="c-score">
-              <ScoreBadge value={e.ratingHalfSteps} />
+              <KimchiScore value={e.ratingHalfSteps === null ? null : e.ratingHalfSteps / 2} size={r?.rank === 1 ? 68 : 54} label={e.ratingHalfSteps === null ? 'Not rated' : `${e.ratingHalfSteps / 2} out of 10`} />
             </span>
           </div>
         );
@@ -633,6 +631,7 @@ function CommunityTable(props: {
   onClear: () => void;
   onRetry: () => void;
   onOpen: (r: CommunityRow) => void;
+  koOf: (id: string | null | undefined) => string | undefined;
 }) {
   if (props.state === 'not-configured' || !supabaseConfigured)
     return (
@@ -679,35 +678,38 @@ function CommunityTable(props: {
             const info = props.ranks.get(props.keyOf(r));
             const avg = r.avgHalfSteps / 2;
             const top = info?.rank && info.rank <= 3 ? ` top-${info.rank}` : '';
+            const ko = r.catalogId.startsWith('manual:') ? undefined : props.koOf(r.seasonId ?? r.catalogId) ?? props.koOf(r.catalogId);
+            const moods = Object.entries(r.moods).sort((x, y) => y[1] - x[1]).slice(0, 3);
+            const meta = [props.showType ? CONTENT_TYPE_LABEL[r.contentType] : null, r.year].filter(Boolean).join(' · ');
             return (
               <div className={`rank-row${top}`} role="row" key={props.keyOf(r)}>
                 <span role="cell" className="c-rank"><span className="rank-num">{formatRank(info)}</span></span>
                 <span role="cell" className="c-title">
                   <button type="button" className="row-link" onClick={() => props.onOpen(r)}>
                     <span className="t">{r.title}</span>
-                    <span className="s">
-                      {[props.showType ? CONTENT_TYPE_LABEL[r.contentType] : null, r.year].filter(Boolean).join(' · ')}
-                    </span>
+                    <span className="s">{[ko, meta].filter(Boolean).join(' · ')}</span>
+                    {moods.length > 0 && (
+                      <span className="row-tags">
+                        {moods.map(([id]) => (
+                          <span key={id} className="tag">{label(id)}</span>
+                        ))}
+                      </span>
+                    )}
                   </button>
                 </span>
                 <span role="cell" className="c-score">
-                  <span className="score-badge" aria-label={`Average ${formatAverage(avg)} out of 10 kimchis from ${r.raters} ${r.raters === 1 ? 'rating' : 'ratings'}`}>
-                    <KimchiIcon size={30} />
-                    <span aria-hidden="true">
-                      <strong>{formatAverage(avg)}</strong>
-                      <span className="score-max"> / 10</span>
-                      <span className="raters">
-                        {r.raters} {r.raters === 1 ? 'rating' : 'ratings'}
-                      </span>
-                    </span>
-                  </span>
+                  <KimchiScore
+                    value={Number(formatAverage(avg))}
+                    size={info?.rank === 1 ? 68 : 54}
+                    sub={`${r.raters} ${r.raters === 1 ? "rating" : "ratings"}`}
+                    label={`Average ${formatAverage(avg)} out of 10 from ${r.raters} ${r.raters === 1 ? 'rating' : 'ratings'}`}
+                  />
                 </span>
               </div>
             );
           })}
         </div>
       )}
-      {props.checkedAt && props.state !== 'error' && <p className="subtle small">Last checked {new Date(props.checkedAt).toLocaleString()}</p>}
     </>
   );
 }

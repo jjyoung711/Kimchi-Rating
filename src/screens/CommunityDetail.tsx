@@ -4,7 +4,7 @@ import { useCommunity, fetchRaters, type Rater } from '../state/community';
 import { useCatalog } from '../state/catalog';
 import { useApp } from '../state/AppContext';
 import { CONTENT_TYPE_LABEL } from '../domain/types';
-import { formatAverage, formatScoreOutOf10 } from '../domain/rating';
+import { formatAverage } from '../domain/rating';
 import { KimchiGauge, ScoreBadge } from '../components/KimchiRatingInput';
 import { tagLabel } from '../taxonomy/labels';
 import { BackBar } from './EntryForm';
@@ -39,14 +39,12 @@ export function CommunityDetail() {
 
   return (
     <div className="page narrow">
-      <BackBar title="Community Ranking" />
+      <BackBar title="" />
       <article className="detail">
-        <p className="kicker">{row ? CONTENT_TYPE_LABEL[row.contentType] : item ? CONTENT_TYPE_LABEL[item.type] : ''}</p>
         <h2 className="detail-title">{title}</h2>
-        <p className="subtle">{[row?.year ?? item?.year, item?.titleKo].filter(Boolean).join(' · ')}</p>
+        <p className="subtle">{[item?.titleKo, row ? CONTENT_TYPE_LABEL[row.contentType] : item ? CONTENT_TYPE_LABEL[item.type] : null, row?.year ?? item?.year].filter(Boolean).join(' · ')}</p>
 
         <section className="detail-score">
-          <h3>Average Kimchi Rating</h3>
           {row ? (
             <>
               <KimchiGauge
@@ -62,24 +60,25 @@ export function CommunityDetail() {
           )}
         </section>
 
-        <section>
-          <h3>My Kimchi Rating</h3>
-          {mine ? (
-            <p>
-              {formatScoreOutOf10(mine.ratingHalfSteps)} · <Link to={`/entry/${mine.id}`}>Open my entry</Link>
-            </p>
-          ) : (
-            <Link className="btn btn-primary" to={`/add?catalog=${encodeURIComponent(catalogId)}${seasonId ? `&season=${encodeURIComponent(seasonId)}` : ''}`}>
-              + Add to my diary
-            </Link>
-          )}
-        </section>
-
         {moods.length > 0 && (
-          <section>
-            <h3>Moods people picked</h3>
-            <p>{moods.slice(0, 8).map(([id, n]) => `${tagLabel(id)} (${n})`).join(', ')}</p>
-          </section>
+          <div className="row-tags big-tags" aria-label="Moods people picked">
+            {moods.slice(0, 8).map(([id, n]) => (
+              <span key={id} className="tag">
+                {tagLabel(id)} <b>{n}</b>
+              </span>
+            ))}
+          </div>
+        )}
+
+        {mine ? (
+          <Link className="my-score-link" to={`/entry/${mine.id}/edit`}>
+            <span>Mine</span>
+            <ScoreBadge value={mine.ratingHalfSteps} />
+          </Link>
+        ) : catalogId.startsWith('manual:') ? null : (
+          <Link className="btn btn-primary btn-wide" to={`/add?catalog=${encodeURIComponent(catalogId)}${seasonId ? `&season=${encodeURIComponent(seasonId)}` : ''}`}>
+            + Rate it
+          </Link>
         )}
 
         <section>

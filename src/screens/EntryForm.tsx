@@ -276,7 +276,11 @@ export function EntryForm() {
     );
   }
 
-  const canSave = d.title.trim().length > 0 && !saving && !duplicateOf;
+  // Titles must come from the verified list, so everyone's rating of the same show lands in one place.
+  // An older entry that was typed in by hand can still be saved as it is.
+  const keptManual = editing && !!existing && !existing.catalogId && d.title === existing.title;
+  const titleOk = !!d.title.trim() && (!!d.catalogId || keptManual);
+  const canSave = titleOk && !saving && !duplicateOf;
 
   const save = async () => {
     if (saving) return;
@@ -376,7 +380,7 @@ export function EntryForm() {
   // Enter key = the main button on this screen.
   const primary = () => {
     if (step === 'title') {
-      if (d.title.trim() && !duplicateOf) editing ? back() : go(seasons.length && !d.seasonId ? 'season' : 'rating');
+      if (titleOk && !duplicateOf) editing ? back() : go(seasons.length && !d.seasonId ? 'season' : 'rating');
     } else if (step === 'type') go('title');
   };
 
@@ -492,7 +496,6 @@ export function EntryForm() {
             value={d.title}
             onChange={(title) => set({ title, catalogId: null, seasonId: null, manual: false })}
             onPick={onPick}
-            onManual={(title) => set({ title, catalogId: null, seasonId: null, manual: true })}
             inDiary={inDiary}
             onOpenExisting={(eid) => exitFlow(() => navigate(`/entry/${eid}`, { replace: true }))}
           />
@@ -501,22 +504,6 @@ export function EntryForm() {
               ✓ {item.title}
               {item.year ? ` (${item.year})` : ''} · {CONTENT_TYPE_LABEL[item.type]}
             </p>
-          )}
-          {!d.catalogId && d.title.trim() && (d.manual || !index) && (
-            <div className="manual-box">
-              <p className="hint">{d.manual ? 'Added manually. It stays separate from the shared title list.' : 'Not chosen from the list yet.'}</p>
-              <label htmlFor="year-input">Year (optional)</label>
-              <input
-                id="year-input"
-                inputMode="numeric"
-                className="input-short"
-                value={d.year ?? ''}
-                onChange={(e) => {
-                  const v = e.target.value.replace(/\D/g, '').slice(0, 4);
-                  set({ year: v ? Number(v) : null });
-                }}
-              />
-            </div>
           )}
           {duplicateOf && (
             <div className="notice" role="status">
@@ -529,7 +516,7 @@ export function EntryForm() {
         </>
       );
       bar = (
-        <button type="submit" className="btn btn-primary" disabled={!d.title.trim() || !!duplicateOf}>
+        <button type="submit" className="btn btn-primary" disabled={!titleOk || !!duplicateOf}>
           {editing ? 'Done' : 'Next'}
         </button>
       );

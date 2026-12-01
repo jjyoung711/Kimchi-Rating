@@ -85,7 +85,7 @@ function loadHome(lastType: AppSettings['lastContentType']): HomeView {
   } catch {
     /* ignore */
   }
-  return { mode: 'mine', filters: { ...EMPTY_FILTERS, type: 'drama' }, scrollY: 0, shown: 60 } as HomeView & { _t?: typeof lastType };
+  return { mode: supabaseConfigured ? 'community' : 'mine', filters: { ...EMPTY_FILTERS, type: 'all' }, scrollY: 0, shown: 60 } as HomeView & { _t?: typeof lastType };
 }
 
 export function AppProvider({ children, guestSpace = 'guest' }: { children: ReactNode; guestSpace?: string }) {

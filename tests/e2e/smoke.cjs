@@ -144,16 +144,21 @@ const check = (name, ok, extra = '') => {
   await page.click('.btn-save');
   await page.waitForSelector('h1:has-text("Top Ranking")');
 
-  // --- manual title, unrated
+  // --- titles only from the list; Korean title finds the same show
   await page.click('a:has-text("Add")');
   await page.click('.type-card:has-text("K-Movie")');
   await page.waitForSelector('#title-input');
-  await page.fill('#title-input', 'Zzz Manual Home Video');
-  await page.waitForTimeout(100);
-  await page.click('.ac-manual');
-  check('manual box', await page.locator('.manual-box').isVisible());
-  await page.click('button:has-text("Next")');
+  await page.fill('#title-input', 'Zzz Not A Real Title');
+  await page.waitForTimeout(150);
+  check('no manual add', (await page.locator('.ac-manual').count()) === 0);
+  check('Next disabled until picked', await page.locator('.flow-bar button:has-text("Next")').isDisabled());
+  await page.fill('#title-input', '기생충');
+  await page.waitForTimeout(150);
+  await page.locator('.ac-pick', { hasText: 'Parasite' }).first().click();
   await page.waitForTimeout(500);
+  check('Korean title picks Parasite', (await step()) !== "What's the title?");
+  if ((await step()) === "What's the title?") await page.click('.flow-bar button:has-text("Next")');
+  await page.waitForTimeout(300);
   await page.click('.flow-bar button:has-text("Next")');
   await page.waitForTimeout(500);
   await page.click('.btn-save-now');
@@ -187,7 +192,7 @@ const check = (name, ok, extra = '') => {
   await page.waitForSelector('h1:has-text("Top Ranking")');
 
   // --- search my rankings: quick results across all types, tap opens edit
-  await page.fill('#rank-search', 'zz');
+  await page.fill('#rank-search', 'parasi');
   await page.waitForTimeout(200);
   check('quick search finds a K-Movie entry', (await page.locator('.quick-row').count()) === 1);
   await shot('09b-search');
@@ -209,6 +214,9 @@ const check = (name, ok, extra = '') => {
   await page.goto(B + '/add');
   await page.click('.type-card:has-text("K-Drama")');
   await page.waitForSelector('#title-input');
+  await page.fill('#title-input', '태양의 후예');
+  await page.waitForTimeout(150);
+  check('Korean title finds the same show (already in diary)', (await page.locator('.ac-existing').count()) > 0);
   await page.fill('#title-input', 'Des');
   await page.waitForTimeout(100);
   check('already-in-diary shown', (await page.locator('.ac-existing').count()) > 0);

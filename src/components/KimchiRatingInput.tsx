@@ -154,3 +154,17 @@ export function KimchiGauge({ score, label, caption }: { score: number; label: s
     </div>
   );
 }
+
+/**
+ * The big score used in ranking rows: one large kimchi that fills up like a gauge (10 = full),
+ * with the number underneath. value is 0–10, or null for "not rated".
+ */
+export function KimchiScore({ value, size = 56, sub, label }: { value: number | null; size?: number; sub?: string; label: string }) {
+  return (
+    <span className="kimchi-score" role="img" aria-label={label}>
+      <KimchiIcon size={size} fill={value === null ? 0 : value / 10} />
+      <strong aria-hidden="true">{value === null ? '–' : Number.isInteger(value) ? String(value) : value.toFixed(1)}</strong>
+      {sub && <small aria-hidden="true">{sub}</small>}
+    </span>
+  );
+}

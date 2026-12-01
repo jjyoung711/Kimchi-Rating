@@ -17,7 +17,8 @@ interface Props {
   value: string;
   onChange: (text: string) => void;
   onPick: (p: PickedTitle) => void;
-  onManual: (title: string) => void;
+  /** Titles can only come from the verified list now; kept optional for older callers. */
+  onManual?: (title: string) => void;
   /** "catalogId|seasonId" → entry id, for "Already in your diary". */
   inDiary: Map<string, string>;
   onOpenExisting: (entryId: string) => void;
@@ -171,17 +172,19 @@ export function TitleAutocomplete(props: Props) {
               Show more ({hidden} more)
             </button>
           )}
-          <button
-            type="button"
-            className="btn ac-manual"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => {
-              props.onManual(value.trim());
-              setOpen(false);
-            }}
-          >
-            Add “{value.trim()}” manually
-          </button>
+          {props.onManual && (
+            <button
+              type="button"
+              className="btn ac-manual"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                props.onManual?.(value.trim());
+                setOpen(false);
+              }}
+            >
+              Add “{value.trim()}” manually
+            </button>
+          )}
         </div>
       )}
     </div>
