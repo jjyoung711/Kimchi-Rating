@@ -1,19 +1,20 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type TouchEvent as RTouchEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
+import { WheelPicker, type WheelOption } from '../components/WheelPicker';
+import { useBackClose } from '../lib/backClose';
 import { useCatalog } from '../state/catalog';
 import { useCommunity, type CommunityRow } from '../state/community';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type ContentType, type DiaryEntry } from '../domain/types';
 import { computeRanks, formatRank, type RankInfo } from '../domain/ranking';
 import { countActiveFilters, EMPTY_FILTERS, entryMatches, genresMatch, MIN_RATING_OPTIONS, type FilterState } from '../domain/filters';
-import { GENRES, QUICK_GENRES, FORMATS, WORK_TAGS } from '../taxonomy/genres';
-import { MOODS_AND_THEMES, QUICK_MOODS } from '../taxonomy/moods';
+import { GENRES, FORMATS, WORK_TAGS } from '../taxonomy/genres';
+import { MOODS_AND_THEMES } from '../taxonomy/moods';
 import { SERVICES, serviceLabel } from '../taxonomy/services';
 import { normalizeTitle } from '../domain/normalize';
 import { KimchiIcon } from '../components/KimchiIcon';
 import { KimchiScore, ScoreBadge } from '../components/KimchiRatingInput';
 import { useRelinkManualEntries } from '../state/relink';
-import { TagPicker } from '../components/TagPicker';
 import { Sheet } from '../components/Sheet';
 import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
@@ -30,7 +31,16 @@ const label = (id: string) => TAG_LABEL[id] ?? id;
 const PAGE = 60;
 const MINE_PAGE = 8;
 
-type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'install';
+type Sheets = null | 'install';
+type Drops = null | 'genre' | 'mood' | 'rating' | 'more';
+
+const tagName = (list: { id: string; label: string }[], id: string) => list.find((t) => t.id === id)?.label ?? id;
+const GENRE_WHEEL: WheelOption<string | null>[] = [{ value: null, label: 'Any genre' }, ...GENRES.map((g) => ({ value: g.id, label: g.label }))];
+const MOOD_WHEEL: WheelOption<string | null>[] = [{ value: null, label: 'Any mood' }, ...MOODS_AND_THEMES.map((m) => ({ value: m.id, label: m.label }))];
+const RATING_WHEEL: WheelOption<number | null>[] = [
+  { value: null, label: 'Any rating' },
+  ...MIN_RATING_OPTIONS.filter((o) => o.value !== null && o.value >= 2).reverse().map((o) => ({ value: o.value, label: o.label })),
+];
 
 export function Home() {
   const app = useApp();
@@ -40,6 +50,18 @@ export function Home() {
   const f = home.filters;
   const mode = home.mode;
   const [sheet, setSheet] = useState<Sheets>(null);
+  // Inline filter panel that rolls down under the filter row.
+  const [drop, setDrop] = useState<Drops>(null);
+  const [shownDrop, setShownDrop] = useState<Drops>(null);
+  useEffect(() => {
+    if (drop) setShownDrop(drop);
+    else {
+      const t = window.setTimeout(() => setShownDrop(null), 380);
+      return () => window.clearTimeout(t);
+    }
+  }, [drop]);
+  const toggleDrop = (d: Exclude<Drops, null>) => setDrop((cur) => (cur === d ? null : d));
+  useBackClose(drop !== null, () => setDrop(null));
   // First visit in a browser: offer once to put the app on the home screen.
   useEffect(() => {
     if (!isStandalone() && !installOfferSeen()) setSheet('install');
@@ -297,23 +319,41 @@ export function Home() {
         </ScrollRow>
 
         <ScrollRow className="filter-row" label="Filters">
-          <button type="button" className={`btn${f.genres.length ? ' has-value' : ''}`} onClick={() => setSheet('genre')}>
-            Genre{f.genres.length ? ` (${f.genres.length})` : ''}
+          <button type="button" aria-expanded={drop === 'genre'} className={`btn${f.genres.length ? ' has-value' : ''}${drop === 'genre' ? ' is-open' : ''}`} onClick={() => toggleDrop('genre')}>
+            {f.genres.length ? tagName(GENRES, f.genres[0]) + (f.genres.length > 1 ? ` +${f.genres.length - 1}` : '') : 'Genre'}
             <IconChevronDown className="chev" />
           </button>
-          <button type="button" className={`btn${f.moods.length ? ' has-value' : ''}`} onClick={() => setSheet('mood')}>
-            Mood{f.moods.length ? ` (${f.moods.length})` : ''}
+          <button type="button" aria-expanded={drop === 'mood'} className={`btn${f.moods.length ? ' has-value' : ''}${drop === 'mood' ? ' is-open' : ''}`} onClick={() => toggleDrop('mood')}>
+            {f.moods.length ? tagName(MOODS_AND_THEMES, f.moods[0]) + (f.moods.length > 1 ? ` +${f.moods.length - 1}` : '') : 'Mood'}
             <IconChevronDown className="chev" />
           </button>
-          <button type="button" className={`btn${f.minRating !== null ? ' has-value' : ''}`} onClick={() => setSheet('rating')}>
-            Kimchi{f.minRating !== null ? `: ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
+          <button type="button" aria-expanded={drop === 'rating'} className={`btn${f.minRating !== null ? ' has-value' : ''}${drop === 'rating' ? ' is-open' : ''}`} onClick={() => toggleDrop('rating')}>
+            Kimchi{f.minRating !== null ? ` ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}` : ''}
             <IconChevronDown className="chev" />
           </button>
-          <button type="button" className={`btn${f.services.length + f.years.length + f.formats.length + f.workTags.length ? ' has-value' : ''}`} onClick={() => setSheet('more')}>
-            More filters
+          <button type="button" aria-expanded={drop === 'more'} className={`btn${f.services.length + f.years.length + f.formats.length + f.workTags.length ? ' has-value' : ''}${drop === 'more' ? ' is-open' : ''}`} onClick={() => toggleDrop('more')}>
+            More
             <IconChevronDown className="chev" />
           </button>
         </ScrollRow>
+
+        <div className={`filter-drop${drop ? ' is-open' : ''}`} aria-hidden={!drop}>
+          <div className="filter-drop-inner">
+            {shownDrop === 'genre' && (
+              <WheelPicker label="Genre" options={GENRE_WHEEL} value={f.genres[0] ?? null} onChange={(v) => setFilters({ genres: v ? [v] : [] })} />
+            )}
+            {shownDrop === 'mood' && (
+              <WheelPicker label="Mood & themes" options={MOOD_WHEEL} value={f.moods[0] ?? null} onChange={(v) => setFilters({ moods: v ? [v] : [] })} />
+            )}
+            {shownDrop === 'rating' && (
+              <WheelPicker label="Kimchi Rating" options={RATING_WHEEL} value={f.minRating} onChange={(minRating) => setFilters({ minRating })} />
+            )}
+            {shownDrop === 'more' && <MoreFilters f={f} setFilters={setFilters} mode={mode} />}
+            <button type="button" className="filter-drop-done" onClick={() => setDrop(null)}>
+              Show {shownCount} {shownCount === 1 ? 'result' : 'results'}
+            </button>
+          </div>
+        </div>
 
         {chips.length > 0 && (
           <div className="active-chips" aria-label="Active filters">
@@ -391,44 +431,6 @@ export function Home() {
       </main>
       <FooterLinks />
 
-      {sheet === 'genre' && (
-        <Sheet title="Genre" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
-          <TagPicker
-            legendHidden
-            legend="Show titles in any of these genres"
-            tags={GENRES}
-            quick={QUICK_GENRES[f.type === 'all' ? 'drama' : f.type]}
-            selected={f.genres}
-            onChange={(genres) => setFilters({ genres })}
-            moreLabel="More genres"
-            searchLabel="Search genres"
-          />
-        </Sheet>
-      )}
-      {sheet === 'mood' && (
-        <Sheet title="Mood & themes" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
-          <TagPicker
-            legendHidden
-            legend={mode === 'mine' ? 'Titles where I picked any of these' : 'Titles where people picked any of these'}
-            tags={MOODS_AND_THEMES}
-            quick={QUICK_MOODS}
-            selected={f.moods}
-            onChange={(moods) => setFilters({ moods })}
-            moreLabel="More moods & themes"
-            searchLabel="Search moods (try “fun”)"
-          />
-        </Sheet>
-      )}
-      {sheet === 'rating' && (
-        <Sheet title="Kimchi Rating" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
-          <RatingOptions value={f.minRating} onChange={(minRating) => setFilters({ minRating })} community={mode === 'community'} />
-        </Sheet>
-      )}
-      {sheet === 'more' && (
-        <Sheet title="Filters" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
-          <MoreFilters f={f} setFilters={setFilters} mode={mode} />
-        </Sheet>
-      )}
       {sheet === 'install' && (
         <Sheet
           title="Put it on your phone?"
@@ -471,33 +473,6 @@ export function Home() {
         </Sheet>
       )}
     </div>
-  );
-}
-
-function ShowResults({ n, onClose }: { n: number; onClose: () => void }) {
-  return (
-    <button type="button" className="btn btn-primary btn-wide" onClick={onClose}>
-      Show {n} {n === 1 ? 'result' : 'results'}
-    </button>
-  );
-}
-
-function RatingOptions({ value, onChange, community }: { value: number | null; onChange: (v: number | null) => void; community: boolean }) {
-  return (
-    <fieldset className="tag-picker">
-      <legend className="sr-only">{community ? 'Community average at least' : 'My Kimchi Rating at least'}</legend>
-      <div className="chips">
-        {MIN_RATING_OPTIONS.map((o) => {
-          const on = value === o.value;
-          return (
-            <button key={String(o.value)} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => onChange(o.value)}>
-              <span className="chip-check" aria-hidden="true">{on ? '✓' : ''}</span>
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
   );
 }
 

@@ -205,9 +205,11 @@ const check = (name, ok, extra = '') => {
   await page.fill('#rank-search', '');
   // --- filters keep the real rank
   await page.click('.filter-row button:has-text("Kimchi")');
-  await page.click('.sheet button:has-text("8.5+")');
+  await page.waitForTimeout(500);
+  await page.click('.wheel-item:has-text("8.5+")');
+  await page.waitForTimeout(900);
   await shot('10-filter-sheet');
-  await page.click('.sheet-foot button');
+  await page.click('.filter-drop-done');
   const filtered = await page.locator('.rank-row').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
   check('min rating filter', filtered.length === 2, filtered.join(' | '));
 

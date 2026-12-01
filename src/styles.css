@@ -643,3 +643,23 @@ html, body { overscroll-behavior-y: none; }
 .sheet-confirm .sheet-foot { border-top: 0; }
 .sheet-confirm .sheet-foot .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
 .sheet-confirm .sheet-foot .row .btn { width: 100%; justify-content: center; }
+
+/* Filter panel that rolls down under the filter row */
+.filter-drop { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
+.filter-drop.is-open { grid-template-rows: 1fr; opacity: 1; }
+.filter-drop-inner { overflow: hidden; min-height: 0; }
+.filter-drop.is-open .filter-drop-inner { padding: 0.4rem 0 0.6rem; }
+.filter-drop:not(.is-open) .filter-drop-inner { visibility: hidden; transition: visibility 0s 0.42s; }
+.filter-drop-done { display: block; margin: 0.6rem auto 0; background: none; border: 0; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--red); padding: 0.6rem 1.2rem; cursor: pointer; }
+.filter-row .btn.is-open { background: #1f1b18; color: #fff; }
+.filter-row .btn.is-open .chev { transform: rotate(180deg); }
+.filter-row .btn .chev { transition: transform 0.3s ease; }
+
+/* Picker wheel */
+.wheel { position: relative; perspective: 700px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
+.wheel-band { position: absolute; left: 12%; right: 12%; background: #f4f1ec; border-radius: 14px; pointer-events: none; }
+.wheel-scroll { position: relative; height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; box-sizing: border-box; }
+.wheel-scroll::-webkit-scrollbar { display: none; }
+.wheel-scroll:focus { outline: none; }
+.wheel-item { display: flex; align-items: center; justify-content: center; width: 100%; background: none; border: 0; font: inherit; font-size: 1.15rem; font-weight: 500; color: #8f8981; scroll-snap-align: center; cursor: pointer; transform-origin: center; will-change: transform, opacity; transition: color 0.15s; }
+.wheel-item.is-center { color: #1f1b18; font-weight: 700; font-size: 1.3rem; }
