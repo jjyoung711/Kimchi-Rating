@@ -1,11 +1,11 @@
 /** Kimchi level: grows with the number of titles in Mine. */
 export const LEVELS = [
   { level: 1, name: 'Baby Kimchi', key: 'baby', from: 0 },
-  { level: 2, name: 'Kid Kimchi', key: 'child', from: 5 },
-  { level: 3, name: 'Teen Kimchi', key: 'teen', from: 15 },
-  { level: 4, name: 'Grown-up Kimchi', key: 'adult', from: 30 },
-  { level: 5, name: 'Elder Kimchi', key: 'elder', from: 50 },
-  { level: 6, name: 'Kimchi Sage', key: 'sage', from: 100 },
+  { level: 2, name: 'Kid Kimchi', key: 'child', from: 50 },
+  { level: 3, name: 'Teen Kimchi', key: 'teen', from: 100 },
+  { level: 4, name: 'Grown-up Kimchi', key: 'adult', from: 150 },
+  { level: 5, name: 'Elder Kimchi', key: 'elder', from: 200 },
+  { level: 6, name: 'Kimchi Sage', key: 'sage', from: 250 },
 ] as const;
 
 export type LevelKey = (typeof LEVELS)[number]['key'];
