@@ -16,7 +16,7 @@ import { newId } from '../domain/backup';
 import { Sheet } from '../components/Sheet';
 import { formatScoreOutOf10 } from '../domain/rating';
 import { goBack } from '../lib/nav';
-import { IconBack, IconChevronRight, IconClose, IconDrama, IconMovie, IconShow, IconYoutube } from '../components/Icons';
+import { IconBack, IconClose, IconEdit, IconDrama, IconMovie, IconShow, IconYoutube } from '../components/Icons';
 
 interface Draft {
   contentType: ContentType;
@@ -432,8 +432,7 @@ export function EntryForm() {
 
   switch (step) {
     case 'review': {
-      q = 'Edit entry';
-      sub = d.title;
+      q = d.title || 'Edit entry';
       const rows: { s: Step; k: string; v: string }[] = [
         { s: 'type', k: 'Content type', v: CONTENT_TYPE_LABEL[d.contentType] },
         { s: 'title', k: 'Title', v: d.title + (d.year ? ` (${d.year})` : '') },
@@ -453,8 +452,8 @@ export function EntryForm() {
                   <span className="k">{r.k}</span>
                   <span className={`v${r.v ? '' : ' empty-v'}`}>{r.v || 'Not added'}</span>
                 </span>
-                <span className="go">
-                  Change <IconChevronRight className="chev" />
+                <span className="go" aria-label="Change">
+                  <IconEdit className="pencil" />
                 </span>
               </button>
             </li>

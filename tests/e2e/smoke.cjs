@@ -174,7 +174,7 @@ const check = (name, ok, extra = '') => {
   // --- detail and edit (summary screen)
   await page.locator('.row-link').first().click();
   await page.waitForSelector('.summary-list');
-  check('row tap opens edit', (await step()) === 'Edit entry');
+  check('row tap opens edit', await page.locator('.summary-list').isVisible());
   await shot('09-edit-summary');
   await page.click('.summary-row:has-text("My Kimchi Rating")');
   await page.waitForSelector('[data-testid=rating-slider]');
