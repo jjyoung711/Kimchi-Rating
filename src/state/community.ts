@@ -110,11 +110,34 @@ export async function fetchPublicRanking(slug: string): Promise<PublicRanking | 
   return (data as PublicRanking) ?? null;
 }
 
-export type Rater = { nickname: string; slug: string; rating_half_steps: number | null; review?: string | null; updated_at?: string };
+export type Rater = { entry_id?: string; nickname: string; slug: string; rating_half_steps: number | null; review?: string | null; updated_at?: string };
 
+/** Everyone's rating and review for one title. Falls back to the older list if the database is not updated yet. */
 export async function fetchRaters(catalogId: string, seasonId: string | null) {
   if (!supabase) return [];
-  const { data, error } = await supabase.rpc('get_community_raters', { p_catalog_id: catalogId, p_season_id: seasonId });
+  const args = { p_catalog_id: catalogId, p_season_id: seasonId };
+  const r = await supabase.rpc('get_title_reviews', args);
+  if (!r.error) return (r.data ?? []) as Rater[];
+  const { data, error } = await supabase.rpc('get_community_raters', args);
   if (error) throw error;
   return (data ?? []) as Rater[];
+}
+
+/** True when the signed-in account is an admin (checked on the server). */
+export async function fetchIsAdmin(): Promise<boolean> {
+  if (!supabase) return false;
+  const { data, error } = await supabase.rpc('is_admin');
+  return !error && data === true;
+}
+
+export async function adminClearReview(entryId: string) {
+  if (!supabase) throw new Error('not-configured');
+  const { error } = await supabase.rpc('admin_clear_review', { p_entry_id: entryId });
+  if (error) throw error;
+}
+
+export async function adminDeleteEntry(entryId: string) {
+  if (!supabase) throw new Error('not-configured');
+  const { error } = await supabase.rpc('admin_delete_entry', { p_entry_id: entryId });
+  if (error) throw error;
 }

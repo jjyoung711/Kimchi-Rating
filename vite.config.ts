@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': a new version waits until the app says it is a good moment (see src/lib/updates.ts).
+      registerType: 'prompt',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'favicon-32.png', 'icons/apple-touch-icon.png'],
       manifest: {
@@ -32,8 +33,7 @@ export default defineConfig({
         // Never cache Supabase API calls in the service worker; the diary has its own offline copy.
         navigateFallbackDenylist: [/^\/auth\/v1\//, /^\/rest\/v1\//],
         cleanupOutdatedCaches: true,
-        // A new version takes over right away (the page reloads once) instead of waiting for every tab to close.
-        skipWaiting: true,
+        // Once the app asks a waiting version to take over, it takes over this page too (then the page reloads once).
         clientsClaim: true,
       },
     }),

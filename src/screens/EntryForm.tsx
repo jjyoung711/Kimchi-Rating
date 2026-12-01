@@ -80,6 +80,38 @@ const TYPE_ICON: Record<ContentType, (p: { className?: string }) => JSX.Element>
  * Editing opens a summary of the entry; each line opens its own screen.
  * Each screen is a browser history entry, so the phone's Back button goes to the previous screen.
  */
+const DRAFT_KEY = 'kimchi-rating:add-draft';
+interface SavedDraft {
+  id: string;
+  d: Draft;
+  at?: number;
+}
+function readDraft(): SavedDraft | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as SavedDraft;
+    if (!v?.d || !v.id || Date.now() - (v.at ?? 0) > 12 * 3600 * 1000) return null;
+    return v;
+  } catch {
+    return null;
+  }
+}
+function writeDraft(v: SavedDraft) {
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ ...v, at: Date.now() }));
+  } catch {
+    /* ignore */
+  }
+}
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function EntryForm() {
   const { id } = useParams();
   const editing = !!id;
@@ -107,16 +139,19 @@ export function EntryForm() {
     keepPrivate: false,
     manual: false,
   });
-  const [d, setD] = useState<Draft>(() => (existing ? fromEntry(existing) : blank()));
+  // A new entry in progress is kept for this browser tab, so a reload (an app update, or the phone
+  // closing the app in the background) brings the person back to where they were.
+  const restored = useRef<SavedDraft | null>(!editing && !new URLSearchParams(window.location.search).get('catalog') ? readDraft() : null);
+  const [d, setD] = useState<Draft>(() => (existing ? fromEntry(existing) : restored.current?.d ?? blank()));
   const [loadedFor, setLoadedFor] = useState<string | undefined>(existing?.id);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dupId, setDupId] = useState<string | null>(null);
-  const [dirty, setDirty] = useState(false);
+  const [dirty, setDirty] = useState(!!restored.current);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // A stable id for a new entry: pressing Save twice updates the same entry instead of adding two.
-  const stableId = useRef(id ?? newId());
+  const stableId = useRef(id ?? restored.current?.id ?? newId());
   const savedOnce = useRef(false);
 
   // ---------- step navigation (kept in browser history) ----------
@@ -140,6 +175,7 @@ export function EntryForm() {
   const pendingExit = useRef<null | (() => void)>(null);
   // Leaving the flow: first unwind the step screens, then go where we need to.
   const exitFlow = (then: () => void) => {
+    if (!editing) clearDraft();
     if (depth > 0) {
       pendingExit.current = then;
       navigate(-depth);
@@ -257,7 +293,11 @@ export function EntryForm() {
     navigate(path, { state: { step: 'rating', depth: 0 }, replace: true });
   }, [index, editing, sp]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A reload in the middle of adding loses the draft: start again at the first question.
+  useEffect(() => {
+    if (!editing && dirty && !savedOnce.current) writeDraft({ id: stableId.current, d });
+  }, [d, dirty, editing]);
+
+  // A reload with no saved draft: start again at the first question.
   useEffect(() => {
     if (!editing && !d.title.trim() && step !== 'type' && step !== 'title' && !sp.get('catalog')) navigate(path, { state: { step: 'type', depth: 0 }, replace: true });
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps

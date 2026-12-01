@@ -157,16 +157,6 @@ export function Settings() {
         <Link to="/install" className="btn btn-primary">How to install</Link>
       </section>
 
-      <section className="card" aria-labelledby="bk-h">
-        <h2 id="bk-h">Backup</h2>
-        <div className="row">
-          <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
-          <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
-        </div>
-        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
-        <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
-      </section>
-
       <section className="card" aria-labelledby="pl-h">
         <h2 id="pl-h">Where can I watch?</h2>
         <label htmlFor="set-country" className="sr-only">Country for availability</label>
@@ -177,6 +167,30 @@ export function Settings() {
         </select>
       </section>
 
+      <section className="card danger-zone" aria-labelledby="del-h">
+        <h2 id="del-h">Delete</h2>
+        <div className="row">
+          <button type="button" className="btn btn-danger" onClick={() => setResetOpen(true)} disabled={!entries.length}>
+            My data
+          </button>
+          {user && supabaseConfigured && (
+            <button type="button" className="btn btn-danger" onClick={() => setDel(true)}>
+              My account
+            </button>
+          )}
+        </div>
+      </section>
+
+      <section className="card" aria-labelledby="bk-h">
+        <h2 id="bk-h">Backup</h2>
+        <div className="row">
+          <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
+          <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
+        </div>
+        <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>
+        <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => void onFile(e.target.files?.[0])} />
+      </section>
+
       <section className="card" aria-labelledby="ab-h">
         <h2 id="ab-h">About</h2>
         <ul className="link-list">
@@ -185,20 +199,6 @@ export function Settings() {
           <li><Link to="/terms">Terms</Link></li>
         </ul>
       </section>
-
-      <section className="card danger-zone" aria-labelledby="rs-h">
-        <h2 id="rs-h">Start over</h2>
-        <button type="button" className="btn btn-danger" onClick={() => setResetOpen(true)} disabled={!entries.length}>
-          Delete all my titles…
-        </button>
-      </section>
-
-      {user && supabaseConfigured && (
-        <section className="card danger-zone" aria-labelledby="dz-h">
-          <h2 id="dz-h">Delete my account</h2>
-          <button type="button" className="btn btn-danger" onClick={() => setDel(true)}>Delete my account…</button>
-        </section>
-      )}
 
       {resetOpen && (
         <Sheet

@@ -1,6 +1,9 @@
+import { FitTitle } from '../components/FitTitle';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { useCommunity, fetchRaters, type Rater } from '../state/community';
+import { useCommunity, fetchRaters, fetchIsAdmin, adminClearReview, adminDeleteEntry, type Rater } from '../state/community';
+import { KimchiIcon } from '../components/KimchiIcon';
+import { Sheet } from '../components/Sheet';
 import { useCatalog } from '../state/catalog';
 import { useApp } from '../state/AppContext';
 import { CONTENT_TYPE_LABEL } from '../domain/types';
@@ -14,10 +17,34 @@ export function CommunityDetail() {
   const { catalogId = '' } = useParams();
   const [sp] = useSearchParams();
   const seasonId = sp.get('season');
-  const { rows, state } = useCommunity(true);
+  const { rows, state, reload } = useCommunity(true);
   const { index } = useCatalog();
-  const { entries } = useApp();
+  const { entries, user, toast } = useApp();
   const [raters, setRaters] = useState<Rater[] | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [manage, setManage] = useState<Rater | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (user) void fetchIsAdmin().then(setIsAdmin);
+  }, [user]);
+
+  const loadRaters = () => fetchRaters(catalogId, seasonId).then(setRaters).catch(() => undefined);
+  const adminAction = async (fn: (id: string) => Promise<void>, done: string) => {
+    if (!manage?.entry_id) return;
+    setBusy(true);
+    try {
+      await fn(manage.entry_id);
+      toast({ text: done, tone: 'ok' });
+      setManage(null);
+      await loadRaters();
+      await reload();
+    } catch (e) {
+      toast({ text: `Could not do that. ${(e as Error).message}`, tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
 
   useEffect(() => {
     let alive = true;
@@ -33,14 +60,15 @@ export function CommunityDetail() {
   const item = index?.get(seasonId && index.get(seasonId) ? seasonId : catalogId);
   const mine = entries.find((e) => e.catalogId === catalogId && (e.seasonId ?? null) === (seasonId ?? null));
   const title = row?.title ?? item?.title ?? 'Title';
-  const reviews = (raters ?? []).filter((r) => r.review?.trim());
+  // Everyone sees written reviews. An admin also sees rating-only rows so they can remove them.
+  const reviews = (raters ?? []).filter((r) => r.review?.trim() || (isAdmin && r.entry_id));
   const moods = row ? Object.entries(row.moods).sort((a, b) => b[1] - a[1]) : [];
 
   return (
     <div className="page narrow">
       <BackBar title="" />
       <article className="detail">
-        <h2 className="detail-title">{title}</h2>
+        <FitTitle text={title} />
         <p className="subtle">{[item?.titleKo, row ? CONTENT_TYPE_LABEL[row.contentType] : item ? CONTENT_TYPE_LABEL[item.type] : null, row?.year ?? item?.year].filter(Boolean).join(' · ')}</p>
 
         <section className="detail-score">
@@ -49,7 +77,8 @@ export function CommunityDetail() {
               <KimchiGauge
                 score={row.avgHalfSteps / 2}
                 label={`Average ${formatAverage(row.avgHalfSteps / 2)} out of 10 from ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
-                caption={`${formatAverage(row.avgHalfSteps / 2)} / 10 · ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
+                caption={`${formatAverage(row.avgHalfSteps / 2)} / 10`}
+                count={`${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
               />
             </>
           ) : state === 'loading' ? (
@@ -81,17 +110,48 @@ export function CommunityDetail() {
         )}
 
         {reviews.length > 0 && (
-          <section>
-            <h3>Reviews</h3>
-            <ul className="raters">
-              {reviews.map((r) => (
-                <li key={r.slug}>
-                  <p className="rater-review">{r.review}</p>
-                  <Link to={`/r/${r.slug}`} className="rater-name">{r.nickname}</Link>
+          <section className="comments" aria-labelledby="rev-h">
+            <h3 id="rev-h">
+              Reviews <span className="count">{reviews.filter((r) => r.review?.trim()).length}</span>
+            </h3>
+            <ul>
+              {reviews.map((r, i) => (
+                <li key={r.entry_id ?? `${r.slug}-${i}`} className="comment">
+                  <KimchiIcon size={40} fill={r.rating_half_steps == null ? 0 : r.rating_half_steps / 20} />
+                  <div className="comment-body">
+                    <div className="comment-head">
+                      <span className="comment-name">{r.nickname}</span>
+                      {r.rating_half_steps != null && <span className="comment-score">{r.rating_half_steps / 2}</span>}
+                      {r.updated_at && <span className="comment-date">{new Date(r.updated_at).toLocaleDateString()}</span>}
+                      {isAdmin && r.entry_id && (
+                        <button type="button" className="comment-more" aria-label={`Manage ${r.nickname}'s entry`} onClick={() => setManage(r)}>
+                          ⋯
+                        </button>
+                      )}
+                    </div>
+                    {r.review?.trim() ? <p className="comment-text">{r.review}</p> : <p className="comment-text is-empty">No review</p>}
+                  </div>
                 </li>
               ))}
             </ul>
           </section>
+        )}
+        {manage && (
+          <Sheet title={manage.nickname} onClose={() => !busy && setManage(null)}>
+            <div className="stack">
+              {manage.review?.trim() && (
+                <button type="button" className="btn btn-outline btn-wide" disabled={busy} onClick={() => void adminAction(adminClearReview, 'Review removed.')}>
+                  Delete review only
+                </button>
+              )}
+              <button type="button" className="btn btn-danger btn-wide" disabled={busy} onClick={() => void adminAction(adminDeleteEntry, 'Rating and review removed.')}>
+                Delete rating and review
+              </button>
+              <button type="button" className="btn btn-quiet btn-wide" data-autofocus disabled={busy} onClick={() => setManage(null)}>
+                Cancel
+              </button>
+            </div>
+          </Sheet>
         )}
 
         <WhereToWatch item={item} title={title} year={row?.year ?? item?.year} />

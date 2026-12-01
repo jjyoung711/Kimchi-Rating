@@ -34,6 +34,8 @@ export interface HomeView {
   filters: FilterState;
   scrollY: number;
   shown: number;
+  /** Page of the Mine list (8 per page). */
+  page?: number;
 }
 
 interface AppState {

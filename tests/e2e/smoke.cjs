@@ -224,6 +224,28 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(400);
   check('duplicate notice, stays on title', (await page.locator('.notice', { hasText: 'already in your diary' }).count()) === 1 && (await step()) === "What's the title?");
 
+  // --- a reload in the middle of adding (app update, phone closing the app) keeps the draft
+  await page.goto(B + '/');
+  await page.waitForTimeout(400);
+  await page.click('a:has-text("Add")');
+  await page.click('.type-card:has-text("K-Movie")');
+  await page.waitForSelector('#title-input');
+  await page.fill('#title-input', '부산행');
+  await page.waitForTimeout(150);
+  await page.locator('.ac-pick', { hasText: 'Train to Busan' }).first().click();
+  await page.waitForTimeout(500);
+  const before = await step();
+  await page.reload();
+  await page.waitForTimeout(1200);
+  check('draft survives reload', (await step()) === before && (await page.content()).includes('Train to Busan'), `${before} -> ${await step()}`);
+  await page.click('.flow-top button:has-text("Close")').catch(() => page.click('.flow-top button'));
+  await page.waitForTimeout(300);
+  if (await page.locator('button:has-text("Leave without saving")').count()) await page.click('button:has-text("Leave without saving")');
+  await page.waitForTimeout(500);
+  await page.goto(B + '/add');
+  await page.waitForTimeout(600);
+  check('draft cleared after leaving', (await step()) === 'What did you watch?', await step());
+
   for (const p of ['/privacy', '/terms', '/about', '/settings', '/auth/callback', '/r/abcdefgh1234']) {
     await page.goto(B + p);
     await page.waitForTimeout(400);
@@ -233,7 +255,7 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(400);
   await shot('11-settings', true);
   // --- Settings: delete all my titles
-  await page.click('button:has-text("Delete all my titles")');
+  await page.click('.danger-zone button:has-text("My data")');
   check('reset sheet shows count', (await page.locator('.sheet h2').innerText()).startsWith('Delete all 3'), await page.locator('.sheet h2').innerText());
   await page.click('.sheet-foot button:has-text("Delete all")');
   await page.waitForTimeout(500);

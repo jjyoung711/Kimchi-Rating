@@ -1,3 +1,4 @@
+import { FitTitle } from '../components/FitTitle';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
@@ -58,7 +59,7 @@ export function EntryDetail() {
       <BackBar title="My entry" />
       <article className="detail">
         <p className="kicker">{CONTENT_TYPE_LABEL[e.contentType]}{e.catalogId ? '' : ' · added manually'}</p>
-        <h2 className="detail-title">{e.title}</h2>
+        <FitTitle text={e.title} />
         <p className="subtle">{[e.year, item?.titleKo, item?.network].filter(Boolean).join(' · ')}</p>
         {e.syncState === 'pending' && <p className="pill">Pending sync — saved on this device, not online yet</p>}
 

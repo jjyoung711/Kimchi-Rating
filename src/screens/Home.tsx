@@ -20,6 +20,7 @@ import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
 import { ScrollRow } from '../components/ScrollRow';
 import { YearRange } from '../components/YearRange';
+import { LevelCard } from '../components/LevelCard';
 import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
 import { IconChevronDown, IconSearch, IconSettings } from '../components/Icons';
 
@@ -27,6 +28,7 @@ const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOOD
 const label = (id: string) => TAG_LABEL[id] ?? id;
 
 const PAGE = 60;
+const MINE_PAGE = 8;
 
 type Sheets = null | 'genre' | 'mood' | 'rating' | 'more' | 'install';
 
@@ -45,7 +47,7 @@ export function Home() {
   const community = useCommunity(mode === 'community');
   useRelinkManualEntries(ready, entries, index, app.saveEntry);
   const koOf = (id: string | null | undefined) => (id ? index?.get(id)?.titleKo : undefined);
-  const setFilters = (patch: Partial<FilterState>) => setHome({ filters: { ...f, ...patch }, shown: PAGE });
+  const setFilters = (patch: Partial<FilterState>) => setHome({ filters: { ...f, ...patch }, shown: PAGE, page: 0 });
 
   // Restore the list position after coming back from a detail or edit screen.
   const restored = useRef(false);
@@ -148,6 +150,12 @@ export function Home() {
   const activeCount = countActiveFilters(f) + (f.query.trim() ? 1 : 0);
   const total = mode === 'mine' ? mine.total : comm.total;
   const shownCount = mode === 'mine' ? mine.visible.length : comm.visible.length;
+  const pages = Math.max(1, Math.ceil(mine.visible.length / MINE_PAGE));
+  const minePage = Math.min(home.page ?? 0, pages - 1);
+  const goPage = (p: number) => {
+    setHome({ page: p });
+    document.querySelector('.rank-table')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
 
   // progressive rendering: everything is reachable, rendered in pages
   const sentinel = useRef<HTMLDivElement>(null);
@@ -161,7 +169,7 @@ export function Home() {
     return () => io.disconnect();
   }, [home.shown, shownCount, setHome]);
 
-  const clearAll = () => setHome({ filters: { ...EMPTY_FILTERS, type: f.type }, shown: PAGE });
+  const clearAll = () => setHome({ filters: { ...EMPTY_FILTERS, type: f.type }, shown: PAGE, page: 0 });
 
   const chips: { key: string; text: string; remove: () => void }[] = [
     ...(f.query.trim() ? [{ key: 'q', text: `“${f.query.trim()}”`, remove: () => setFilters({ query: '' }) }] : []),
@@ -204,7 +212,7 @@ export function Home() {
               type="button"
               className={`seg${mode === m ? ' is-on' : ''}`}
               aria-pressed={mode === m}
-              onClick={() => setHome({ mode: m, shown: PAGE })}
+              onClick={() => setHome({ mode: m, shown: PAGE, page: 0 })}
             >
               {m === 'mine' ? 'Mine' : 'Everyone'}
             </button>
@@ -305,12 +313,12 @@ export function Home() {
         {mode === 'mine' ? (
           <MyTable
             ready={ready}
-            entries={mine.visible}
+            entries={mine.visible.slice(minePage * MINE_PAGE)}
             ranks={mine.ranks}
             total={mine.total}
             anyEntries={entries.length > 0}
             showType={f.type === 'all'}
-            shown={home.shown}
+            shown={MINE_PAGE}
             filtered={activeCount > 0}
             onClear={clearAll}
             onAll={() => setFilters({ type: 'all' })}
@@ -335,7 +343,23 @@ export function Home() {
             onOpen={(r) => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`)}
           />
         )}
-        {shownCount > home.shown && (
+        {mode === 'mine' && pages > 1 && (
+          <nav className="pager" aria-label="Pages">
+            <button type="button" className="pager-btn" disabled={minePage === 0} aria-label="Previous page" onClick={() => goPage(minePage - 1)}>
+              ‹
+            </button>
+            {Array.from({ length: pages }, (_, i) => (
+              <button key={i} type="button" className={`pager-btn${i === minePage ? ' is-on' : ''}`} aria-current={i === minePage ? 'page' : undefined} onClick={() => goPage(i)}>
+                {i + 1}
+              </button>
+            ))}
+            <button type="button" className="pager-btn" disabled={minePage >= pages - 1} aria-label="Next page" onClick={() => goPage(minePage + 1)}>
+              ›
+            </button>
+          </nav>
+        )}
+        {mode === 'mine' && ready && <LevelCard count={entries.length} />}
+        {mode === 'community' && shownCount > home.shown && (
           <div ref={sentinel} className="more-row">
             <button type="button" className="btn" onClick={() => setHome({ shown: home.shown + PAGE })}>
               Show more ({shownCount - home.shown} more)
