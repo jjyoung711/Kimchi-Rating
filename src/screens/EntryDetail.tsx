@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
 import { CONTENT_TYPE_LABEL, type CatalogItem } from '../domain/types';
-import { KimchiRow } from '../components/KimchiRatingInput';
+import { KimchiGauge } from '../components/KimchiRatingInput';
 import { ariaScore, formatScoreOutOf10 } from '../domain/rating';
 import { tagLabel } from '../taxonomy/labels';
 import { serviceLabel } from '../taxonomy/services';
@@ -65,8 +65,11 @@ export function EntryDetail() {
 
         <section className="detail-score" aria-label={`My Kimchi Rating: ${ariaScore(e.ratingHalfSteps)}`}>
           <h3>My Kimchi Rating</h3>
-          <p className="big-score">{formatScoreOutOf10(e.ratingHalfSteps)}</p>
-          {e.ratingHalfSteps !== null && <KimchiRow value={e.ratingHalfSteps} />}
+          {e.ratingHalfSteps !== null ? (
+            <KimchiGauge score={e.ratingHalfSteps / 2} label={ariaScore(e.ratingHalfSteps)} caption={formatScoreOutOf10(e.ratingHalfSteps)} />
+          ) : (
+            <p className="big-score">{formatScoreOutOf10(e.ratingHalfSteps)}</p>
+          )}
         </section>
 
         <div className="detail-actions">

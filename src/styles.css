@@ -534,3 +534,7 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .google-g { display: inline-flex; background: #fff; border-radius: 50%; padding: 4px; }
 .signin-legal { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
 .signin-legal a { color: var(--muted); }
+.kimchi-gauge { margin: 0.5rem 0 0; }
+.kimchi-gauge-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; max-width: 460px; }
+.kimchi-gauge-row .kimchi { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.kimchi-gauge-caption { margin: 0.55rem 0 0; color: var(--muted); font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }

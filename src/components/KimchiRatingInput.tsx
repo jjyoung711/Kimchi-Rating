@@ -136,3 +136,21 @@ export function KimchiRow({ value }: { value: number | null }) {
     </span>
   );
 }
+
+/**
+ * Big kimchi gauge for detail screens: ten kimchis across the full width, filled up to the score.
+ * score is 0–10 (an average can land between halves; the last kimchi fills partly).
+ */
+export function KimchiGauge({ score, label, caption }: { score: number; label: string; caption?: string }) {
+  const s = Math.max(0, Math.min(10, score));
+  return (
+    <div className="kimchi-gauge" role="img" aria-label={label}>
+      <div className="kimchi-gauge-row" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => (
+          <KimchiIcon key={i} size={32} fill={Math.max(0, Math.min(1, s - i))} />
+        ))}
+      </div>
+      {caption && <p className="kimchi-gauge-caption" aria-hidden="true">{caption}</p>}
+    </div>
+  );
+}

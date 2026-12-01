@@ -5,7 +5,7 @@ import { useCatalog } from '../state/catalog';
 import { useApp } from '../state/AppContext';
 import { CONTENT_TYPE_LABEL } from '../domain/types';
 import { formatAverage, formatScoreOutOf10 } from '../domain/rating';
-import { ScoreBadge } from '../components/KimchiRatingInput';
+import { KimchiGauge, ScoreBadge } from '../components/KimchiRatingInput';
 import { tagLabel } from '../taxonomy/labels';
 import { BackBar } from './EntryForm';
 import { WhereToWatch } from './WhereToWatch';
@@ -49,10 +49,11 @@ export function CommunityDetail() {
           <h3>Average Kimchi Rating</h3>
           {row ? (
             <>
-              <p className="big-score">{formatAverage(row.avgHalfSteps / 2)} / 10</p>
-              <p className="subtle">
-                from {row.raters} {row.raters === 1 ? 'rating' : 'ratings'}. Not rated entries are not counted.
-              </p>
+              <KimchiGauge
+                score={row.avgHalfSteps / 2}
+                label={`Average ${formatAverage(row.avgHalfSteps / 2)} out of 10 from ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
+                caption={`${formatAverage(row.avgHalfSteps / 2)} / 10 · ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
+              />
             </>
           ) : state === 'loading' ? (
             <p className="subtle">Loading…</p>

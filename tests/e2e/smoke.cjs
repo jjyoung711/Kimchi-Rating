@@ -181,6 +181,7 @@ const check = (name, ok, extra = '') => {
   await page.locator('.row-link').first().click();
   await page.click('a:has-text("See full details")');
   await page.waitForSelector('text=My entry');
+  check('kimchi gauge on detail', (await page.locator('.kimchi-gauge .kimchi').count()) === 10);
   await shot('08-detail', true);
   await page.click('.backbar button:has-text("Back")');
   await page.waitForSelector('h1:has-text("Top Ranking")');
