@@ -8,6 +8,7 @@ import { tagLabel } from '../taxonomy/labels';
 import { Sheet } from '../components/Sheet';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 import type { DiaryEntry } from '../domain/types';
+import { isStandalone } from '../lib/install';
 
 export function Settings() {
   const app = useApp();
@@ -153,10 +154,12 @@ export function Settings() {
         )}
       </section>
 
-      <section className="card" aria-labelledby="in-h">
-        <h2 id="in-h">Put the app on your phone</h2>
-        <Link to="/install" className="btn btn-primary">How to install</Link>
-      </section>
+      {!isStandalone() && (
+        <section className="card" aria-labelledby="in-h">
+          <h2 id="in-h">Put the app on your phone</h2>
+          <Link to="/install" className="btn btn-primary">How to install</Link>
+        </section>
+      )}
 
       <section className="card" aria-labelledby="pl-h">
         <h2 id="pl-h">Where can I watch?</h2>

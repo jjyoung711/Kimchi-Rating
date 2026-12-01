@@ -36,9 +36,24 @@ export async function promptInstall(): Promise<boolean> {
   return r.outcome === 'accepted';
 }
 
-/** Already opened from the home screen icon. */
+const PLAY_APP_KEY = 'kimchi-rating:play-app';
+/** Opened inside the Google Play app (Trusted Web Activity). The first page load has an android-app:// referrer. */
+export function isPlayApp() {
+  try {
+    if (document.referrer.startsWith('android-app://')) sessionStorage.setItem(PLAY_APP_KEY, '1');
+    return sessionStorage.getItem(PLAY_APP_KEY) === '1';
+  } catch {
+    return document.referrer.startsWith('android-app://');
+  }
+}
+
+/** Already opened from the home screen icon, or from the Google Play app. */
 export function isStandalone() {
-  return window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  return (
+    isPlayApp() ||
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true
+  );
 }
 export function looksLikeIPhone() {
   return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -59,3 +74,6 @@ export function markInstallOfferSeen() {
     /* ignore */
   }
 }
+
+// Remember on the first page load, before the referrer is lost by in-app navigation.
+isPlayApp();

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kimchirating.app",
+      "sha256_cert_fingerprints": [
+        "5D:CC:C2:1E:50:BC:43:FA:22:CC:F9:15:A5:95:B4:98:2E:E8:D0:F7:29:EE:DB:58:47:43:57:81:88:11:3B:AF"
+      ]
+    }
+  }
+]

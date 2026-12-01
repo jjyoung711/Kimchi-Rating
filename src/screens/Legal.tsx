@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import { BackBar } from './EntryForm';
 
-// Fill in the [bracketed] parts before publishing. See README, "Before you go live".
-const OPERATOR = '[Operator name]';
-const CONTACT = '[Contact email]';
-const UPDATED = '[Date this policy takes effect]';
+const OPERATOR = 'Jiyoung Chung';
+const CONTACT = 'jjyoung711@gmail.com';
+const UPDATED = 'December 1, 2026';
 
 export function Privacy() {
   return (
@@ -35,14 +34,15 @@ export function Privacy() {
       <h3>Other data</h3>
       <ul>
         <li>Small settings (last content type, country, favourite services) are stored in your browser.</li>
-        <li>We do not use advertising or tracking cookies. [If you add analytics, describe it here.]</li>
-        <li>Our hosting providers: Netlify (website) and Supabase (sign-in and database). [Add the regions you chose.]</li>
+        <li>We do not use advertising or tracking cookies.</li>
+        <li>Our hosting providers: Netlify (website) and Supabase (sign-in and database). Your data is stored in the United States.</li>
       </ul>
 
       <h3>Your choices</h3>
       <ul>
         <li>Export your diary at any time from Settings.</li>
-        <li>Delete your account from Settings. This deletes your online diary and profile. [State any backup retention period of your hosting plan.]</li>
+        <li>Delete your account from Settings. This deletes your online diary and profile at once. Copies in our hosting provider’s backups are removed within 30 days.</li>
+        <li>Can’t open the app? Email {CONTACT} from the email address of your Google account and we will delete your account for you.</li>
         <li>Questions or requests: {CONTACT}.</li>
       </ul>
       <p><Link to="/terms">Terms of Use</Link></p>
@@ -69,7 +69,7 @@ export function Terms() {
         <li>Please do not post public reviews that are unlawful, hateful, or share other people’s private information. We may remove shared content that breaks these rules.</li>
       </ul>
       <h3>Liability</h3>
-      <p>The app is provided “as is”. To the extent the law allows, we are not responsible for lost data; please keep a backup. [Add the governing law and jurisdiction.]</p>
+      <p>The app is provided “as is”. To the extent the law allows, we are not responsible for lost data; please keep a backup. These terms are governed by the laws of the Republic of Korea.</p>
       <h3>Contact</h3>
       <p>{CONTACT}</p>
       <p><Link to="/privacy">Privacy Policy</Link></p>

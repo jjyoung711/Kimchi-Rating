@@ -1,0 +1,10 @@
+# Never commit signing keys or local build output.
+*.keystore
+*.jks
+keystore.properties
+.gradle/
+build/
+app/build/
+local.properties
+*.aab
+*.apk
