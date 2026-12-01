@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import type { WatchedOn } from '../domain/types';
 import { SERVICES, SERVICE_BY_ID } from '../taxonomy/services';
 import { normalizeTitle } from '../domain/normalize';
+import { ServiceIcon } from './ServiceIcon';
 
 export function matchServices(q: string) {
   const n = normalizeTitle(q);
@@ -44,9 +45,10 @@ export function ServicePicker({ value, onChange, usage, bare }: { value: Watched
           if (!s) return null;
           const on = selectedIds.includes(id);
           return (
-            <button key={id} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => toggle(id)}>
-              <span className="chip-check" aria-hidden="true">{on ? '✓' : '+'}</span>
+            <button key={id} type="button" className={`chip chip-svc${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => toggle(id)}>
+              <ServiceIcon id={id} />
               {s.label}
+              {on && <span className="chip-check" aria-hidden="true">✓</span>}
             </button>
           );
         })}

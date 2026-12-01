@@ -136,6 +136,8 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(500);
   check('watched step', (await step()) === 'Where did you watch it?');
   await page.locator('.chip:has-text("Rakuten Viki")').click();
+  await page.locator('.chip:has-text("Netflix")').click();
+  await shot('06b-add-watched');
   await page.click('button:has-text("Next")');
   await page.waitForTimeout(500);
   check('review step', (await step()) === 'Write a review');

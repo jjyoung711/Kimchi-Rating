@@ -754,3 +754,9 @@ html, body { overscroll-behavior-y: none; }
   .type-card { font-size: 0.92rem; min-height: 112px; padding: 0.8rem; gap: 0.8rem; }
   .summary-row .v { font-size: 1.1rem; }
 }
+/* Service badges in "Where did I watch?" */
+.chip-svc { gap: 0.5em; padding-left: 0.45em; }
+.svc-icon { display: inline-grid; place-items: center; flex: none; width: 1.55em; height: 1.55em; border-radius: 0.45em; font-size: 0.82em; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-family: var(--font); }
+.svc-icon.svc-method { background: #fff; color: var(--muted); }
+.svc-icon.svc-method svg { width: 1.05em; height: 1.05em; }
+.chip-svc .chip-check { margin-left: 0.1em; }
