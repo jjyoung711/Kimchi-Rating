@@ -329,11 +329,13 @@ export function Home() {
           </button>
         </ScrollRow>
 
-        <div className="clear-filters-row">
-          <button type="button" className="clear-filters" onClick={clearAll}>
-            Clear all filters
-          </button>
-        </div>
+        {(activeCount > 0 || f.query.trim() !== '') && (
+          <div className="clear-filters-row">
+            <button type="button" className="clear-filters" onClick={clearAll}>
+              Clear all filters
+            </button>
+          </div>
+        )}
 
         <div className={`filter-drop${drop ? ' is-open' : ''}`} aria-hidden={!drop}>
           <div className="filter-drop-inner">
