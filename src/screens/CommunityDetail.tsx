@@ -49,7 +49,8 @@ export function CommunityDetail() {
               <KimchiGauge
                 score={row.avgHalfSteps / 2}
                 label={`Average ${formatAverage(row.avgHalfSteps / 2)} out of 10 from ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
-                caption={`${formatAverage(row.avgHalfSteps / 2)} / 10 · ${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
+                caption={`${formatAverage(row.avgHalfSteps / 2)} / 10`}
+                count={`${row.raters} ${row.raters === 1 ? 'rating' : 'ratings'}`}
               />
             </>
           ) : state === 'loading' ? (
