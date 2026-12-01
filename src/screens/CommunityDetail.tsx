@@ -1,3 +1,4 @@
+import { FitTitle } from '../components/FitTitle';
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCommunity, fetchRaters, type Rater } from '../state/community';
@@ -40,7 +41,7 @@ export function CommunityDetail() {
     <div className="page narrow">
       <BackBar title="" />
       <article className="detail">
-        <h2 className="detail-title">{title}</h2>
+        <FitTitle text={title} />
         <p className="subtle">{[item?.titleKo, row ? CONTENT_TYPE_LABEL[row.contentType] : item ? CONTENT_TYPE_LABEL[item.type] : null, row?.year ?? item?.year].filter(Boolean).join(' · ')}</p>
 
         <section className="detail-score">

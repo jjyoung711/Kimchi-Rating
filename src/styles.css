@@ -575,3 +575,4 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .year-range-track input[type=range]:focus, .year-range-track input[type=range]:focus-visible { outline: none; box-shadow: none; }
 .kimchi-gauge-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .kimchi-gauge-count { color: var(--muted); opacity: 0.75; font-size: 0.85rem; white-space: nowrap; padding-bottom: 0.2rem; }
+.detail-title { overflow: hidden; }
