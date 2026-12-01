@@ -203,10 +203,11 @@ export function Settings() {
       {resetOpen && (
         <Sheet
           title={`Delete all ${entries.length} ${entries.length === 1 ? 'title' : 'titles'}?`}
+          confirm
           onClose={() => !resetting && setResetOpen(false)}
           footer={
             <div className="row">
-              <button type="button" className="btn" data-autofocus onClick={() => setResetOpen(false)} disabled={resetting}>Keep them</button>
+              <button type="button" className="btn" data-autofocus onClick={() => setResetOpen(false)} disabled={resetting}>Keep</button>
               <button
                 type="button"
                 className="btn btn-danger"
@@ -224,14 +225,11 @@ export function Settings() {
                   }
                 }}
               >
-                {resetting ? 'Deleting…' : `Delete all ${entries.length}`}
+                {resetting ? 'Deleting…' : 'Delete'}
               </button>
             </div>
           }
-        >
-          <p>This cannot be undone.</p>
-          <button type="button" className="btn btn-outline" onClick={exportJson}>Export backup first</button>
-        </Sheet>
+        />
       )}
 
       {plan && (
@@ -284,17 +282,17 @@ export function Settings() {
       {del && (
         <Sheet
           title="Delete my account?"
+          confirm
           onClose={() => setDel(false)}
           footer={
             <div className="row">
-              <button type="button" className="btn" data-autofocus onClick={() => setDel(false)}>Keep my account</button>
+              <button type="button" className="btn" data-autofocus onClick={() => setDel(false)}>Keep</button>
               <button type="button" className="btn btn-danger" disabled={busy || delText.trim().toUpperCase() !== 'DELETE'} onClick={deleteAccount}>
-                {busy ? 'Deleting…' : 'Delete forever'}
+                {busy ? 'Deleting…' : 'Delete'}
               </button>
             </div>
           }
         >
-          <p>Your online diary and nickname will be deleted. Others will no longer see your ratings.</p>
           <label htmlFor="del-confirm">Type DELETE to confirm</label>
           <input id="del-confirm" value={delText} onChange={(e) => setDelText(e.target.value)} autoComplete="off" />
         </Sheet>

@@ -650,3 +650,9 @@ html, body { overscroll-behavior-y: none; }
 .hot-text .t { display: block; font-weight: 650; font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hot-text .s { display: block; font-size: 0.86rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hot-mine { color: var(--green); font-weight: 700; }
+
+/* Minimal confirm: title + two equal buttons side by side */
+.sheet-confirm .sheet-head { padding-bottom: 0.4rem; }
+.sheet-confirm .sheet-foot { border-top: 0; }
+.sheet-confirm .sheet-foot .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; width: 100%; }
+.sheet-confirm .sheet-foot .row .btn { width: 100%; justify-content: center; }

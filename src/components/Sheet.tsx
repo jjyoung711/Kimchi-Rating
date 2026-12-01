@@ -1,8 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { IconClose } from './Icons';
 
-/** Accessible modal sheet (no browser alert/confirm dialogs). Esc and the Close button close it. */
-export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
+/** Accessible modal sheet (no browser alert/confirm dialogs). Esc, the Close button and the phone's Back button close it. */
+export function Sheet({ title, onClose, children, footer, confirm = false }: { title: string; onClose: () => void; children?: ReactNode; footer?: ReactNode; confirm?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
   // Keep the latest onClose without re-running the focus setup on every parent render.
@@ -28,7 +28,20 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
     };
     document.addEventListener('keydown', onKey);
     document.body.classList.add('no-scroll');
+    // The phone's Back button closes the sheet instead of leaving the screen:
+    // add a history entry for the open sheet and close when it is popped.
+    const mark = `sheet-${Math.random().toString(36).slice(2)}`;
+    let popped = false;
+    window.history.pushState({ ...(window.history.state ?? {}), sheet: mark }, '');
+    const onPop = () => {
+      popped = true;
+      closeRef.current();
+    };
+    window.addEventListener('popstate', onPop);
     return () => {
+      window.removeEventListener('popstate', onPop);
+      // Closed some other way: drop our history entry, unless the app already moved to another screen.
+      if (!popped && (window.history.state as { sheet?: string } | null)?.sheet === mark) window.history.back();
       document.removeEventListener('keydown', onKey);
       document.body.classList.remove('no-scroll');
       (prevFocus.current as HTMLElement | null)?.focus?.();
@@ -36,15 +49,17 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
   }, []);
   return (
     <div className="sheet-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" ref={ref}>
+      <div className={`sheet${confirm ? ' sheet-confirm' : ''}`} role={confirm ? 'alertdialog' : 'dialog'} aria-modal="true" aria-labelledby="sheet-title" ref={ref}>
         <div className="sheet-head">
           <h2 id="sheet-title">{title}</h2>
-          <button type="button" className="icon-btn" onClick={onClose}>
-            <IconClose />
-            <span>Close</span>
-          </button>
+          {!confirm && (
+            <button type="button" className="icon-btn" onClick={onClose}>
+              <IconClose />
+              <span>Close</span>
+            </button>
+          )}
         </div>
-        <div className="sheet-body">{children}</div>
+        {children && <div className="sheet-body">{children}</div>}
         {footer && <div className="sheet-foot">{footer}</div>}
       </div>
     </div>
