@@ -576,3 +576,25 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .kimchi-gauge-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
 .kimchi-gauge-count { color: var(--muted); opacity: 0.75; font-size: 0.85rem; white-space: nowrap; padding-bottom: 0.2rem; }
 .detail-title { overflow: hidden; }
+.comments { padding-bottom: 0.4rem !important; }
+.comments h3 { display: flex; align-items: baseline; gap: 0.4rem; }
+.comments h3 .count { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+.comments ul { list-style: none; padding: 0; margin: 0; }
+.comment { display: flex; gap: 0.75rem; padding: 0.85rem 0; border-top: 1px solid var(--line); }
+.comment:first-child { border-top: 0; padding-top: 0.3rem; }
+.comment .kimchi { flex: none; background: var(--surface); border-radius: 50%; }
+.comment-body { min-width: 0; flex: 1; }
+.comment-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.comment-name { font-weight: 700; }
+.comment-score { font-weight: 800; color: var(--red); font-variant-numeric: tabular-nums; }
+.comment-date { color: var(--muted); font-size: 0.8rem; opacity: 0.8; }
+.comment-more { margin-left: auto; background: none; border: 0; font-size: 1.4rem; line-height: 1; min-width: 44px; min-height: 36px; color: var(--muted); cursor: pointer; }
+.comment-text { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.comment-text.is-empty { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+.comment-head { flex-wrap: nowrap; }
+.comment-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comment-score, .comment-date { flex: none; white-space: nowrap; }
+.comment-more { flex: none; align-self: center; }
+/* Title pages: no boxes around sections, just space and a thin line between them */
+.detail section:not(.detail-score), .detail .where { box-shadow: none; border-radius: 0; padding: 1.1rem 0 0.4rem; margin: 1rem 0 0; border-top: 1px solid var(--line); background: none; }
+.detail .where select { max-width: 100%; }
