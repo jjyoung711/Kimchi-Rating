@@ -255,7 +255,7 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(400);
   await shot('11-settings', true);
   // --- Settings: delete all my titles
-  await page.click('button:has-text("Delete all my titles")');
+  await page.click('.danger-zone button:has-text("My data")');
   check('reset sheet shows count', (await page.locator('.sheet h2').innerText()).startsWith('Delete all 3'), await page.locator('.sheet h2').innerText());
   await page.click('.sheet-foot button:has-text("Delete all")');
   await page.waitForTimeout(500);
