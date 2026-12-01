@@ -63,7 +63,7 @@ a { color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 1.
 .req { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 .display { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
 
-.page { max-width: 1080px; margin: 0 auto; padding: 0 20px 120px; }
+.page { max-width: 1080px; margin: 0 auto; padding: 0 20px calc(1.2rem + env(safe-area-inset-bottom)); }
 .page.narrow { max-width: 680px; }
 .page-title { margin-top: 0.5em; }
 .stack > * + * { margin-top: 1rem; }
