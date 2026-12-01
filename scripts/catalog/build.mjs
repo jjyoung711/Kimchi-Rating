@@ -399,6 +399,13 @@ const appItems = out.map(({ facts, verification, genres, ...it }) => ({
 fs.writeFileSync(OUT_APP, JSON.stringify({ version: RESEARCH_DATE, items: appItems }));
 console.log(`catalog: ${out.length} published, ${review.length} in review queue`);
 
+// "Hot 100" lists (catalog/hot.json from collect-hot.mjs): only ids that are still published.
+const HOT_FILE = path.join(ROOT, 'catalog', 'hot.json');
+const publishedIds = new Set(out.map((i) => i.id));
+const hot = fs.existsSync(HOT_FILE) ? JSON.parse(fs.readFileSync(HOT_FILE, 'utf8')) : { lists: {} };
+for (const k of Object.keys(hot.lists)) hot.lists[k] = hot.lists[k].filter((x) => publishedIds.has(x.id));
+fs.writeFileSync(path.join(path.dirname(OUT_APP), 'hot.json'), JSON.stringify(hot));
+
 // ---- "Where can I watch?" data (separate from the catalog) ----
 // Each file in catalog/availability/ is a JSON array of rows:
 // { catalogId, country, serviceId, offer, link?, source, sourceUrl, checkedAt, englishSubtitles? }

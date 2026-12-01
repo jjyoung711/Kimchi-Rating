@@ -638,6 +638,19 @@ html, body { overscroll-behavior-y: none; }
 .summary-row:hover .go .pencil { color: var(--muted); }
 .summary-list { margin-top: 1rem; }
 
+/* Hot 100 under the title search (Add, step 2) */
+.hot { margin-top: 1.6rem; }
+.hot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; font-size: 1.05rem; font-weight: 750; margin: 0 0.2rem 0.4rem; }
+.hot-src { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.hot-list { list-style: none; margin: 0; padding: 0; }
+.hot-row { display: flex; align-items: center; gap: 0.9rem; width: 100%; text-align: left; background: none; border: 0; font: inherit; color: inherit; padding: 0.65rem 0.2rem; min-height: 56px; border-radius: 14px; cursor: pointer; }
+.hot-row:hover, .hot-row:focus-visible { background: var(--surface); }
+.hot-rank { flex: 0 0 2rem; text-align: center; font-weight: 750; font-size: 1.05rem; color: var(--red); font-variant-numeric: tabular-nums; }
+.hot-text { flex: 1; min-width: 0; }
+.hot-text .t { display: block; font-weight: 650; font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hot-text .s { display: block; font-size: 0.86rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hot-mine { color: var(--green); font-weight: 700; }
+
 /* Minimal confirm: title + two equal buttons side by side */
 .sheet-confirm .sheet-head { padding-bottom: 0.4rem; }
 .sheet-confirm .sheet-foot { border-top: 0; }
