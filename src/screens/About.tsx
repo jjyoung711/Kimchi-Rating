@@ -51,8 +51,8 @@ export function About() {
       )}
       <h4>Known gaps</h4>
       <ul>
-        <li>Only titles with a Wikipedia article or list entry are included, so some smaller titles may still be missing.</li>
-        <li>K-YouTube Channels: only Korean channels with a Wikipedia article and an official channel ID on Wikidata.</li>
+        <li>Only titles with an English or Korean Wikipedia article or list entry are included, so some smaller titles may still be missing.</li>
+        <li>K-YouTube Channels: only Korean channels with a Wikipedia article (English or Korean) and an official channel ID on Wikidata.</li>
         <li>Genres are filled in only where a source listed them. Award, format and “independent film” tags are not filled in yet.</li>
         <li>Current YouTube subscriber counts are not included until they are checked with the official YouTube API.</li>
       </ul>

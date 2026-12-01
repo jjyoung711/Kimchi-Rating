@@ -669,7 +669,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%95%9C%EC%98%81%EC%9B%85_Class_2"
    ]
   },
   {
@@ -1133,7 +1134,8 @@
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+    "https://www.wikidata.org/wiki/Q130597392"
    ]
   },
   {

@@ -50,6 +50,7 @@ ${[...pubs.entries()].sort((a, b) => b[1] - a[1]).map(([u, n]) => `- ${u} — ${
 
 - Titles come from Wikipedia list pages plus English Wikipedia categories (TV series debuts by year, TV/film genres, variety/reality/music/talk shows, films by year) checked against Wikidata (\`collect-wikipedia-categories.mjs\`). Titles without a Wikipedia article or list entry are not included.
 - TV articles whose categories do not say clearly whether they are a drama or a non-scripted show are left out (see \`skipped\` in \`scripts/catalog/raw/wikipedia-categories.json\`).
+- Korean Wikipedia pass (\`collect-kowiki-categories.mjs\`): TV programmes by start year, dramas by network/genre, show genres, Korean films and Korean YouTubers. Kept only with an English title from the English Wikipedia article, the Wikidata English label or "영어: …" in the article; titles with no English title on any source are left out.
 - K-YouTube Channels: Wikipedia's most-subscribed list plus Korean channels with a Wikipedia article and an official channel ID on Wikidata (\`collect-youtube-wikipedia.mjs\`).
 - Genres come only from sources that list them; award, format and independent/commercial tags are not filled yet.
 - "Where can I watch?" has no verified availability rows yet (\`catalog/availability/\`).

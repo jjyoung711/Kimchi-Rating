@@ -249,12 +249,11 @@ if (fs.existsSync(KO_FILE)) {
   }
 }
 
-// ---------- 4c. More titles from Wikipedia categories + Wikidata (collect-wikipedia-categories.mjs) ----------
-// A title already in the catalog (same English or Korean name, year within one) is never added twice;
-// it only gains a missing Korean title / an alternative English title.
-const CAT_FILE = path.join(RAW_DIR, 'wikipedia-categories.json');
-if (fs.existsSync(CAT_FILE)) {
-  const extra = JSON.parse(fs.readFileSync(CAT_FILE, 'utf8'));
+// ---------- 4c. More titles from Wikipedia categories + Wikidata ----------
+// collect-wikipedia-categories.mjs (English Wikipedia) and collect-kowiki-categories.mjs (Korean Wikipedia).
+// A title already in the catalog (same Wikidata item, or same English or Korean name with the year within
+// one) is never added twice; it only gains a missing Korean title / an alternative English title.
+{
   const byName = new Map(); // normalised name -> items
   const index = (name, it) => {
     const k = normalizeTitle(name ?? '');
@@ -266,42 +265,77 @@ if (fs.existsSync(CAT_FILE)) {
   for (const it of merged.values()) indexItem(it);
   const near = (a, b) => a.year && b.year && Math.abs(a.year - b.year) <= 1;
   const seenWd = new Set();
-  let added = 0, enriched = 0;
-  for (const x of extra.items) {
-    if (x.wikidata && seenWd.has(x.wikidata)) continue;
-    if (x.wikidata) seenWd.add(x.wikidata);
-    const same = [x.title, ...(x.altTitles ?? []), x.titleKo]
-      .flatMap((n) => byName.get(normalizeTitle(n ?? '')) ?? [])
-      .filter((it) => it.type !== 'youtube' && near(it, x) && (it.type === x.type || it.type === 'unknown' || x.type !== 'movie' && it.type !== 'movie'));
-    const wdSrc = x.wikidata && { url: x.wikidata, checkedAt: extra.checkedAt, supports: ['korean_title', 'country'], publisher: 'Wikidata' };
-    if (same.length) {
-      const cur = same[0];
-      if (!cur.titleKo && x.titleKo && wdSrc) {
-        cur.titleKo = x.titleKo;
-        cur.facts = { ...(cur.facts ?? {}), koreanTitle: wdSrc };
-        cur.sources.push(wdSrc);
-        cur.flags = (cur.flags ?? []).filter((f) => f !== 'no-korean-title');
-        enriched++;
+  for (const it of merged.values()) for (const s of it.sources) if (/wikidata\.org\/wiki\/Q\d+$/.test(s.url)) seenWd.add(s.url);
+  const channels = new Set([...merged.values()].map((it) => it.youtube?.channelId).filter(Boolean));
+  for (const file of ['wikipedia-categories.json', 'kowiki-categories.json']) {
+    const full = path.join(RAW_DIR, file);
+    if (!fs.existsSync(full)) continue;
+    const extra = JSON.parse(fs.readFileSync(full, 'utf8'));
+    let added = 0, enriched = 0;
+    for (const x of extra.items) {
+      if (x.wikidata && seenWd.has(x.wikidata)) continue;
+      if (x.wikidata) seenWd.add(x.wikidata);
+      const wdSrc = x.wikidata && { url: x.wikidata, checkedAt: extra.checkedAt, supports: ['korean_title', 'country'], publisher: 'Wikidata' };
+      if (x.type === 'youtube') {
+        if (!x.channelId || channels.has(x.channelId)) continue;
+        if ((byName.get(normalizeTitle(x.title)) ?? []).some((it) => it.type === 'youtube')) continue;
+        channels.add(x.channelId);
+        const it = {
+          type: 'youtube', title: x.title, titleKo: x.titleKo, genres: [], altTitles: [],
+          youtube: { channelId: x.channelId, url: `https://www.youtube.com/channel/${x.channelId}`, origin: x.origin },
+          sources: [
+            { url: x.kowiki, checkedAt: extra.checkedAt, supports: ['channel_name', 'korean_title', 'country'], publisher: 'Wikipedia (Korean)' },
+            ...(wdSrc ? [{ ...wdSrc, supports: ['youtube_channel_id'] }] : []),
+          ],
+          files: [file], flags: [],
+        };
+        merged.set(keyOf('youtube', it.title, undefined), it);
+        indexItem(it);
+        added++;
+        continue;
       }
-      for (const a of [x.title, ...(x.altTitles ?? [])]) {
-        if (normalizeTitle(a) !== normalizeTitle(cur.title) && !(cur.altTitles ?? []).some((b) => normalizeTitle(b) === normalizeTitle(a))) (cur.altTitles ??= []).push(a);
+      const same = [x.title, ...(x.altTitles ?? []), x.titleKo]
+        .flatMap((n) => byName.get(normalizeTitle(n ?? '')) ?? [])
+        .filter((it) => it.type !== 'youtube' && near(it, x) && (it.type === x.type || it.type === 'unknown' || (x.type !== 'movie' && it.type !== 'movie')));
+      if (same.length) {
+        const cur = same[0];
+        const koSrc = wdSrc ?? (x.kowiki && { url: x.kowiki, checkedAt: extra.checkedAt, supports: ['korean_title'], publisher: 'Wikipedia (Korean)' });
+        if (!cur.titleKo && x.titleKo && koSrc) {
+          cur.titleKo = x.titleKo;
+          cur.facts = { ...(cur.facts ?? {}), koreanTitle: koSrc };
+          cur.sources.push(koSrc);
+          cur.flags = (cur.flags ?? []).filter((f) => f !== 'no-korean-title');
+          enriched++;
+        }
+        for (const a of [x.title, ...(x.altTitles ?? [])]) {
+          if (normalizeTitle(a) !== normalizeTitle(cur.title) && !(cur.altTitles ?? []).some((b) => normalizeTitle(b) === normalizeTitle(a))) (cur.altTitles ??= []).push(a);
+        }
+        indexItem(cur);
+        continue;
       }
-      indexItem(cur);
-      continue;
+      const sources = x.kowiki
+        ? [
+            { url: x.kowiki, checkedAt: extra.checkedAt, supports: ['korean_title', 'year', 'type', 'country'], publisher: 'Wikipedia (Korean)' },
+            ...(x.englishTitleSource && x.englishTitleSource !== x.kowiki
+              ? [{ url: x.englishTitleSource, checkedAt: extra.checkedAt, supports: ['title'], publisher: /wikidata/.test(x.englishTitleSource) ? 'Wikidata' : 'Wikipedia' }]
+              : []),
+            ...(wdSrc && x.englishTitleSource !== x.wikidata ? [wdSrc] : []),
+          ]
+        : [{ url: x.wikipedia, checkedAt: extra.checkedAt, supports: ['title', 'year', 'type'], publisher: 'Wikipedia' }, ...(wdSrc ? [wdSrc] : [])];
+      if (x.kowiki && x.englishTitleSource === x.kowiki) sources[0].supports.unshift('title');
+      const it = {
+        type: x.type, title: x.title, altTitles: x.altTitles ?? [], titleKo: x.titleKo, year: x.year, endYear: x.endYear,
+        releaseDate: x.releaseDate, genres: [], sources,
+        facts: x.titleKo ? { koreanTitle: x.kowiki ? sources[0] : wdSrc } : undefined, files: [file], flags: [],
+      };
+      const k = keyOf(it.type, it.title, it.year);
+      if (merged.has(k)) continue;
+      merged.set(k, it);
+      indexItem(it);
+      added++;
     }
-    const wpSrc = { url: x.wikipedia, checkedAt: extra.checkedAt, supports: ['title', 'year', 'type'], publisher: 'Wikipedia' };
-    const it = {
-      type: x.type, title: x.title, altTitles: x.altTitles ?? [], titleKo: x.titleKo, year: x.year, endYear: x.endYear,
-      releaseDate: x.releaseDate, genres: [], sources: [wpSrc, ...(wdSrc ? [wdSrc] : [])],
-      facts: x.titleKo && wdSrc ? { koreanTitle: wdSrc } : undefined, files: [path.basename(CAT_FILE)], flags: [],
-    };
-    let k = keyOf(it.type, it.title, it.year);
-    if (merged.has(k)) continue;
-    merged.set(k, it);
-    indexItem(it);
-    added++;
+    console.log(`${file}: ${added} added, ${enriched} existing titles got a Korean title`);
   }
-  console.log(`wikipedia categories: ${added} added, ${enriched} existing titles got a Korean title`);
 }
 
 // ---------- 5. Validate ----------
