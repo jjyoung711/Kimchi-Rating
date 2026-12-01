@@ -679,7 +679,6 @@ export function EntryForm() {
       break;
     case 'comment':
       q = 'Write a review';
-      sub = 'Everyone can see it';
       body = (
         <>
           <label htmlFor="review" className="sr-only">
