@@ -216,6 +216,24 @@ for (const group of byTitle.values()) {
   }
 }
 
+// ---------- 4b. Korean titles from Wikidata, for works our English sources list without one ----------
+// Applied after the conflict check so it never changes which titles are published.
+// (scripts/catalog/collect-korean-titles.mjs checks country of origin = South Korea and the year first.)
+const KO_FILE = path.join(RAW_DIR, 'korean-titles.json');
+if (fs.existsSync(KO_FILE)) {
+  const ko = JSON.parse(fs.readFileSync(KO_FILE, 'utf8'));
+  const byCurrent = new Map([...merged.values()].map((m) => [keyOf(m.type, m.title, m.year), m]));
+  for (const k of ko.items) {
+    const cur = byCurrent.get(keyOf(k.type, k.title, k.year ?? undefined));
+    if (!cur || cur.titleKo || !hasHangul(k.titleKo)) continue;
+    cur.titleKo = k.titleKo;
+    const s = { url: k.wikidata, checkedAt: ko.checkedAt, supports: ['korean_title'], publisher: 'Wikidata' };
+    cur.facts = { ...(cur.facts ?? {}), koreanTitle: s };
+    cur.sources.push(s);
+    cur.flags = (cur.flags ?? []).filter((f) => f !== 'no-korean-title');
+  }
+}
+
 // ---------- 5. Validate ----------
 const published = [];
 for (const it of merged.values()) {

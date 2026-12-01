@@ -11,6 +11,11 @@ const index = new CatalogIndex((catalog as { items: CatalogItem[] }).items);
 const names = (hits: { item: CatalogItem }[]) => hits.map((h) => `${h.item.title} (${h.item.year})`);
 
 describe('title search', () => {
+  it('finds a drama by its Korean title (added from Wikidata)', () => {
+    const r = index.search('사랑의 불시착', 'drama');
+    expect(names(r.inType)[0]).toBe('Crash Landing on You (2019)');
+  });
+
   it('normalises case, spaces, apostrophes, dots, hyphens and &', () => {
     expect(normalizeTitle("  It's  Okay, That's Love ")).toBe('its okay thats love');
     expect(normalizeTitle('D.P.')).toBe('dp');

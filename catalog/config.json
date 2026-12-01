@@ -36,6 +36,11 @@
       "publisher": "Rakuten Viki",
       "checkedAt": "2026-11-30",
       "license": "Facts only (title, year, genres, subtitle languages). No images or descriptions copied."
+    },
+    "wikidata-korean-titles": {
+      "publisher": "Wikidata",
+      "checkedAt": "2026-12-01",
+      "license": "CC0. Korean titles taken from the Wikidata item linked to each title's English Wikipedia article; only South Korean works, year checked."
     }
   }
 }

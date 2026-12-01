@@ -66,6 +66,7 @@ export function About() {
 
       <h3>Text and data licences</h3>
       <p className="subtle">Title facts (names and years) are facts, not copied text. Wikipedia text is available under CC BY-SA; we do not copy article text.</p>
+      <p className="subtle">Korean titles for some dramas come from Wikidata (CC0), from the item linked to the title's English Wikipedia article.</p>
       <p className="subtle">App version 1.0.0 · title list {cfg.researchDate}</p>
     </div>
   );
