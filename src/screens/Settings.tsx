@@ -91,7 +91,7 @@ export function Settings() {
   };
 
   return (
-    <div className="page narrow">
+    <div className="page narrow settings-page">
       <BackBar title="Settings & backup" />
 
       <section className="card" aria-labelledby="acc-h">
@@ -184,7 +184,7 @@ export function Settings() {
       <section className="card" aria-labelledby="bk-h">
         <h2 id="bk-h">Backup</h2>
         <div className="row">
-          <button type="button" className="btn btn-primary" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
+          <button type="button" className="btn" onClick={exportJson} disabled={!entries.length}>Export backup (JSON)</button>
           <button type="button" className="btn" onClick={exportCsv} disabled={!entries.length}>Export for spreadsheets (CSV)</button>
         </div>
         <label htmlFor="import-file" className="btn import-btn">Import a backup file…</label>

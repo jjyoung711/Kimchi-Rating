@@ -663,3 +663,9 @@ html, body { overscroll-behavior-y: none; }
 .wheel-scroll:focus { outline: none; }
 .wheel-item { display: flex; align-items: center; justify-content: center; width: 100%; background: none; border: 0; font: inherit; font-size: 1.15rem; font-weight: 500; color: #8f8981; scroll-snap-align: center; cursor: pointer; transform-origin: center; will-change: transform, opacity; transition: color 0.15s; }
 .wheel-item.is-center { color: #1f1b18; font-weight: 700; font-size: 1.3rem; }
+
+/* Settings: everything black/neutral; only How to install and the Delete buttons are red */
+.settings-page .danger-zone h2 { color: inherit; }
+.settings-page .danger-zone .btn-danger { background: var(--red); color: #fff; }
+.settings-page .danger-zone .btn-danger:hover { background: var(--red-press); }
+.settings-page .link-list a { color: inherit; }
