@@ -685,6 +685,22 @@ html, body { overscroll-behavior-y: none; }
 .year-drop { padding: 0.8rem 0.25rem 0.2rem; }
 .kimchi-range { padding: 0.6rem 0.25rem 0.2rem; }
 .kimchi-range-value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 0.4rem; text-align: center; font-variant-numeric: tabular-nums; }
-.kimchi-range-icons { display: flex; justify-content: space-between; padding: 0 2px; }
-.kimchi-range-icons .is-off { opacity: 0.18; filter: grayscale(1); transition: opacity 0.2s, filter 0.2s; }
-.kimchi-range-icons .is-on { opacity: 1; transition: opacity 0.2s, filter 0.2s; transform: scale(1.06); }
+.kimchi-range-icons { display: flex; justify-content: space-between; padding: 0.4rem 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.kimchi-range-icons:focus { outline: none; }
+.kimchi-range-icons:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 12px; }
+.kr-cell { flex: 1; display: flex; justify-content: center; transition: opacity 0.18s, filter 0.18s, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.kr-cell.is-off { opacity: 0.18; filter: grayscale(1); }
+.kr-cell.is-on { opacity: 1; transform: scale(1.12); }
+.kr-cell img, .kr-cell svg { pointer-events: none; -webkit-user-drag: none; }
+.tag-own { margin-top: 1rem; }
+.tag-own-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-bottom: 0.4rem; }
+.tag-own-field { position: relative; }
+.tag-own-field input { width: 100%; padding-right: 4.5rem; }
+.tag-own-add { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); background: none; border: 0; font: inherit; font-weight: 700; color: var(--red); padding: 0.5rem 0.8rem; cursor: pointer; }
+.settings-page .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.settings-page .section-head .signout-link { flex: none; }
+.settings-page .field { margin-bottom: 0; }
+.empty-clear { display: flex; justify-content: center; padding: 1.2rem 0 1.6rem; }
+.clear-filters-row { display: flex; justify-content: flex-end; margin: -0.1rem 0 0.2rem; }
+.clear-filters { background: none; border: 0; font: inherit; font-size: 0.85rem; color: var(--muted); padding: 0.3rem 0.1rem; cursor: pointer; }
+.clear-filters:hover { color: var(--text); text-decoration: underline; }

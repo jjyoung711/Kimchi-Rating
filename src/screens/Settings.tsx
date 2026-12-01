@@ -92,10 +92,24 @@ export function Settings() {
 
   return (
     <div className="page narrow settings-page">
-      <BackBar title="Settings & backup" />
+      <BackBar title="Settings" />
 
       <section className="card" aria-labelledby="acc-h">
-        <h2 id="acc-h">{user && profile ? <label htmlFor="nick">Nickname</label> : 'Account'}</h2>
+        <div className="section-head">
+          <h2 id="acc-h">{user && profile ? <label htmlFor="nick">Nickname</label> : 'Account'}</h2>
+          {supabaseConfigured && user && (
+            <button
+                  type="button"
+                  className="signout-link"
+                  onClick={async () => {
+                    if (pendingCount > 0) toast({ text: 'Some changes have not gone online yet. They stay on this device until you sign in again.', tone: 'error' });
+                    await signOut();
+                  }}
+                >
+                  Sign out
+                </button>
+          )}
+        </div>
         {!supabaseConfigured ? (
           <p className="subtle">Saved on this device.</p>
         ) : user ? (
@@ -129,18 +143,6 @@ export function Settings() {
               </div>
             )}
             {pendingCount > 0 && <p className="pill">{pendingCount} waiting to go online</p>}
-            <div className="signout-row">
-              <button
-                type="button"
-                className="signout-link"
-                onClick={async () => {
-                  if (pendingCount > 0) toast({ text: 'Some changes have not gone online yet. They stay on this device until you sign in again.', tone: 'error' });
-                  await signOut();
-                }}
-              >
-                Sign out
-              </button>
-            </div>
           </>
         ) : (
           <>

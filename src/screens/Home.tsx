@@ -74,7 +74,7 @@ export function Home() {
   const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
   const onSwipeStart = (e: RTouchEvent) => {
     const el = e.target as HTMLElement;
-    if (e.touches.length !== 1 || el.closest('.type-tabs, .filter-row, .chips, input, textarea, select, .year-range, .sheet-backdrop')) {
+    if (e.touches.length !== 1 || el.closest('.type-tabs, .filter-row, .chips, .kimchi-range, .wheel, input, textarea, select, .year-range, .sheet-backdrop')) {
       swipe.current = null;
       return;
     }
@@ -326,6 +326,12 @@ export function Home() {
           </button>
         </ScrollRow>
 
+        <div className="clear-filters-row">
+          <button type="button" className="clear-filters" onClick={clearAll}>
+            Clear all filters
+          </button>
+        </div>
+
         <div className={`filter-drop${drop ? ' is-open' : ''}`} aria-hidden={!drop}>
           <div className="filter-drop-inner">
             {shownDrop === 'genre' && (
@@ -493,15 +499,7 @@ function MyTable(props: {
         </div>
       </div>
     );
-  if (props.entries.length === 0)
-    return (
-      <div className="empty">
-        <h2>No entries match these filters.</h2>
-        <button type="button" className="btn btn-primary" onClick={props.onClear}>
-          Clear filters
-        </button>
-      </div>
-    );
+  if (props.entries.length === 0) return null;
   return (
     <div className="rank-table" role="table" aria-label="My ranking">
       <div className="rank-head sr-only" role="row">
@@ -586,14 +584,6 @@ function CommunityTable(props: {
         <div className="empty">
           <h2>No ratings yet.</h2>
           <p>When people sign in and rate titles, the averages show here.</p>
-        </div>
-      )}
-      {props.total > 0 && props.rows.length === 0 && (
-        <div className="empty">
-          <h2>No entries match these filters.</h2>
-          <button type="button" className="btn btn-primary" onClick={props.onClear}>
-            Clear filters
-          </button>
         </div>
       )}
       {props.rows.length > 0 && (

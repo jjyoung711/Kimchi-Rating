@@ -73,9 +73,8 @@ export function InstallGuide() {
     <div className="flow install">
       <header className="flow-top">
         {phone ? (
-          <button type="button" className="icon-btn" onClick={back}>
+          <button type="button" className="icon-btn icon-only" onClick={back} aria-label="Back">
             <IconBack />
-            <span>Back</span>
           </button>
         ) : (
           <span />
@@ -92,9 +91,8 @@ export function InstallGuide() {
             </>
           )}
         </div>
-        <button type="button" className="icon-btn" onClick={() => goBack(navigate)}>
+        <button type="button" className="icon-btn icon-only" onClick={() => goBack(navigate)} aria-label="Close">
           <IconClose />
-          <span className="lbl">Close</span>
         </button>
       </header>
       <h1 className="sr-only">Put Kimchi Rating on your phone</h1>

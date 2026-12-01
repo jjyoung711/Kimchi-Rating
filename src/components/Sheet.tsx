@@ -43,9 +43,8 @@ export function Sheet({ title, onClose, children, footer, confirm = false }: { t
         <div className="sheet-head">
           <h2 id="sheet-title">{title}</h2>
           {!confirm && (
-            <button type="button" className="icon-btn" onClick={onClose}>
+            <button type="button" className="icon-btn icon-only" onClick={onClose} aria-label="Close">
               <IconClose />
-              <span>Close</span>
             </button>
           )}
         </div>

@@ -701,9 +701,8 @@ export function EntryForm() {
     <div className="flow">
       <header className="flow-top">
         {showBack ? (
-          <button type="button" className="icon-btn" onClick={back}>
+          <button type="button" className="icon-btn icon-only" onClick={back} aria-label="Back">
             <IconBack />
-            <span>Back</span>
           </button>
         ) : (
           <span />
@@ -719,9 +718,8 @@ export function EntryForm() {
           )}
           {editing && <p className="flow-step-count">{step === 'review' ? '' : 'Edit entry'}</p>}
         </div>
-        <button type="button" className="icon-btn" onClick={leave} aria-label={editing ? 'Close without saving' : 'Close, back to Top Ranking'}>
+        <button type="button" className="icon-btn icon-only" onClick={leave} aria-label={editing ? 'Close without saving' : 'Close, back to Top Ranking'}>
           <IconClose />
-          <span className="lbl">{editing ? 'Cancel' : 'Close'}</span>
         </button>
       </header>
       <h1 className="sr-only">{editing ? 'Edit entry' : 'Add to my diary'}</h1>
@@ -824,9 +822,8 @@ export function BackBar({ title, onBack }: { title: string; onBack?: () => void 
   const navigate = useNavigate();
   return (
     <header className="backbar">
-      <button type="button" className="icon-btn" onClick={onBack ?? (() => goBack(navigate))}>
+      <button type="button" className="icon-btn icon-only" onClick={onBack ?? (() => goBack(navigate))} aria-label="Back">
         <IconBack />
-        <span>Back</span>
       </button>
       <h1>{title}</h1>
     </header>
