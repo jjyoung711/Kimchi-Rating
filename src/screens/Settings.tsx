@@ -255,7 +255,6 @@ export function Settings() {
           {plan.conflicts.length > 0 && (
             <fieldset className="tag-picker">
               <legend>{plan.conflicts.length} titles are different in the backup</legend>
-              <p className="hint">Your current entry is kept unless you tick it to use the backup version.</p>
               {plan.conflicts.map((c) => (
                 <label key={c.existing.id} className="check">
                   <input

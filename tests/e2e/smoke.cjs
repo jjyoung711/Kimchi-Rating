@@ -55,7 +55,7 @@ const check = (name, ok, extra = '') => {
   check('splash visible', await page.locator('.splash').isVisible());
   await shot('01-splash');
   await page.waitForSelector('h1:has-text("Top Ranking")', { timeout: 5000 });
-  check('empty state', await page.locator('text=Your K-content story starts here.').isVisible());
+  check('empty state', await page.locator('text=Add your first title').isVisible());
   await shot('02-home-empty');
 
   // --- short path: Add → type → title → rating → Save
@@ -239,7 +239,7 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(500);
   await page.goto(B + '/');
   await page.waitForSelector('h1:has-text("Top Ranking")');
-  check('diary empty after reset', await page.locator('text=Your K-content story starts here.').isVisible());
+  check('diary empty after reset', await page.locator('text=Add your first title').isVisible());
   check('no page errors', errors.length === 0, errors.join(' | '));
   await browser.close();
   log(failures ? `${failures} check(s) failed` : 'all checks passed');

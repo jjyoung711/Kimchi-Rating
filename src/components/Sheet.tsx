@@ -5,12 +5,15 @@ import { IconClose } from './Icons';
 export function Sheet({ title, onClose, children, footer }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<Element | null>(null);
+  // Keep the latest onClose without re-running the focus setup on every parent render.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     prevFocus.current = document.activeElement;
     const el = ref.current;
     el?.querySelector<HTMLElement>('[data-autofocus], button, input, select')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeRef.current();
       if (e.key === 'Tab' && el) {
         const f = [...el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((x) => !x.hasAttribute('disabled'));
         if (!f.length) return;
@@ -30,7 +33,7 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
       document.body.classList.remove('no-scroll');
       (prevFocus.current as HTMLElement | null)?.focus?.();
     };
-  }, [onClose]);
+  }, []);
   return (
     <div className="sheet-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" ref={ref}>

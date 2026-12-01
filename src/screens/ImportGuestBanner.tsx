@@ -77,7 +77,6 @@ export function ImportGuestBanner() {
           Not now
         </button>
       </div>
-      <p className="hint">The copy on this device stays as it is.</p>
     </section>
   );
 }

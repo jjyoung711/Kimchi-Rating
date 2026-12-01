@@ -72,7 +72,7 @@ export function TagPicker({ legend, hint, tags, quick, selected, onChange, custo
             <span className="sr-only"> (your own tag, press to remove)</span>
           </button>
         ))}
-        {open && visible.length === 0 && <p className="hint">No match. You can add your own below.</p>}
+        {open && visible.length === 0 && <p className="hint">No match</p>}
       </div>
       <button type="button" className="btn btn-link" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? 'Show fewer' : moreLabel}

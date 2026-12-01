@@ -38,7 +38,6 @@ export function ServicePicker({ value, onChange, usage, bare }: { value: Watched
   return (
     <fieldset className="tag-picker">
       <legend className={bare ? 'sr-only' : undefined}>Where did I watch?</legend>
-      {!bare && <p className="hint">Pick all that apply. This is your own history only.</p>}
       <div className="chips" role="group" aria-label="Where did I watch?">
         {list.map((id) => {
           const s = SERVICE_BY_ID[id];

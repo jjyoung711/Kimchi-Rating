@@ -74,7 +74,6 @@ export function PublicRanking() {
       {data && ranked && (
         <>
           <h1 className="page-title">{data.nickname}’s Top Ranking</h1>
-          <p className="subtle">Shared Kimchi Ratings. Read only.</p>
           <div className="search-box">
             <label htmlFor="pub-search" className="sr-only">Search this ranking</label>
             <input id="pub-search" type="search" placeholder="Search this ranking" value={q} onChange={(e) => setQ(e.target.value)} />

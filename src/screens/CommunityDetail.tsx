@@ -9,7 +9,6 @@ import { KimchiGauge, ScoreBadge } from '../components/KimchiRatingInput';
 import { tagLabel } from '../taxonomy/labels';
 import { BackBar } from './EntryForm';
 import { WhereToWatch } from './WhereToWatch';
-import { SourceList } from './CatalogInfo';
 
 export function CommunityDetail() {
   const { catalogId = '' } = useParams();
@@ -19,13 +18,12 @@ export function CommunityDetail() {
   const { index } = useCatalog();
   const { entries } = useApp();
   const [raters, setRaters] = useState<Rater[] | null>(null);
-  const [ratersError, setRatersError] = useState(false);
 
   useEffect(() => {
     let alive = true;
     fetchRaters(catalogId, seasonId)
       .then((r) => alive && setRaters(r))
-      .catch(() => alive && setRatersError(true));
+      .catch(() => undefined);
     return () => {
       alive = false;
     };
@@ -35,6 +33,7 @@ export function CommunityDetail() {
   const item = index?.get(seasonId && index.get(seasonId) ? seasonId : catalogId);
   const mine = entries.find((e) => e.catalogId === catalogId && (e.seasonId ?? null) === (seasonId ?? null));
   const title = row?.title ?? item?.title ?? 'Title';
+  const reviews = (raters ?? []).filter((r) => r.review?.trim());
   const moods = row ? Object.entries(row.moods).sort((a, b) => b[1] - a[1]) : [];
 
   return (
@@ -81,27 +80,21 @@ export function CommunityDetail() {
           </Link>
         )}
 
-        <section>
-          <h3>Reviews</h3>
-          {ratersError && <p className="subtle">Could not load the list right now.</p>}
-          {raters && raters.length === 0 && <p className="subtle">No reviews yet.</p>}
-          {raters && raters.length > 0 && (
+        {reviews.length > 0 && (
+          <section>
+            <h3>Reviews</h3>
             <ul className="raters">
-              {raters.map((r) => (
+              {reviews.map((r) => (
                 <li key={r.slug}>
-                  <div className="rater-head">
-                    <Link to={`/r/${r.slug}`}>{r.nickname}</Link>
-                    {r.rating_half_steps != null && <ScoreBadge value={r.rating_half_steps} />}
-                  </div>
-                  {r.review?.trim() && <p className="rater-review">{r.review}</p>}
+                  <p className="rater-review">{r.review}</p>
+                  <Link to={`/r/${r.slug}`} className="rater-name">{r.nickname}</Link>
                 </li>
               ))}
             </ul>
-          )}
-        </section>
+          </section>
+        )}
 
         <WhereToWatch item={item} title={title} year={row?.year ?? item?.year} />
-        {item && <SourceList item={item} />}
       </article>
     </div>
   );

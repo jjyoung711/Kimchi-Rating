@@ -19,6 +19,7 @@ import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
 import { ScrollRow } from '../components/ScrollRow';
+import { YearRange } from '../components/YearRange';
 import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
 import { IconChevronDown, IconSearch, IconSettings } from '../components/Icons';
 
@@ -168,7 +169,9 @@ export function Home() {
     ...f.moods.map((m) => ({ key: `m-${m}`, text: label(m), remove: () => setFilters({ moods: f.moods.filter((x) => x !== m) }) })),
     ...(f.minRating !== null ? [{ key: 'r', text: `Kimchi ${MIN_RATING_OPTIONS.find((o) => o.value === f.minRating)?.label}`, remove: () => setFilters({ minRating: null }) }] : []),
     ...f.services.map((s) => ({ key: `s-${s}`, text: `Watched on ${serviceLabel(s)}`, remove: () => setFilters({ services: f.services.filter((x) => x !== s) }) })),
-    ...f.years.map((y) => ({ key: `y-${y}`, text: String(y), remove: () => setFilters({ years: f.years.filter((x) => x !== y) }) })),
+    ...(f.years.length
+      ? [{ key: 'years', text: f.years.length === 1 ? String(f.years[0]) : `${Math.min(...f.years)}–${Math.max(...f.years)}`, remove: () => setFilters({ years: [] }) }]
+      : []),
     ...f.formats.map((x) => ({ key: `f-${x}`, text: label(x), remove: () => setFilters({ formats: f.formats.filter((v) => v !== x) }) })),
     ...f.workTags.map((x) => ({ key: `w-${x}`, text: label(x), remove: () => setFilters({ workTags: f.workTags.filter((v) => v !== x) }) })),
   ];
@@ -345,6 +348,7 @@ export function Home() {
       {sheet === 'genre' && (
         <Sheet title="Genre" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
           <TagPicker
+            legendHidden
             legend="Show titles in any of these genres"
             tags={GENRES}
             quick={QUICK_GENRES[f.type === 'all' ? 'drama' : f.type]}
@@ -358,6 +362,7 @@ export function Home() {
       {sheet === 'mood' && (
         <Sheet title="Mood & themes" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
           <TagPicker
+            legendHidden
             legend={mode === 'mine' ? 'Titles where I picked any of these' : 'Titles where people picked any of these'}
             tags={MOODS_AND_THEMES}
             quick={QUICK_MOODS}
@@ -369,13 +374,13 @@ export function Home() {
         </Sheet>
       )}
       {sheet === 'rating' && (
-        <Sheet title="Minimum Kimchi Rating" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
+        <Sheet title="Kimchi Rating" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
           <RatingOptions value={f.minRating} onChange={(minRating) => setFilters({ minRating })} community={mode === 'community'} />
         </Sheet>
       )}
       {sheet === 'more' && (
         <Sheet title="Filters" onClose={() => setSheet(null)} footer={<ShowResults n={shownCount} onClose={() => setSheet(null)} />}>
-          <MoreFilters f={f} setFilters={setFilters} entries={entries} mode={mode} />
+          <MoreFilters f={f} setFilters={setFilters} mode={mode} />
         </Sheet>
       )}
       {sheet === 'install' && (
@@ -433,8 +438,7 @@ function ShowResults({ n, onClose }: { n: number; onClose: () => void }) {
 function RatingOptions({ value, onChange, community }: { value: number | null; onChange: (v: number | null) => void; community: boolean }) {
   return (
     <fieldset className="tag-picker">
-      <legend>{community ? 'Community average at least' : 'My Kimchi Rating at least'}</legend>
-      <p className="hint">“Any rating” also shows titles that are Not rated.</p>
+      <legend className="sr-only">{community ? 'Community average at least' : 'My Kimchi Rating at least'}</legend>
       <div className="chips">
         {MIN_RATING_OPTIONS.map((o) => {
           const on = value === o.value;
@@ -450,8 +454,7 @@ function RatingOptions({ value, onChange, community }: { value: number | null; o
   );
 }
 
-function MoreFilters({ f, setFilters, entries, mode }: { f: FilterState; setFilters: (p: Partial<FilterState>) => void; entries: DiaryEntry[]; mode: 'mine' | 'community' }) {
-  const years = useMemo(() => [...new Set(entries.map((e) => e.year).filter((y): y is number => !!y))].sort((a, b) => b - a), [entries]);
+function MoreFilters({ f, setFilters, mode }: { f: FilterState; setFilters: (p: Partial<FilterState>) => void; mode: 'mine' | 'community' }) {
   const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   return (
     <div className="stack">
@@ -471,25 +474,12 @@ function MoreFilters({ f, setFilters, entries, mode }: { f: FilterState; setFilt
           </div>
         </fieldset>
       )}
-      {years.length > 0 && (
-        <fieldset className="tag-picker">
-          <legend>Year</legend>
-          <div className="chips">
-            {years.map((y) => {
-              const on = f.years.includes(y);
-              return (
-                <button key={y} type="button" className={`chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => setFilters({ years: toggle(f.years, y) })}>
-                  <span className="chip-check" aria-hidden="true">{on ? '✓' : '+'}</span>
-                  {y}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      )}
+      <fieldset className="tag-picker">
+        <legend>Year</legend>
+        <YearRange value={f.years} onChange={(years) => setFilters({ years })} />
+      </fieldset>
       <fieldset className="tag-picker">
         <legend>Format</legend>
-        <p className="hint">Uses verified catalog information only.</p>
         <div className="chips">
           {FORMATS.map((t) => {
             const on = f.formats.includes(t.id);
@@ -504,7 +494,6 @@ function MoreFilters({ f, setFilters, entries, mode }: { f: FilterState; setFilt
       </fieldset>
       <fieldset className="tag-picker">
         <legend>Independent / Commercial / Award-winning</legend>
-        <p className="hint">Only titles with a verified tag match. Many titles do not have these tags yet.</p>
         <div className="chips">
           {WORK_TAGS.map((t) => {
             const on = f.workTags.includes(t.id);
@@ -542,8 +531,6 @@ function MyTable(props: {
     return (
       <div className="empty">
         <KimchiIcon size={104} />
-        <h2>Your K-content story starts here.</h2>
-        <p className="subtle">Add a drama, movie, show or channel you watched and give it kimchis.</p>
         <Link to="/add" className="btn btn-primary btn-big">
           Add your first title
         </Link>

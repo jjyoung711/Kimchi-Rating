@@ -26,9 +26,9 @@ export function WhereToWatch({ item, title, year }: { item?: CatalogItem; title:
 
   return (
     <section className="where" aria-labelledby="where-h">
-      <h3 id="where-h">Where can I watch?</h3>
+      <h3 id="where-h">Where to watch</h3>
       <div className="row">
-        <label htmlFor="country">Country</label>
+        <label htmlFor="country" className="sr-only">Country</label>
         <select id="country" value={country} onChange={(e) => updateSettings({ country: e.target.value })}>
           {COUNTRIES.map((c) => (
             <option key={c.code} value={c.code}>{c.label}</option>
@@ -50,23 +50,20 @@ export function WhereToWatch({ item, title, year }: { item?: CatalogItem; title:
               </li>
             ))}
           </ul>
-          <p className="subtle small">Last checked {lastChecked}. Services change often, so please check before you plan to watch.</p>
-          {fromTmdb && <p className="subtle small">Streaming information from JustWatch via TMDB.</p>}
+          <p className="subtle small">Checked {lastChecked}{fromTmdb ? ' · JustWatch via TMDB' : ''}</p>
         </>
       ) : (
         <>
-          <p><strong>Availability not verified</strong> for {COUNTRIES.find((c) => c.code === country)?.label ?? country}.</p>
-          <p className="hint">We only show services we have checked. You can search here:</p>
-          <ul className="link-list">
-            <li><a href={`https://www.justwatch.com/${country.toLowerCase()}/search?q=${q}`} target="_blank" rel="noreferrer">Search on JustWatch</a></li>
+          <div className="where-links">
+            <a className="btn btn-outline" href={`https://www.justwatch.com/${country.toLowerCase()}/search?q=${q}`} target="_blank" rel="noreferrer">JustWatch</a>
             {item?.externalIds?.viki && (
-              <li><a href={`https://www.viki.com/tv/${item.externalIds.viki}`} target="_blank" rel="noreferrer">Rakuten Viki title page</a></li>
+              <a className="btn btn-outline" href={`https://www.viki.com/tv/${item.externalIds.viki}`} target="_blank" rel="noreferrer">Viki</a>
             )}
             {item?.youtube?.url && (
-              <li><a href={item.youtube.url} target="_blank" rel="noreferrer">Official YouTube channel</a></li>
+              <a className="btn btn-outline" href={item.youtube.url} target="_blank" rel="noreferrer">YouTube</a>
             )}
-            <li><a href={`https://www.google.com/search?q=${encodeURIComponent(`watch "${title}"${year ? ` ${year}` : ''} Korean`)}`} target="_blank" rel="noreferrer">Search the web</a></li>
-          </ul>
+            <a className="btn btn-outline" href={`https://www.google.com/search?q=${encodeURIComponent(`watch "${title}"${year ? ` ${year}` : ''} Korean`)}`} target="_blank" rel="noreferrer">Google</a>
+          </div>
         </>
       )}
     </section>

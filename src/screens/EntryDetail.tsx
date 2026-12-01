@@ -10,7 +10,6 @@ import { serviceLabel } from '../taxonomy/services';
 import { BackBar } from './EntryForm';
 import { Sheet } from '../components/Sheet';
 import { WhereToWatch } from './WhereToWatch';
-import { SourceList } from './CatalogInfo';
 import { IconEdit } from '../components/Icons';
 
 export function EntryDetail() {
@@ -101,7 +100,6 @@ export function EntryDetail() {
 
         <WhereToWatch item={seasonItem ?? item} title={e.title} year={e.year ?? undefined} />
 
-        {item && <SourceList item={seasonItem ?? item} />}
         {item && (
           <p>
             <Link to={`/community/${encodeURIComponent(item.id)}${e.seasonId ? `?season=${encodeURIComponent(e.seasonId)}` : ''}`}>See this title in Community Ranking</Link>
