@@ -18,20 +18,31 @@ import { useApp } from './state/AppContext';
 import { loadCatalog } from './state/catalog';
 import { applyUpdateIfCalm } from './lib/updates';
 
-const SPLASH_MS = 1100;
+const SPLASH_MS = 2100;
+const SPLASH_KEY = 'kimchi-rating:splash-shown';
 
 export function App() {
   const loc = useLocation();
   // The splash shows once when the app opens on the home screen, never on in-app navigation,
   // and never for shared links or the sign-in return page.
-  const [splash, setSplash] = useState(() => loc.pathname === '/');
+  // Only the first open in a session: a pull-down refresh or an app update does not show it again.
+  const [splash, setSplash] = useState(() => {
+    if (loc.pathname !== '/') return false;
+    try {
+      if (sessionStorage.getItem(SPLASH_KEY)) return false;
+      sessionStorage.setItem(SPLASH_KEY, '1');
+    } catch {
+      /* ignore */
+    }
+    return true;
+  });
   const { online, user, authChecked } = useApp();
 
   useEffect(() => {
     void loadCatalog().catch(() => undefined);
     if (!splash) return;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const t = window.setTimeout(() => setSplash(false), reduce ? 600 : SPLASH_MS);
+    const t = window.setTimeout(() => setSplash(false), reduce ? 1600 : SPLASH_MS);
     return () => window.clearTimeout(t);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -46,7 +57,9 @@ export function App() {
   // Sign-in is required. Only the legal pages, the install guide and the sign-in return page open without it.
   const open = /^\/(privacy|terms|about|install|auth\/callback)\/?$/.test(loc.pathname);
   const needsSignIn = supabaseConfigured && !user && !open;
-  if (splash || (needsSignIn && !authChecked)) return <Splash />;
+  if (splash) return <Splash />;
+  // Still reading the saved sign-in (a split second): show a blank page, not the sign-in screen.
+  if (needsSignIn && !authChecked) return <div className="booting" aria-busy="true" />;
   if (needsSignIn) return <SignIn />;
   return (
     <>

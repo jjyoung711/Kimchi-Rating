@@ -50,6 +50,7 @@ const check = (name, ok, extra = '') => {
   const readout = () => page.locator('.rating-readout').innerText();
   const step = () => page.locator('.flow-q').innerText();
 
+  await page.evaluate(() => sessionStorage.clear());
   await page.goto(B + '/');
   await page.waitForTimeout(450);
   check('splash visible', await page.locator('.splash').isVisible());

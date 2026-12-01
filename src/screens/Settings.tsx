@@ -130,10 +130,10 @@ export function Settings() {
               </div>
             )}
             {pendingCount > 0 && <p className="pill">{pendingCount} waiting to go online</p>}
-            <div className="row">
+            <div className="signout-row">
               <button
                 type="button"
-                className="btn btn-quiet"
+                className="signout-link"
                 onClick={async () => {
                   if (pendingCount > 0) toast({ text: 'Some changes have not gone online yet. They stay on this device until you sign in again.', tone: 'error' });
                   await signOut();
