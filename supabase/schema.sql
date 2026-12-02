@@ -121,7 +121,53 @@ drop trigger if exists entries_keep_owner on public.entries;
 create trigger entries_keep_owner before update on public.entries
   for each row execute function public.entries_keep_owner();
 
--- New sign-up -> private profile with a neutral nickname (no real name, no email).
+-- New sign-up -> profile with a random funny Korean-food nickname (no real name, no email).
+create or replace function public.random_food_nickname()
+returns text
+language plpgsql
+volatile
+security definer
+set search_path = ''
+as $$
+declare
+  names text[] := array[
+    'Kimchiman', 'RottenKimchi', 'RadishKimchi', 'Bulgogi', 'Kimbab',
+    'KimchiQueen', 'KimchiKing', 'SpicyKimchi', 'SourKimchi', 'OldKimchi',
+    'CucumberKimchi', 'WhiteKimchi', 'GreenOnionKimchi', 'Kkakdugi', 'Bibimbap',
+    'Tteokbokki', 'Japchae', 'Samgyeopsal', 'Galbi', 'Mandu',
+    'Dumpling', 'Hotteok', 'Bungeoppang', 'Sundae', 'Odeng',
+    'FishCake', 'Pajeon', 'Kimchijeon', 'Jjajangmyeon', 'Jjamppong',
+    'Ramyeon', 'Naengmyeon', 'Kalguksu', 'Sujebi', 'Samgyetang',
+    'Doenjang', 'Gochujang', 'Ssamjang', 'Kongnamul', 'Sigeumchi',
+    'Gimmari', 'Dakgalbi', 'Jokbal', 'Bossam', 'Yangnyeom',
+    'ChimaekLover', 'FriedChicken', 'Tteok', 'Injeolmi', 'Songpyeon',
+    'Yakgwa', 'Bingsu', 'Patbingsu', 'Sikhye', 'Makgeolli',
+    'SojuBottle', 'BananaMilk', 'Dalgona', 'Gyeranppang', 'Twigim',
+    'Gamjatang', 'Budaejjigae', 'KimchiStew', 'TofuStew', 'Sundubu',
+    'Miyeokguk', 'Tteokguk', 'Haemul', 'Ojingeo', 'DriedSquid',
+    'Myeolchi', 'Anchovy', 'Gim', 'SeaweedSnack', 'Danmuji',
+    'Kimchimom', 'KimchiGrandpa', 'KimchiGrandma', 'LittleMandu', 'BigBulgogi',
+    'SleepyMandu', 'HappyKimbab', 'GrumpyKimchi', 'DancingTteok', 'CrispyPajeon',
+    'SneakyGochujang', 'LazyRamyeon', 'BouncyTteok', 'SillyJapchae', 'HungryHotteok'
+  ];
+  base text;
+  candidate text;
+  i int;
+begin
+  base := names[1 + floor(random() * array_length(names, 1))::int];
+  candidate := base;
+  for i in 1..30 loop
+    if not exists (select 1 from public.profiles p where lower(p.nickname) = lower(candidate)) then
+      return candidate;
+    end if;
+    candidate := base || (1 + floor(random() * case when i < 10 then 99 else 9999 end))::int;
+  end loop;
+  return base || substr(md5(random()::text), 1, 6);
+end;
+$$;
+
+revoke all on function public.random_food_nickname() from public, anon, authenticated;
+
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -130,7 +176,7 @@ set search_path = ''
 as $$
 begin
   insert into public.profiles (id, nickname)
-  values (new.id, 'K-Fan ' || substr(replace(new.id::text, '-', ''), 1, 4))
+  values (new.id, public.random_food_nickname())
   on conflict (id) do nothing;
   return new;
 end;
