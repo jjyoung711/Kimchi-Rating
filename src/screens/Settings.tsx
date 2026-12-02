@@ -8,7 +8,7 @@ import { tagLabel } from '../taxonomy/labels';
 import { Sheet } from '../components/Sheet';
 import { supabase, supabaseConfigured } from '../lib/supabase';
 import type { DiaryEntry } from '../domain/types';
-import { isStandalone } from '../lib/install';
+import { isNativeApp } from '../lib/native';
 import { blockedPeople, unblockAll } from '../lib/blocked';
 
 export function Settings() {
@@ -156,10 +156,12 @@ export function Settings() {
         )}
       </section>
 
-      {!isStandalone() && (
+      {!isNativeApp && (
         <section className="card" aria-labelledby="in-h">
-          <h2 id="in-h">Put the app on your phone</h2>
-          <Link to="/install" className="btn btn-primary">How to install</Link>
+          <div className="section-head">
+            <h2 id="in-h">How to install?</h2>
+            <Link to="/install" className="tutorial-link">Tutorial</Link>
+          </div>
         </section>
       )}
 

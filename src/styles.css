@@ -503,12 +503,12 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .import-btn { margin-top: 0.6rem; }
 
 /* ---------- Install guide ---------- */
-.phone-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.6rem; }
-.phone-choice .type-card { min-height: 180px; align-items: center; justify-content: center; text-align: center; gap: 0.6rem; }
-.phone-choice .type-name { font-size: 1.3rem; }
-.phone-choice .type-note { color: var(--muted); font-size: 0.92rem; margin-top: -0.4rem; }
+.phone-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 0.6rem; }
+.phone-choice .type-card { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1rem; padding: 1rem 1.1rem; }
+.phone-choice .type-name { display: block; font-size: 1.3rem; }
+.phone-choice .type-note { display: block; color: var(--muted); font-size: 0.95rem; }
+.browser-ico { width: 48px; height: 48px; flex: none; }
 .phone-choice .is-suggested { box-shadow: inset 0 0 0 2.5px var(--text); }
-.phone-ico { width: 46px; height: 74px; border-radius: 12px; border: 4px solid var(--text); display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; color: var(--text); background: #fff; }
 .mock-wrap { display: flex; justify-content: center; margin-top: 0.4rem; }
 .phone-mock { width: min(72vw, 300px); height: auto; filter: drop-shadow(0 18px 30px rgba(23, 19, 15, 0.16)); }
 .mock-pulse { transform-box: fill-box; transform-origin: center; animation: mock-pulse 1.6s ease-out infinite; }
@@ -516,12 +516,10 @@ details.field > summary, details.sources > summary { cursor: pointer; font-weigh
 .install-now { margin-bottom: 1rem; }
 .install-offer .kimchi { margin: 0 auto 0.6rem; display: block; }
 .install-offer p { text-align: center; }
-.phone-ico::before { content: ''; width: 16px; height: 4px; border-radius: 2px; background: var(--text); align-self: start; margin-top: 6px; }
-.phone-ico.is-android::before { width: 6px; height: 6px; border-radius: 50%; }
 .flow-q:focus { outline: none; }
-.phone-choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .phone-mock { width: min(62vw, 260px); max-height: calc(100dvh - 330px); }
 .install .flow-panel { padding-bottom: 0.5rem; }
+.mock-wrap.is-short .phone-mock { max-height: calc(100dvh - 400px); }
 .signin { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 12vh 16px max(24px, env(safe-area-inset-bottom)); background: #fff; }
 .signin-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .signin-hero .splash-title { margin-top: 0.8rem; }
@@ -770,3 +768,8 @@ html.native-app body::before {
   content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #fff; z-index: 45;
 }
 html.native-app .topbar, html.native-app .backbar, html.native-app .flow-top { top: env(safe-area-inset-top); }
+
+/* Settings: a <label> inside a section heading keeps the heading's weight. */
+.settings-page h2 label { font: inherit; margin: 0; display: inline; }
+.tutorial-link { flex: none; color: var(--red); font-weight: 700; font-size: 1rem; text-decoration: none; padding: 0.4rem 0.1rem; }
+.tutorial-link:hover { text-decoration: underline; }

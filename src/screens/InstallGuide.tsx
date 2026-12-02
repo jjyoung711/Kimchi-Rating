@@ -6,26 +6,42 @@ import { canPromptInstall, isStandalone, looksLikeIPhone, markInstallOfferSeen, 
 import { goBack } from '../lib/nav';
 import { useApp } from '../state/AppContext';
 
-type Phone = 'iphone' | 'other';
+type Phone = 'iphone' | 'samsung' | 'chrome';
 interface GuideStep {
   scene: Scene;
   title: string;
   sub?: string;
 }
 
+// Checked against the current browsers on 2026-12-02 (iOS 26 Safari, Chrome for Android, Samsung Internet).
 const IPHONE: GuideStep[] = [
-  { scene: 'ios-safari', title: 'Open this page in Safari', sub: 'Safari is the blue compass app.' },
-  { scene: 'ios-share', title: 'Tap the Share button', sub: 'The square with an arrow, at the bottom. Don’t see it? Tap ••• first.' },
-  { scene: 'ios-sheet', title: 'Tap “Add to Home Screen”', sub: 'Slide the list up if you don’t see it.' },
-  { scene: 'ios-confirm', title: 'Tap “Add”', sub: 'At the top right.' },
-  { scene: 'home', title: 'All done!', sub: 'Tap the kimchi on your home screen to open the app.' },
+  { scene: 'ios-safari', title: 'Open this page in Safari' },
+  { scene: 'ios-more', title: 'Tap •••', sub: 'Bottom right. Older iPhones: tap Share.' },
+  { scene: 'ios-menu', title: 'Tap “Share”' },
+  { scene: 'ios-sheet', title: 'Tap “Add to Home Screen”', sub: 'Slide the list up. Not there? Tap “View More”.' },
+  { scene: 'ios-confirm', title: 'Tap “Add”', sub: 'Top right. Keep “Open as Web App” on.' },
+  { scene: 'home', title: 'All done!' },
 ];
-const OTHER: GuideStep[] = [
-  { scene: 'and-chrome', title: 'Tap the three dots ⋮', sub: 'At the top right. On Samsung Internet, tap ≡ at the bottom.' },
-  { scene: 'and-menu', title: 'Tap “Add to Home screen”', sub: 'It may say “Install app”.' },
-  { scene: 'and-confirm', title: 'Tap “Install”', sub: 'Or “Add”.' },
-  { scene: 'home', title: 'All done!', sub: 'Tap the kimchi on your home screen to open the app.' },
+const SAMSUNG: GuideStep[] = [
+  { scene: 'sam-page', title: 'Tap ≡', sub: 'Bottom right.' },
+  { scene: 'sam-menu', title: 'Tap “Add page to”' },
+  { scene: 'sam-addto', title: 'Tap “Home screen”' },
+  { scene: 'sam-confirm', title: 'Tap “Add”', sub: 'It may say “Install”.' },
+  { scene: 'home', title: 'All done!' },
 ];
+const CHROME: GuideStep[] = [
+  { scene: 'and-chrome', title: 'Tap ⋮', sub: 'Top right.' },
+  { scene: 'and-menu', title: 'Tap “Add to Home screen”', sub: 'It may say “Install app” or “Install and create shortcut”.' },
+  { scene: 'and-confirm', title: 'Tap “Install”', sub: 'It may say “Add”.' },
+  { scene: 'home', title: 'All done!' },
+];
+const STEPS: Record<Phone, GuideStep[]> = { iphone: IPHONE, samsung: SAMSUNG, chrome: CHROME };
+
+function guessPhone(): Phone {
+  if (looksLikeIPhone()) return 'iphone';
+  if (/SamsungBrowser/i.test(navigator.userAgent)) return 'samsung';
+  return 'chrome';
+}
 
 /** "Put the app on your phone": pick iPhone or other phones, then one picture per step. */
 export function InstallGuide() {
@@ -39,7 +55,8 @@ export function InstallGuide() {
     markInstallOfferSeen();
     return onInstallChange(() => setCanPrompt(canPromptInstall()));
   }, []);
-  const steps = phone === 'iphone' ? IPHONE : phone === 'other' ? OTHER : [];
+  const steps = phone ? STEPS[phone] : [];
+  const suggested = guessPhone();
   const step = steps[i];
   const headRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -105,15 +122,21 @@ export function InstallGuide() {
               </h2>
               {isStandalone() && <p className="flow-sub">The app is already on this phone.</p>}
               <div className="phone-choice">
-                <button type="button" className={`type-card${looksLikeIPhone() ? ' is-suggested' : ''}`} onClick={() => choose('iphone')}>
-                  <span className="phone-ico" aria-hidden="true" />
-                  <span className="type-name">iPhone</span>
-                </button>
-                <button type="button" className={`type-card${!looksLikeIPhone() ? ' is-suggested' : ''}`} onClick={() => choose('other')}>
-                  <span className="phone-ico is-android" aria-hidden="true" />
-                  <span className="type-name">Other phones</span>
-                  <span className="type-note">Galaxy, Android</span>
-                </button>
+                {(
+                  [
+                    ['iphone', 'iPhone', 'Safari'],
+                    ['samsung', 'Galaxy', 'Samsung Internet'],
+                    ['chrome', 'Android', 'Chrome'],
+                  ] as const
+                ).map(([p, name, note]) => (
+                  <button key={p} type="button" className={`type-card${suggested === p ? ' is-suggested' : ''}`} onClick={() => choose(p)}>
+                    <BrowserIcon kind={p} />
+                    <span>
+                      <span className="type-name">{name}</span>
+                      <span className="type-note">{note}</span>
+                    </span>
+                  </button>
+                ))}
               </div>
             </>
           ) : (
@@ -122,12 +145,12 @@ export function InstallGuide() {
                 {step.title}
               </h2>
               {step.sub && <p className="flow-sub">{step.sub}</p>}
-              {phone === 'other' && i === 0 && canPrompt && (
+              {phone === 'chrome' && i === 0 && canPrompt && (
                 <button type="button" className="btn btn-primary btn-big btn-wide install-now" onClick={() => void installNow()}>
                   Install now
                 </button>
               )}
-              <div className="mock-wrap">
+              <div className={`mock-wrap${(step.sub?.length ?? 0) > 40 ? ' is-short' : ''}`}>
                 <PhoneMock scene={step.scene} />
               </div>
             </>
@@ -142,5 +165,37 @@ export function InstallGuide() {
         )}
       </div>
     </div>
+  );
+}
+
+/** Small drawings of each browser's app icon (our own, simplified). */
+function BrowserIcon({ kind }: { kind: Phone }) {
+  return (
+    <svg className="browser-ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      {kind === 'iphone' && (
+        <>
+          <circle cx="24" cy="24" r="21" fill="#1a8cff" />
+          <circle cx="24" cy="24" r="17" fill="#fff" />
+          <path d="M30 18l-4 8-8 4 4-8z" fill="#e5392b" />
+          <path d="M18 30l4-8 4 4z" fill="#9aa4ad" />
+        </>
+      )}
+      {kind === 'samsung' && (
+        <>
+          <circle cx="24" cy="24" r="21" fill="#6a5cff" />
+          <ellipse cx="24" cy="24" rx="15" ry="6.5" fill="none" stroke="#fff" strokeWidth="2.6" transform="rotate(-30 24 24)" />
+          <circle cx="24" cy="24" r="7" fill="#fff" />
+        </>
+      )}
+      {kind === 'chrome' && (
+        <>
+          <path d="M24 24L5.81 13.5A21 21 0 0 1 42.19 13.5z" fill="#ea4335" />
+          <path d="M24 24L42.19 13.5A21 21 0 0 1 24 45z" fill="#fbbc04" />
+          <path d="M24 24L24 45A21 21 0 0 1 5.81 13.5z" fill="#34a853" />
+          <circle cx="24" cy="24" r="10" fill="#fff" />
+          <circle cx="24" cy="24" r="7.5" fill="#4285f4" />
+        </>
+      )}
+    </svg>
   );
 }
