@@ -144,3 +144,25 @@ export async function adminDeleteEntry(entryId: string) {
   const { error } = await supabase.rpc('admin_delete_entry', { p_entry_id: entryId });
   if (error) throw error;
 }
+
+export interface BoardRow {
+  rank: number;
+  nickname: string;
+  slug: string;
+  titles: number;
+  isMe: boolean;
+}
+
+/** Kimchi Board: the people with the most titles in their diary (nickname and count only). */
+export async function fetchKimchiBoard(limit = 10): Promise<BoardRow[]> {
+  if (!supabase) throw new Error('not-configured');
+  const { data, error } = await supabase.rpc('get_kimchi_board', { p_limit: limit });
+  if (error) throw error;
+  return (data ?? []).map((r: Record<string, unknown>) => ({
+    rank: Number(r.rank),
+    nickname: String(r.nickname ?? ''),
+    slug: String(r.slug ?? ''),
+    titles: Number(r.titles),
+    isMe: r.is_me === true,
+  }));
+}

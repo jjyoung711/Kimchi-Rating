@@ -41,3 +41,9 @@ export const IconShow = (p: P) => (
 export const IconYoutube = (p: P) => (
   <svg {...base} {...p}><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="currentColor" /></svg>
 );
+export const IconTrophy = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M8 4h8v5a4 4 0 01-8 0V4z" />
+    <path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4" />
+  </svg>
+);

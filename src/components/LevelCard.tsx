@@ -7,13 +7,13 @@ import elder from '../assets/kimchi-512.png';
 import { levelFor, type LevelKey } from '../domain/level';
 
 // The elder picture is not ready yet; the plain kimchi stands in until it is.
-const ART: Record<LevelKey, string> = { baby, child, teen, adult, elder, sage };
+export const LEVEL_ART: Record<LevelKey, string> = { baby, child, teen, adult, elder, sage };
 
 export function LevelCard({ count }: { count: number }) {
   const l = levelFor(count);
   return (
     <section className="level-card" aria-label={`Level ${l.level}, ${l.name}. ${count} titles.${l.next ? ` ${l.toNext} more to level ${l.next.level}.` : ''}`}>
-      <img src={ART[l.key]} alt="" className="level-art" width={96} height={96} />
+      <img src={LEVEL_ART[l.key]} alt="" className="level-art" width={96} height={96} />
       <div className="level-body" aria-hidden="true">
         <p className="level-name">
           <span className="level-num">Lv.{l.level}</span> {l.name}

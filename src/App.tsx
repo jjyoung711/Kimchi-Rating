@@ -11,6 +11,7 @@ import { PublicRanking } from './screens/PublicRanking';
 import { CommunityDetail } from './screens/CommunityDetail';
 import { Splash } from './screens/Splash';
 import { InstallGuide } from './screens/InstallGuide';
+import { KimchiBoard } from './screens/KimchiBoard';
 import { SignIn } from './screens/SignIn';
 import { supabaseConfigured } from './lib/supabase';
 import { Toasts } from './components/Toasts';
@@ -72,6 +73,7 @@ export function App() {
           <Route path="/entry/:id/edit" element={<EntryForm key="edit" />} />
           <Route path="/community/:catalogId" element={<CommunityDetail />} />
           <Route path="/r/:slug" element={<PublicRanking />} />
+          <Route path="/board" element={<KimchiBoard />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/about" element={<About />} />
           <Route path="/install" element={<InstallGuide />} />

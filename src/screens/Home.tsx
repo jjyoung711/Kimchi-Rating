@@ -25,7 +25,7 @@ import { ScrollRow } from '../components/ScrollRow';
 import { YearRange } from '../components/YearRange';
 import { LevelCard } from '../components/LevelCard';
 import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
-import { IconChevronDown, IconSearch, IconSettings } from '../components/Icons';
+import { IconChevronDown, IconSearch, IconSettings, IconTrophy } from '../components/Icons';
 
 const TAG_LABEL: Record<string, string> = Object.fromEntries([...GENRES, ...MOODS_AND_THEMES, ...FORMATS, ...WORK_TAGS].map((t) => [t.id, t.label]));
 const label = (id: string) => TAG_LABEL[id] ?? id;
@@ -229,6 +229,9 @@ export function Home() {
           <span className="brand-name">Kimchi Rating</span>
         </Link>
         <div className="topbar-actions">
+          <Link to="/board" className="icon-btn icon-only" aria-label="Kimchi Board" title="Kimchi Board">
+            <IconTrophy />
+          </Link>
           <Link to="/settings" className="icon-btn icon-only" aria-label="Settings" title="Settings">
             <IconSettings />
           </Link>
@@ -408,7 +411,11 @@ export function Home() {
             </button>
           </nav>
         )}
-        {mode === 'mine' && ready && <LevelCard count={entries.length} />}
+        {mode === 'mine' && ready && (
+          <Link to="/board" className="level-card-link" aria-label="Open Kimchi Board">
+            <LevelCard count={entries.length} />
+          </Link>
+        )}
         {mode === 'community' && shownCount > home.shown && (
           <div ref={sentinel} className="more-row">
             <button type="button" className="btn" onClick={() => setHome({ shown: home.shown + PAGE })}>
