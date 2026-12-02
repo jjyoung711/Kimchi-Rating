@@ -229,7 +229,7 @@ export function Home() {
           <span className="brand-name">Kimchi Rating</span>
         </Link>
         <div className="topbar-actions">
-          <Link to="/board" className="icon-btn icon-only" aria-label="Kimchi Board" title="Kimchi Board">
+          <Link to="/board" className="icon-btn icon-only trophy-btn" aria-label="Kimchi Board" title="Kimchi Board">
             <IconTrophy />
           </Link>
           <Link to="/settings" className="icon-btn icon-only" aria-label="Settings" title="Settings">

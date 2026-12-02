@@ -41,9 +41,20 @@ export const IconShow = (p: P) => (
 export const IconYoutube = (p: P) => (
   <svg {...base} {...p}><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9.2v5.6l5-2.8-5-2.8z" fill="currentColor" /></svg>
 );
+/** Solid gold trophy for the Kimchi Board button. */
 export const IconTrophy = (p: P) => (
-  <svg {...base} {...p}>
-    <path d="M8 4h8v5a4 4 0 01-8 0V4z" />
-    <path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8.5 20h7M10 17h4" />
+  <svg width={34} height={34} viewBox="0 0 32 32" aria-hidden focusable="false" {...p}>
+    <defs>
+      <linearGradient id="trophy-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#ffe38a" />
+        <stop offset="0.55" stopColor="#f2b51d" />
+        <stop offset="1" stopColor="#c88a06" />
+      </linearGradient>
+    </defs>
+    <path d="M9 7.5H5.2a1 1 0 00-1 1.1c.4 4 2.6 6.6 6 7.2M23 7.5h3.8a1 1 0 011 1.1c-.4 4-2.6 6.6-6 7.2" fill="none" stroke="#d99a0b" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M8.5 4h15v7.5a7.5 7.5 0 01-15 0V4z" fill="url(#trophy-gold)" />
+    <path d="M14 18.5h4l.6 5h-5.2l.6-5z" fill="#e0a512" />
+    <rect x="9.5" y="23.5" width="13" height="4.5" rx="1.6" fill="url(#trophy-gold)" />
+    <path d="M12 6.5v4.5a4 4 0 002 3.4" fill="none" stroke="#fff6d0" strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
   </svg>
 );

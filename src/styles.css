@@ -800,3 +800,6 @@ html.native-app .topbar, html.native-app .backbar, html.native-app .flow-top { t
   .board-art { width: 44px; height: 44px; }
   .board-rank { width: 48px; }
 }
+.icon-btn.trophy-btn svg { width: 40px; height: 40px; filter: drop-shadow(0 2px 3px rgba(200, 138, 6, 0.3)); }
+.icon-btn.trophy-btn:active svg { transform: scale(0.92); }
+@media (max-width: 330px) { .icon-btn.trophy-btn svg { width: 32px; height: 32px; } }
