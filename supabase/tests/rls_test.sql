@@ -80,6 +80,10 @@ select t.blocked($q$update public.entries set user_id = 'aaaaaaaa-0000-4000-8000
 select t.blocked($q$truncate public.entries$q$, 'B cannot wipe the entries table');
 select t.blocked($q$delete from public.profiles where id = 'bbbbbbbb-0000-4000-8000-000000000002'$q$, 'profiles cannot be deleted directly');
 select t.blocked($q$update public.entries set rating_half_steps = 21 where id = '22222222-0000-4000-8000-000000000001'$q$, 'ratings outside 0–10 are rejected');
+update public.entries set rating_half_steps = 14.6 where id = '22222222-0000-4000-8000-000000000001';
+select t.ok((select rating_half_steps from public.get_title_reviews('kd-descendants-of-the-sun-2016') where slug = (select share_slug from public.profiles)) = 14.6, 'a 7.3 rating is saved and shown exactly');
+select t.blocked($q$update public.entries set rating_half_steps = 14.5 where id = '22222222-0000-4000-8000-000000000001'$q$, 'ratings between 0.1 steps are rejected');
+update public.entries set rating_half_steps = 10 where id = '22222222-0000-4000-8000-000000000001';
 commit;
 select t.ok((select rating_half_steps from public.entries where id = '11111111-0000-4000-8000-000000000001') = 18, 'A''s rating is unchanged after B''s attempts');
 select t.ok((select count(*) from public.entries where user_id = :A) = 5, 'A''s entries were not deleted by B');

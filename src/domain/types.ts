@@ -102,7 +102,7 @@ export interface DiaryEntry {
   customGenres?: string[];
   moods: string[];
   customMoods?: string[];
-  /** 0..20 integer (half kimchis) or null for "Not rated". */
+  /** 0..20 in half-kimchis, in steps of 0.2 (= 0.1 of a score), or null for "Not rated". */
   ratingHalfSteps: number | null;
   watchedOn: WatchedOn[];
   /** Private note. Only the owner can read it. Never shared. */

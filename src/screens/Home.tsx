@@ -189,7 +189,7 @@ export function Home() {
         key: `${r.catalogId}|${r.seasonId ?? ''}`,
         title: r.title,
         sub: [CONTENT_TYPE_LABEL[r.contentType], r.year].filter(Boolean).join(' · '),
-        score: Math.round(r.avgHalfSteps),
+        score: r.avgHalfSteps,
         open: () => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`),
       }));
   }, [f.query, mode, entries, community.rows, index]); // eslint-disable-line react-hooks/exhaustive-deps

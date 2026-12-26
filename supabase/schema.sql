@@ -43,7 +43,7 @@ create table if not exists public.entries (
   custom_genres text[] not null default '{}',
   moods text[] not null default '{}',
   custom_moods text[] not null default '{}',
-  rating_half_steps smallint,   -- 0..20 (= 0.0 .. 10.0 kimchis); null = Not rated
+  rating_half_steps numeric(3,1),   -- 0..20 in steps of 0.2 (= 0.0 .. 10.0 kimchis in steps of 0.1); null = Not rated
   watched_on jsonb not null default '[]'::jsonb,
   private_note text not null default '',   -- old private notes; never returned by any public function
   public_review text not null default '',  -- the review: everyone can see it
@@ -51,7 +51,7 @@ create table if not exists public.entries (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint content_type_valid check (content_type in ('drama', 'movie', 'tv_show', 'youtube')),
-  constraint rating_range check (rating_half_steps is null or rating_half_steps between 0 and 20),
+  constraint rating_range check (rating_half_steps is null or (rating_half_steps between 0 and 20 and rating_half_steps % 0.2 = 0)),
   constraint title_length check (char_length(btrim(title)) between 1 and 300),
   constraint note_length check (char_length(private_note) <= 5000),
   constraint review_length check (char_length(public_review) <= 2000),
@@ -361,7 +361,7 @@ $$;
 -- 4. Everyone who rated or reviewed a title, with their review (nickname only, never email).
 drop function if exists public.get_community_raters(text, text);
 create function public.get_community_raters(p_catalog_id text, p_season_id text default null)
-returns table (nickname text, slug text, rating_half_steps smallint, review text, updated_at timestamptz)
+returns table (nickname text, slug text, rating_half_steps numeric, review text, updated_at timestamptz)
 language sql
 stable
 security definer
@@ -426,7 +426,7 @@ $$;
 -- 2. Everyone's rating and review for one title (nicknames only, never emails or private notes).
 --    entry_id lets an admin remove a row.
 create or replace function public.get_title_reviews(p_catalog_id text, p_season_id text default null)
-returns table (entry_id uuid, nickname text, slug text, rating_half_steps smallint, review text, updated_at timestamptz)
+returns table (entry_id uuid, nickname text, slug text, rating_half_steps numeric, review text, updated_at timestamptz)
 language sql
 stable
 security definer

@@ -5,13 +5,13 @@ import { primeTick, tick } from '../lib/tick';
 /**
  * Kimchi Rating range filter. Drag across the ten kimchis to light up a range:
  * kimchi n stands for score n, so lighting kimchis 4 to 7 means "rated 4 to 7".
- * Stored in half-steps: min = 2·from (0 when from is 1), max = 2·to + 1 (20 when to is 10).
+ * Stored in half-steps: min = 2·from (0 when from is 1), max = just under 2·(to + 1), so 7 includes 7.9 (20 when to is 10).
  */
 const toKimchis = (min: number, max: number): [number, number] => [
   min <= 0 ? 1 : Math.min(10, Math.max(1, Math.ceil(min / 2))),
   max >= 20 ? 10 : Math.max(1, Math.min(10, Math.floor(max / 2))),
 ];
-const toHalfSteps = (a: number, b: number): [number, number] => [a <= 1 ? 0 : 2 * a, b >= 10 ? 20 : 2 * b + 1];
+const toHalfSteps = (a: number, b: number): [number, number] => [a <= 1 ? 0 : 2 * a, b >= 10 ? 20 : 2 * b + 1.99];
 
 export const rangeLabel = (min: number, max: number) => {
   const [a, b] = toKimchis(min, max);

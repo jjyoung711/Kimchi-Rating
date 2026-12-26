@@ -87,11 +87,14 @@ const check = (name, ok, extra = '') => {
   check('tap right edge = 10', (await readout()).replace(/\s/g, '') === '10/10');
   await slider.focus();
   await page.keyboard.press('ArrowLeft');
-  check('ArrowLeft = 9.5', (await readout()).replace(/\s/g, '') === '9.5/10');
+  check('ArrowLeft = 9.9', (await readout()).replace(/\s/g, '') === '9.9/10');
   await page.keyboard.press('Home');
   check('Home key = 0', (await readout()).replace(/\s/g, '') === '0.0/10');
-  for (let i = 0; i < 18; i++) await page.click('button:has-text("+ 0.5")');
-  check('+0.5 x18 = 9', (await readout()).replace(/\s/g, '') === '9.0/10', await readout());
+  for (let i = 0; i < 9; i++) await page.keyboard.press('PageUp');
+  await page.click('button:has-text("+ 0.1")');
+  check('9 + 0.1 = 9.1', (await readout()).replace(/\s/g, '') === '9.1/10', await readout());
+  await page.click('button:has-text("− 0.1")');
+  check('9.1 - 0.1 = 9', (await readout()).replace(/\s/g, '') === '9.0/10', await readout());
   await shot('05-add-rating');
   // browser back goes to the previous screen, not out of the flow
   await page.goBack();
@@ -123,7 +126,9 @@ const check = (name, ok, extra = '') => {
   await page.waitForTimeout(100);
   await page.locator('.ac-pick', { hasText: 'Dali and Cocky Prince' }).first().click();
   await page.waitForSelector('[data-testid=rating-slider]');
-  for (let i = 0; i < 17; i++) await page.click('button:has-text("+ 0.5")');
+  await page.getByTestId('rating-slider').focus();
+  for (let i = 0; i < 8; i++) await page.keyboard.press('PageUp');
+  for (let i = 0; i < 5; i++) await page.click('button:has-text("+ 0.1")');
   await page.click('.flow-bar button:has-text("Next")');
   await page.waitForTimeout(500);
   check('genre step', (await step()) === 'What genre is it?');
@@ -180,12 +185,12 @@ const check = (name, ok, extra = '') => {
   await shot('09-edit-summary');
   await page.click('.summary-row:has-text("My Kimchi Rating")');
   await page.waitForSelector('[data-testid=rating-slider]');
-  await page.click('button:has-text("− 0.5")');
+  await page.click('button:has-text("− 0.1")');
   await page.click('button:has-text("Done")');
   await page.waitForSelector('.summary-list');
   await page.click('.btn-save');
   await page.waitForSelector('h1:has-text("Top Ranking")');
-  check('score after edit', (await page.locator('.rank-row').first().innerText()).includes('8.5'), await page.locator('.rank-row').first().innerText());
+  check('score after edit', (await page.locator('.rank-row').first().innerText()).includes('8.9'), await page.locator('.rank-row').first().innerText());
   await page.locator('.row-link').first().click();
   await page.click('a:has-text("See full details")');
   await page.waitForSelector('text=My entry');

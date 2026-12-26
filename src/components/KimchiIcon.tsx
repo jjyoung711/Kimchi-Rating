@@ -6,7 +6,7 @@ import empty from '../assets/kimchi-empty-160.png';
  * The Kimchi Rating character (a chubby, smiling napa cabbage kimchi).
  * The same picture is used for the splash screen, the logo, the app icon and every score.
  *
- * fill: 1 = full kimchi, 0.5 = left half filled, 0 = empty (soft grey).
+ * fill: 1 = full kimchi, 0.3 = left 30% filled, 0 = empty (soft grey).
  */
 export function KimchiIcon({ size = 48, fill = 1, title, className }: { size?: number; fill?: number; title?: string; className?: string }) {
   const f = Math.max(0, Math.min(1, fill));

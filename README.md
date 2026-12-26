@@ -1,6 +1,6 @@
 # Kimchi Rating — My K-Content Diary
 
-K-드라마·K-영화·K-TV 예능·K-유튜브 채널을 기록하고 김치 점수(0–10, 0.5 단위)로 나만의 Top Ranking을 만드는 PWA입니다.
+K-드라마·K-영화·K-TV 예능·K-유튜브 채널을 기록하고 김치 점수(0–10, 0.1 단위)로 나만의 Top Ranking을 만드는 PWA입니다.
 앱 화면은 모두 영어이고, 이 안내서는 설치·배포를 하는 분을 위해 한국어로 썼습니다.
 
 - React + TypeScript + Vite, PWA(오프라인 동작)

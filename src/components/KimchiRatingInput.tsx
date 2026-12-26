@@ -1,11 +1,11 @@
 import { tapFeel } from '../lib/native';
 import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { KimchiIcon } from './KimchiIcon';
-import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS } from '../domain/rating';
+import { ariaScore, clampHalfSteps, formatScore, kimchiFills, MAX_HALF_STEPS, RATING_STEP } from '../domain/rating';
 
 /**
- * 0–10 kimchi rating in 0.5 steps. One kimchi = 1 point, half a kimchi = 0.5.
- * One wide slider (tap or drag anywhere on it), big −0.5 / +0.5 buttons,
+ * 0–10 kimchi rating in 0.1 steps. One kimchi = 1 point.
+ * One wide slider (tap or drag anywhere on it), big −0.1 / +0.1 buttons,
  * keyboard arrows, and "Clear rating". Starts as "Not rated" (null).
  */
 export function KimchiRatingInput({ value, onChange, labelId, allowClear = false }: { value: number | null; onChange: (v: number | null) => void; labelId: string; allowClear?: boolean }) {
@@ -22,8 +22,8 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
     if (!el) return;
     const r = el.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
-    // Each kimchi is 1/10 of the width; left half of a kimchi = .5, right half = full.
-    change(clampHalfSteps(Math.ceil(ratio * MAX_HALF_STEPS - 0.15)));
+    // The outer 1.5% on each side snaps to 0 and 10, so both ends are easy to hit.
+    change(clampHalfSteps((ratio * 1.03 - 0.015) * MAX_HALF_STEPS));
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -45,10 +45,10 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, () => void> = {
-      ArrowRight: () => step(1),
-      ArrowUp: () => step(1),
-      ArrowLeft: () => step(-1),
-      ArrowDown: () => step(-1),
+      ArrowRight: () => step(RATING_STEP),
+      ArrowUp: () => step(RATING_STEP),
+      ArrowLeft: () => step(-RATING_STEP),
+      ArrowDown: () => step(-RATING_STEP),
       PageUp: () => step(2),
       PageDown: () => step(-2),
       Home: () => change(0),
@@ -97,11 +97,11 @@ export function KimchiRatingInput({ value, onChange, labelId, allowClear = false
         <span>10</span>
       </div>
       <div className="rating-buttons">
-        <button type="button" className="btn btn-big" onClick={() => step(-1)} disabled={value === 0} aria-label="Minus half a kimchi">
-          − 0.5
+        <button type="button" className="btn btn-big" onClick={() => step(-RATING_STEP)} disabled={value === 0} aria-label="Minus 0.1">
+          − 0.1
         </button>
-        <button type="button" className="btn btn-big" onClick={() => step(1)} disabled={value === MAX_HALF_STEPS} aria-label="Plus half a kimchi">
-          + 0.5
+        <button type="button" className="btn btn-big" onClick={() => step(RATING_STEP)} disabled={value === MAX_HALF_STEPS} aria-label="Plus 0.1">
+          + 0.1
         </button>
         {allowClear && value !== null && (
           <button type="button" className="btn btn-quiet" onClick={() => change(null)}>
