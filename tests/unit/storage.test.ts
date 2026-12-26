@@ -1,3 +1,4 @@
+import { entryToRow } from '../../src/storage/rowMapping';
 import { describe, expect, it, beforeEach } from 'vitest';
 import { LocalRepo, DuplicateEntryError } from '../../src/storage/repo';
 import { deleteSpace } from '../../src/storage/idb';
@@ -55,6 +56,10 @@ describe('backup', () => {
     const plan = mergeImport([base({})], [base({ ratingHalfSteps: 4 })]);
     expect(plan.conflicts).toHaveLength(1);
     expect(plan.toAdd).toHaveLength(0);
+  });
+  it('sends 7.3 online as 73 tenths plus the nearest 0.5 for older app versions', () => {
+    expect(entryToRow(base({ ratingHalfSteps: 14.6 }), 'u')).toMatchObject({ rating_tenths: 73, rating_half_steps: 15 });
+    expect(entryToRow(base({ ratingHalfSteps: null }), 'u')).toMatchObject({ rating_tenths: null, rating_half_steps: null });
   });
   it('rejects invalid files and bad entries', () => {
     expect(() => parseBackup('not json')).toThrow();

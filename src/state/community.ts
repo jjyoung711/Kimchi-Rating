@@ -35,7 +35,7 @@ function readCache(): Cache | null {
 
 export async function fetchCommunity(): Promise<CommunityRow[]> {
   if (!supabase) throw new Error('not-configured');
-  const { data, error } = await supabase.rpc('get_community_ranking', { p_content_type: null, p_min_raters: 1 });
+  const { data, error } = await supabase.rpc('get_community_ranking_exact', { p_content_type: null, p_min_raters: 1 });
   if (error) throw error;
   return (data ?? []).map((r: Record<string, unknown>) => ({
     catalogId: r.catalog_id as string,
@@ -108,7 +108,7 @@ export interface PublicRanking {
 
 export async function fetchPublicRanking(slug: string): Promise<PublicRanking | null> {
   if (!supabase) throw new Error('not-configured');
-  const { data, error } = await supabase.rpc('get_public_ranking', { p_slug: slug });
+  const { data, error } = await supabase.rpc('get_public_ranking_exact', { p_slug: slug });
   if (error) throw error;
   return (data as PublicRanking) ?? null;
 }
@@ -119,7 +119,7 @@ export type Rater = { entry_id?: string; nickname: string; slug: string; rating_
 export async function fetchRaters(catalogId: string, seasonId: string | null) {
   if (!supabase) return [];
   const args = { p_catalog_id: catalogId, p_season_id: seasonId };
-  const r = await supabase.rpc('get_title_reviews', args);
+  const r = await supabase.rpc('get_title_reviews_exact', args);
   if (!r.error) return (r.data ?? []) as Rater[];
   const { data, error } = await supabase.rpc('get_community_raters', args);
   if (error) throw error;

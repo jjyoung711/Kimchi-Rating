@@ -13,7 +13,9 @@ export interface EntryRow {
   custom_genres: string[];
   moods: string[];
   custom_moods: string[];
-  rating_half_steps: number | null;
+  rating_half_steps: number | null; // nearest 0.5, for app versions from before 0.1 steps
+  rating_tenths: number | null;
+  rating_exact: number | null; // computed by the database
   watched_on: { id: string; detail?: string }[];
   private_note: string;
   public_review: string;
@@ -22,7 +24,7 @@ export interface EntryRow {
   updated_at: string;
 }
 
-export function entryToRow(e: DiaryEntry, userId: string): EntryRow {
+export function entryToRow(e: DiaryEntry, userId: string): Omit<EntryRow, 'rating_exact'> {
   return {
     id: e.id,
     user_id: userId,
@@ -35,7 +37,8 @@ export function entryToRow(e: DiaryEntry, userId: string): EntryRow {
     custom_genres: e.customGenres ?? [],
     moods: e.moods,
     custom_moods: e.customMoods ?? [],
-    rating_half_steps: e.ratingHalfSteps,
+    rating_half_steps: e.ratingHalfSteps === null ? null : Math.round(e.ratingHalfSteps),
+    rating_tenths: e.ratingHalfSteps === null ? null : Math.round(e.ratingHalfSteps * 5),
     watched_on: e.watchedOn,
     private_note: e.note ?? '',
     public_review: e.publicReview ?? '',
@@ -57,7 +60,7 @@ export function entryFromRow(r: EntryRow): DiaryEntry {
     customGenres: r.custom_genres ?? [],
     moods: r.moods ?? [],
     customMoods: r.custom_moods ?? [],
-    ratingHalfSteps: r.rating_half_steps,
+    ratingHalfSteps: r.rating_exact,
     watchedOn: r.watched_on ?? [],
     note: r.private_note ?? '',
     publicReview: r.public_review ?? '',
