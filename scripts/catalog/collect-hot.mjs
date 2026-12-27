@@ -18,20 +18,26 @@ const DAYS = 30;
 const TOP = 100;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// No maxlag: it makes Wikidata refuse plain reads whenever its query service lags, sometimes for hours.
 async function api(host, params) {
-  const body = new URLSearchParams({ format: 'json', formatversion: '2', maxlag: '5', ...params });
+  const body = new URLSearchParams({ format: 'json', formatversion: '2', ...params });
   for (let i = 0; i < 14; i++) {
+    let wait = Math.min(90, 6 * (i + 1));
     try {
       const res = await fetch(`https://${host}/w/api.php`, { method: 'POST', body, headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' } });
       if (res.ok) {
         const j = await res.json();
         if (!j.error) return j;
-        if (j.error.code !== 'maxlag') throw new Error(j.error.info);
-      } else process.stderr.write(`[HTTP ${res.status} ${host}] `);
+        throw new Error(j.error.info);
+      }
+      process.stderr.write(`[HTTP ${res.status} ${host}] `);
+      // Wait as long as the server asks, a little longer on each retry
+      const asked = Number(res.headers.get('retry-after'));
+      if (asked > 0) wait = Math.min(90, asked + i);
     } catch (e) {
       if (!/fetch failed/.test(e.message)) throw e;
     }
-    await sleep(Math.min(90000, 6000 * (i + 1)));
+    await sleep(wait * 1000);
   }
   throw new Error('request failed: ' + host);
 }
@@ -112,25 +118,38 @@ const views = new Map(); // id -> { en, ko }
 let lastDay = '';
 for (const [wiki, key] of [['en.wikipedia.org', 'en'], ['ko.wikipedia.org', 'ko']]) {
   const want = [...art.entries()].filter(([, a]) => a[key]);
-  for (let i = 0; i < want.length; i += 50) {
-    const batch = want.slice(i, i + 50);
-    const j = await api(wiki, { action: 'query', prop: 'pageviews', pvipdays: String(DAYS), titles: batch.map(([, a]) => a[key]).join('|'), redirects: '1' });
-    const norm = new Map();
-    for (const n of [...(j.query.normalized ?? []), ...(j.query.redirects ?? [])]) norm.set(n.from, n.to);
-    const resolve = (t) => { let x = t; for (let k = 0; k < 3 && norm.has(x); k++) x = norm.get(x); return x; };
-    const byTitle = new Map((j.query.pages ?? []).map((p) => [p.title, p]));
-    for (const [id, a] of batch) {
-      const p = byTitle.get(resolve(a[key]));
-      if (!p?.pageviews) continue;
-      const days = Object.keys(p.pageviews).sort();
-      if (days.at(-1) > lastDay) lastDay = days.at(-1);
-      const n = Object.values(p.pageviews).reduce((s, v) => s + (v || 0), 0);
-      views.set(id, { ...(views.get(id) ?? {}), [key]: n });
+  // Wikipedia leaves out numbers it has not cached yet, so ask again for just those titles,
+  // until three rounds in a row bring nothing new.
+  let left = want;
+  for (let round = 1, idle = 0; left.length && idle < 3 && round <= 40; round++) {
+    const again = [];
+    for (let i = 0; i < left.length; i += 50) {
+      const batch = left.slice(i, i + 50);
+      const j = await api(wiki, { action: 'query', prop: 'pageviews', pvipdays: String(DAYS), titles: batch.map(([, a]) => a[key]).join('|'), redirects: '1' });
+      const norm = new Map();
+      for (const n of [...(j.query.normalized ?? []), ...(j.query.redirects ?? [])]) norm.set(n.from, n.to);
+      const resolve = (t) => { let x = t; for (let k = 0; k < 3 && norm.has(x); k++) x = norm.get(x); return x; };
+      const byTitle = new Map((j.query.pages ?? []).map((p) => [p.title, p]));
+      for (const entry of batch) {
+        const [id, a] = entry;
+        const p = byTitle.get(resolve(a[key]));
+        if (p?.missing) continue;
+        if (!Object.values(p?.pageviews ?? {}).some((v) => v !== null)) { again.push(entry); continue; }
+        const days = Object.keys(p.pageviews).sort();
+        if (days.at(-1) > lastDay) lastDay = days.at(-1);
+        const n = Object.values(p.pageviews).reduce((s, v) => s + (v || 0), 0);
+        views.set(id, { ...(views.get(id) ?? {}), [key]: n });
+      }
+      await sleep(700);
     }
-    process.stdout.write(`\r${key} views ${Math.min(i + 50, want.length)}/${want.length}  `);
-    await sleep(700);
+    console.log(`${key} views round ${round}: ${left.length - again.length}/${left.length}`);
+    idle = again.length < left.length ? 0 : idle + 1;
+    left = again;
+    if (left.length) await sleep(3000);
   }
-  console.log();
+  // A list with holes would drop popular titles, so publish nothing instead.
+  if (left.length > want.length * 0.05) throw new Error(`${left.length} of ${want.length} ${key} articles have no page views; hot.json not written`);
+  if (left.length) console.log(`no ${key} numbers:`, left.map(([, a]) => a[key]).join(', '));
 }
 
 // 3. Rank
