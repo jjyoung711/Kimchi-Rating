@@ -12538,6 +12538,9 @@
    "type": "drama",
    "title": "Black Out",
    "titleKo": "백설공주에게 죽음을-Black Out",
+   "altTitles": [
+    "블랙아웃"
+   ],
    "year": 2024,
    "releaseDate": "2024-08-16",
    "network": "MBC TV",
@@ -25292,6 +25295,10 @@
    "type": "drama",
    "title": "Dr. Brain",
    "titleKo": "Dr. 브레인",
+   "altTitles": [
+    "닥터 브레인 시리즈",
+    "닥터브레인"
+   ],
    "year": 2021,
    "genres": [],
    "facts": {
@@ -25440,6 +25447,9 @@
    "type": "drama",
    "title": "Dr. Ian",
    "titleKo": "Dr. 이안",
+   "altTitles": [
+    "닥터 이안"
+   ],
    "year": 2015,
    "genres": [],
    "facts": {
@@ -25539,7 +25549,8 @@
    "title": "Dr. Kkang",
    "titleKo": "Dr.깽",
    "altTitles": [
-    "닥터 깽"
+    "닥터 깽",
+    "닥터깽"
    ],
    "year": 2006,
    "releaseDate": "2006-04-05",
@@ -25939,6 +25950,9 @@
    "type": "drama",
    "title": "Drama Special Series",
    "titleKo": "KBS 드라마 스페셜 연작 시리즈",
+   "altTitles": [
+    "드라마 스페셜 연작 시리즈"
+   ],
    "year": 2010,
    "endYear": 2013,
    "genres": [],
@@ -28589,6 +28603,9 @@
    "type": "drama",
    "title": "Exo Next Door",
    "titleKo": "우리 옆집에 EXO가 산다",
+   "altTitles": [
+    "우리 옆집에 엑소가 산다"
+   ],
    "year": 2015,
    "genres": [],
    "facts": {
@@ -33231,6 +33248,11 @@
    "type": "drama",
    "title": "Full House Take 2",
    "titleKo": "풀하우스 TAKE 2",
+   "altTitles": [
+    "풀하우스2",
+    "풀하우스 2",
+    "풀하우스 테이크 2"
+   ],
    "year": 2012,
    "genres": [],
    "facts": {
@@ -50299,6 +50321,10 @@
    "type": "drama",
    "title": "Joseon X-Files",
    "titleKo": "조선X파일 기찰비록",
+   "altTitles": [
+    "기찰비록",
+    "기찰 비록"
+   ],
    "year": 2010,
    "genres": [],
    "facts": {
@@ -50348,6 +50374,10 @@
    "type": "drama",
    "title": "JTBC Drama Festa",
    "titleKo": "JTBC 드라마페스타",
+   "altTitles": [
+    "드라마페스타",
+    "드라마 페스타"
+   ],
    "year": 2017,
    "genres": [],
    "facts": {
@@ -51293,6 +51323,9 @@
    "type": "drama",
    "title": "KBS Drama Special",
    "titleKo": "KBS 드라마 스페셜",
+   "altTitles": [
+    "드스"
+   ],
    "year": 2010,
    "genres": [],
    "facts": {
@@ -64837,6 +64870,9 @@
    "type": "drama",
    "title": "Mine",
    "titleKo": "마인:MINE",
+   "altTitles": [
+    "마인"
+   ],
    "year": 2021,
    "genres": [],
    "facts": {
@@ -68231,6 +68267,9 @@
    "type": "drama",
    "title": "Mr. Plankton",
    "titleKo": "Mr. 플랑크톤",
+   "altTitles": [
+    "미스터 플랑크톤"
+   ],
    "year": 2024,
    "releaseDate": "2024-11-08",
    "network": "Netflix",
@@ -68439,6 +68478,10 @@
    "type": "drama",
    "title": "MR.Q",
    "titleKo": "미스터Q",
+   "altTitles": [
+    "미스터큐",
+    "미스터 큐"
+   ],
    "year": 1998,
    "releaseDate": "1998-05-20",
    "genres": [],
@@ -82289,6 +82332,14 @@
    "type": "drama",
    "title": "Potato Star 2013QR3",
    "titleKo": "감자별 2013QR3",
+   "altTitles": [
+    "고구마처럼 생긴 감자별",
+    "감자별",
+    "이천십삼큐알스리",
+    "이공일삼큐알스리",
+    "이영일삼큐알스리",
+    "이공일삼큐알삼"
+   ],
    "year": 2013,
    "endYear": 2014,
    "releaseDate": "2013-09-23",
@@ -82776,7 +82827,8 @@
    "title": "Prince Hours",
    "titleKo": "궁S",
    "altTitles": [
-    "Goong S"
+    "Goong S",
+    "궁스"
    ],
    "year": 2007,
    "releaseDate": "2007-01-10",
@@ -91273,6 +91325,7 @@
    "title": "Search: WWW",
    "titleKo": "검색어를 입력하세요: www",
    "altTitles": [
+    "검블유",
     "검색어를 입력하세요"
    ],
    "year": 2019,
@@ -94987,6 +95040,10 @@
    "type": "drama",
    "title": "Sky Castle",
    "titleKo": "SKY 캐슬",
+   "altTitles": [
+    "스카이 캐슬",
+    "스카이캐슬"
+   ],
    "year": 2018,
    "endYear": 2019,
    "releaseDate": "2018-11-23",
@@ -97099,6 +97156,9 @@
    "type": "drama",
    "title": "Special Affairs Team TEN",
    "titleKo": "특수사건 전담반 TEN",
+   "altTitles": [
+    "특수사건 전담반 텐"
+   ],
    "year": 2011,
    "releaseDate": "2011-11-18",
    "genres": [],
@@ -97423,6 +97483,9 @@
    "type": "drama",
    "title": "Splash Splash Love",
    "titleKo": "퐁당퐁당 Love",
+   "altTitles": [
+    "퐁당퐁당 러브"
+   ],
    "year": 2015,
    "releaseDate": "2015-12-13",
    "genres": [],
@@ -105801,6 +105864,9 @@
    "type": "drama",
    "title": "The Chaser",
    "titleKo": "추적자 THE CHASER",
+   "altTitles": [
+    "추적자 더 체이서"
+   ],
    "year": 2012,
    "releaseDate": "2012-05-28",
    "genres": [],
@@ -107274,7 +107340,8 @@
    "title": "The Fiery Priest Part II",
    "titleKo": "열혈사제 Part Ⅱ",
    "altTitles": [
-    "열혈사제 2"
+    "열혈사제 2",
+    "열혈사제 시즌 2"
    ],
    "year": 2024,
    "genres": [],
@@ -107670,6 +107737,10 @@
    "type": "drama",
    "title": "The Fugitive: Plan B",
    "titleKo": "도망자 플랜 B",
+   "altTitles": [
+    "도망자 플랜 비",
+    "도망자 플랜비"
+   ],
    "year": 2010,
    "releaseDate": "2010-09-29",
    "genres": [],
@@ -108843,6 +108914,9 @@
    "type": "drama",
    "title": "The Guest",
    "titleKo": "손 the guest",
+   "altTitles": [
+    "손 더 게스트"
+   ],
    "year": 2018,
    "releaseDate": "2018-09-12",
    "genres": [],
@@ -109338,8 +109412,8 @@
    "title": "The Idolmaster KR",
    "titleKo": "아이돌마스터.KR - 꿈을 드림",
    "altTitles": [
-    "아이돌마스터.KR",
-    "꿈을 드림"
+    "꿈을 드림",
+    "아이돌마스터.KR"
    ],
    "year": 2017,
    "releaseDate": "2017-04-28",
@@ -109910,7 +109984,10 @@
    "title": "The King 2 Hearts",
    "titleKo": "더킹2Hearts",
    "altTitles": [
-    "더킹 투하츠"
+    "더킹 투하츠",
+    "더킹투하츠",
+    "더킹 투 하츠",
+    "더 킹 투 하츠"
    ],
    "year": 2012,
    "releaseDate": "2012-03-21",
@@ -115702,6 +115779,9 @@
    "type": "drama",
    "title": "The Strongest K-Pop Survival",
    "titleKo": "K-팝 최강 서바이벌",
+   "altTitles": [
+    "케이팝 최강 서바이벌"
+   ],
    "year": 2012,
    "releaseDate": "2012-03-19",
    "genres": [],
@@ -126630,6 +126710,10 @@
    "type": "drama",
    "title": "Welcome to the Show",
    "titleKo": "웰컴 투 더 SHOW",
+   "altTitles": [
+    "웰컴 투 더 쇼",
+    "웰컴투더쇼"
+   ],
    "year": 2011,
    "releaseDate": "2011-03-16",
    "genres": [],
@@ -158623,6 +158707,7 @@
    "title": "12 Deep Red Nights",
    "titleKo": "십이야: 깊고 붉은 열두 개의 밤 Chapter 1",
    "altTitles": [
+    "십이야: 깊고 붉은 열두 개의 밤",
     "십이야",
     "깊고 붉은 열두 개의 밤 Chapter 1"
    ],
@@ -158663,6 +158748,7 @@
    "title": "12 Deep Red Nights: Chapter 1",
    "titleKo": "십이야: 깊고 붉은 열두 개의 밤 Chapter 1",
    "altTitles": [
+    "십이야: 깊고 붉은 열두 개의 밤",
     "십이야",
     "깊고 붉은 열두 개의 밤 Chapter 1"
    ],
@@ -177765,6 +177851,10 @@
    "type": "movie",
    "title": "AV Idol",
    "titleKo": "AV아이돌",
+   "altTitles": [
+    "성인용 비디오 여배우",
+    "성인 비디오 여배우"
+   ],
    "year": 2012,
    "releaseDate": "2012-08-08",
    "genres": [],
@@ -218116,6 +218206,10 @@
    "type": "movie",
    "title": "General Hospital, the Movie: A Thousand Days",
    "titleKo": "종합병원 The Movie 천일동안",
+   "altTitles": [
+    "종합병원 천일동안",
+    "종합병원 더 무비 천일동안"
+   ],
    "year": 2000,
    "releaseDate": "2000-03-04",
    "genres": [],
@@ -219245,6 +219339,9 @@
    "type": "movie",
    "title": "Girl by Girl",
    "titleKo": "소녀X소녀",
+   "altTitles": [
+    "소녀바이소녀"
+   ],
    "year": 2007,
    "releaseDate": "2007-01-25",
    "genres": [],
@@ -240557,6 +240654,9 @@
    "type": "movie",
    "title": "Jam Docu GangJeong",
    "titleKo": "Jam Docu 강정",
+   "altTitles": [
+    "잼 다큐 강정"
+   ],
    "year": 2011,
    "releaseDate": "2011-12-22",
    "genres": [],
@@ -253397,6 +253497,9 @@
    "type": "movie",
    "title": "Lovely Rivals",
    "titleKo": "여선생 VS 여제자",
+   "altTitles": [
+    "여선생 대 여제자"
+   ],
    "year": 2004,
    "releaseDate": "2004-11-17",
    "genres": [],
@@ -255521,7 +255624,8 @@
    "title": "Make Your Move",
    "titleKo": "메이크 유어 무브 3D",
    "altTitles": [
-    "메이크 유어 무브"
+    "메이크 유어 무브",
+    "메이크유어무브"
    ],
    "year": 2013,
    "genres": [],
@@ -261814,6 +261918,9 @@
    "type": "movie",
    "title": "Miss Conspirator",
    "titleKo": "미쓰 GO",
+   "altTitles": [
+    "미쓰고"
+   ],
    "year": 2012,
    "releaseDate": "2012-06-21",
    "genres": [],
@@ -290040,6 +290147,8 @@
    "title": "R2B: Return to Base",
    "titleKo": "R2B: 리턴 투 베이스",
    "altTitles": [
+    "알투비:리턴투베이스",
+    "빨간 마후라 2",
     "리턴 투 베이스"
    ],
    "year": 2012,
@@ -294468,6 +294577,9 @@
    "type": "movie",
    "title": "Robot Taekwon V 90",
    "titleKo": "로보트 태권V 90",
+   "altTitles": [
+    "로보트 태권브이 90"
+   ],
    "year": 1990,
    "releaseDate": "1990-07-28",
    "genres": [],
@@ -297182,6 +297294,10 @@
    "type": "movie",
    "title": "S Diary",
    "titleKo": "S 다이어리",
+   "altTitles": [
+    "에스 다이어리",
+    "에스다이어리"
+   ],
    "year": 2004,
    "releaseDate": "2004-10-22",
    "genres": [],
@@ -350565,6 +350681,9 @@
    "type": "movie",
    "title": "The Woman with the Last Name X",
    "titleKo": "X성을 가진 여자",
+   "altTitles": [
+    "엑스성을 가진 여자"
+   ],
    "year": 1991,
    "releaseDate": "1991-11-23",
    "genres": [],
@@ -371883,6 +372002,9 @@
    "type": "movie",
    "title": "Youngsook Blues",
    "titleKo": "영숙이 Blues",
+   "altTitles": [
+    "영숙이 블루스"
+   ],
    "year": 2005,
    "genres": [],
    "facts": {
@@ -387039,6 +387161,11 @@
    "type": "tv_show",
    "title": "BTS In the Soop",
    "titleKo": "인더숲 BTS편",
+   "altTitles": [
+    "인더숲 방탄소년단",
+    "인더숲",
+    "방탄 인더숲"
+   ],
    "year": 2020,
    "releaseDate": "2020-08-19",
    "genres": [],
@@ -387884,7 +388011,9 @@
    "title": "Cheongchun FC Hungry Eleven",
    "titleKo": "청춘FC 헝그리 일레븐",
    "altTitles": [
-    "Youth FC Hungry Eleven"
+    "Youth FC Hungry Eleven",
+    "헝그리 일레븐",
+    "헝그리일레븐"
    ],
    "year": 2015,
    "releaseDate": "2015-07-11",
@@ -389946,6 +390075,9 @@
    "type": "tv_show",
    "title": "EBS Hello Rookie Contest",
    "titleKo": "EBS 헬로 루키 콘테스트",
+   "altTitles": [
+    "헬로루키"
+   ],
    "year": 2007,
    "genres": [],
    "facts": {
@@ -390248,6 +390380,9 @@
    "type": "tv_show",
    "title": "Everglow Land",
    "titleKo": "에버글로우 LAND",
+   "altTitles": [
+    "에버글로우 랜드"
+   ],
    "year": 2019,
    "releaseDate": "2019-08-13",
    "genres": [],
@@ -390502,6 +390637,9 @@
    "type": "tv_show",
    "title": "Exo's Showtime",
    "titleKo": "EXO의 쇼타임",
+   "altTitles": [
+    "엑소의 쇼타임"
+   ],
    "year": 2013,
    "endYear": 2014,
    "releaseDate": "2013-11-28",
@@ -395795,7 +395933,8 @@
    "title": "I'm Solo",
    "titleKo": "나는 SOLO",
    "altTitles": [
-    "I Am Solo"
+    "I Am Solo",
+    "나는 솔로"
    ],
    "year": 2021,
    "genres": [],
@@ -395848,6 +395987,9 @@
    "type": "tv_show",
    "title": "I'm Solo: Love Continues",
    "titleKo": "나는 SOLO, 그 후 사랑은 계속된다",
+   "altTitles": [
+    "나솔사계"
+   ],
    "year": 2021,
    "genres": [],
    "facts": {
@@ -396560,6 +396702,10 @@
    "type": "tv_show",
    "title": "Inkigayo",
    "titleKo": "SBS 인기가요",
+   "altTitles": [
+    "인기가요",
+    "생방송 인기가요"
+   ],
    "year": 1991,
    "ongoing": true,
    "releaseDate": "1991-12-15",
@@ -397316,6 +397462,10 @@
    "type": "tv_show",
    "title": "K-pop Star",
    "titleKo": "K팝스타",
+   "altTitles": [
+    "케이팝스타",
+    "케이팝 스타"
+   ],
    "year": 2011,
    "endYear": 2017,
    "releaseDate": "2011-12-04",
@@ -397395,6 +397545,10 @@
    "type": "tv_show",
    "title": "K-pop Star 2",
    "titleKo": "K팝스타 2",
+   "altTitles": [
+    "케이팝스타2",
+    "케이팝스타 2"
+   ],
    "year": 2012,
    "endYear": 2013,
    "releaseDate": "2012-11-18",
@@ -397458,6 +397612,14 @@
    "type": "tv_show",
    "title": "K-pop Star 3",
    "titleKo": "K팝스타 3",
+   "altTitles": [
+    "케이팝스타 3",
+    "케이팝스타3",
+    "케이팝스타 시즌3",
+    "케이팝 스타 시즌3",
+    "케이팝 스타 시즌 3",
+    "케이팝스타 시즌 3"
+   ],
    "year": 2013,
    "endYear": 2014,
    "releaseDate": "2013-11-24",
@@ -397584,6 +397746,10 @@
    "type": "tv_show",
    "title": "K-pop Star 5",
    "titleKo": "K팝스타 5",
+   "altTitles": [
+    "케이팝스타5",
+    "케이팝스타 5"
+   ],
    "year": 2015,
    "endYear": 2016,
    "releaseDate": "2015-11-22",
@@ -397648,7 +397814,9 @@
    "title": "K-pop Star 6: The Last Chance",
    "titleKo": "K팝스타 6",
    "altTitles": [
-    "K팝스타 6 더 라스트 찬스"
+    "K팝스타 6 더 라스트 찬스",
+    "케이팝스타6",
+    "케이팝스타 6"
    ],
    "year": 2016,
    "endYear": 2017,
@@ -398727,7 +398895,9 @@
    "title": "Korea's Next Top Model",
    "titleKo": "도전! 수퍼모델 KOREA",
    "altTitles": [
-    "도전! 수퍼모델 코리아"
+    "도전! 수퍼모델 코리아",
+    "도수코",
+    "도전 슈퍼모델 코리아"
    ],
    "year": 2010,
    "endYear": 2014,
@@ -401126,6 +401296,9 @@
    "type": "tv_show",
    "title": "Midnight TV Entertainment",
    "titleKo": "한밤의 TV연예",
+   "altTitles": [
+    "한밤의 티비연예"
+   ],
    "year": 1995,
    "endYear": 2016,
    "genres": [],
@@ -402078,6 +402251,10 @@
    "type": "tv_show",
    "title": "Music Universe K-909",
    "titleKo": "뮤직 유니버스 K-909",
+   "altTitles": [
+    "케이909",
+    "케이구공구"
+   ],
    "year": 2022,
    "releaseDate": "2022-09-24",
    "genres": [],
@@ -403017,6 +403194,9 @@
    "type": "tv_show",
    "title": "NewJeans Code in Busan",
    "titleKo": "뉴진스 코드 in 부산",
+   "altTitles": [
+    "뉴진스 코드"
+   ],
    "year": 2022,
    "releaseDate": "2022-10-16",
    "genres": [],
@@ -404368,6 +404548,9 @@
    "type": "tv_show",
    "title": "Perfect Singer VS",
    "titleKo": "퍼펙트 싱어 VS",
+   "altTitles": [
+    "퍼펙트 싱어"
+   ],
    "year": 2013,
    "releaseDate": "2013-08-30",
    "genres": [],
@@ -405134,6 +405317,12 @@
    "type": "tv_show",
    "title": "Produce 101 season 2",
    "titleKo": "PRODUCE 101 시즌 2",
+   "altTitles": [
+    "프로듀스 101 시즌2",
+    "프로듀스 101 2",
+    "프로듀스 101 시즌 2",
+    "프듀2"
+   ],
    "year": 2017,
    "releaseDate": "2017-04-07",
    "genres": [],
@@ -407330,6 +407519,9 @@
    "type": "tv_show",
    "title": "SBS Gayo Daejeon",
    "titleKo": "SBS 가요대전",
+   "altTitles": [
+    "가요대전"
+   ],
    "year": 1996,
    "genres": [],
    "facts": {
@@ -407745,6 +407937,9 @@
    "type": "tv_show",
    "title": "Section TV",
    "titleKo": "섹션TV 연예통신",
+   "altTitles": [
+    "섹션티비"
+   ],
    "year": 1999,
    "endYear": 2020,
    "releaseDate": "1999-05-09",
@@ -410180,6 +410375,10 @@
    "type": "tv_show",
    "title": "Stage K",
    "titleKo": "스테이지K",
+   "altTitles": [
+    "스테이지 케이",
+    "스테이지케이"
+   ],
    "year": 2019,
    "genres": [],
    "facts": {
@@ -411769,7 +411968,10 @@
    "title": "Superstar K",
    "titleKo": "슈퍼스타 K",
    "altTitles": [
-    "슈퍼스타K"
+    "슈퍼스타K",
+    "슈스케",
+    "슈퍼 스타 케이",
+    "슈퍼스타 케이"
    ],
    "year": 2009,
    "endYear": 2016,
@@ -411912,6 +412114,10 @@
    "type": "tv_show",
    "title": "Superstar K 3",
    "titleKo": "슈퍼스타K 3",
+   "altTitles": [
+    "슈스케3",
+    "슈스케 3"
+   ],
    "year": 2011,
    "genres": [],
    "parentId": "ks-superstar-k-2009",
@@ -411973,6 +412179,10 @@
    "type": "tv_show",
    "title": "Superstar K 4",
    "titleKo": "슈퍼스타K 4",
+   "altTitles": [
+    "슈스케4",
+    "슈스케 4"
+   ],
    "year": 2012,
    "genres": [],
    "parentId": "ks-superstar-k-2009",
@@ -412034,6 +412244,10 @@
    "type": "tv_show",
    "title": "Superstar K 5",
    "titleKo": "슈퍼스타K 5",
+   "altTitles": [
+    "슈스케5",
+    "슈스케 5"
+   ],
    "year": 2013,
    "genres": [],
    "parentId": "ks-superstar-k-2009",
@@ -412095,6 +412309,10 @@
    "type": "tv_show",
    "title": "Superstar K 6",
    "titleKo": "슈퍼스타K 6",
+   "altTitles": [
+    "슈스케 6",
+    "슈스케6"
+   ],
    "year": 2014,
    "genres": [],
    "parentId": "ks-superstar-k-2009",
@@ -412487,6 +412705,9 @@
    "type": "tv_show",
    "title": "Talents for Sale",
    "titleKo": "어서옵SHOW",
+   "altTitles": [
+    "어서옵쇼"
+   ],
    "year": 2016,
    "releaseDate": "2016-05-06",
    "genres": [],
@@ -413328,6 +413549,10 @@
    "type": "tv_show",
    "title": "The EBS space",
    "titleKo": "EBS 스페이스 공감",
+   "altTitles": [
+    "스페이스 공감",
+    "스페이스공감"
+   ],
    "year": 2004,
    "releaseDate": "2004-04-03",
    "genres": [],
@@ -413432,6 +413657,14 @@
    "type": "tv_show",
    "title": "The Friends",
    "titleKo": "THE 프렌즈",
+   "altTitles": [
+    "더 프렌즈",
+    "더프렌즈",
+    "프렌즈 인 마카오",
+    "더 프렌즈 인 세부",
+    "더 프렌즈 인 돗토리",
+    "더 프렌즈 인 타이완"
+   ],
    "year": 2014,
    "releaseDate": "2014-05-28",
    "genres": [],
@@ -417323,6 +417556,10 @@
    "type": "tv_show",
    "title": "Unexpected Q",
    "titleKo": "뜻밖의 Q",
+   "altTitles": [
+    "뮤직큐",
+    "뜻밖의 큐"
+   ],
    "year": 2018,
    "releaseDate": "2018-05-05",
    "genres": [],
@@ -420420,7 +420657,8 @@
    "title": "Young Actors' Retreat",
    "titleKo": "청춘MT",
    "altTitles": [
-    "Youth MT"
+    "Youth MT",
+    "청춘엠티"
    ],
    "year": 2022,
    "releaseDate": "2022-09-09",
@@ -462263,6 +462501,9 @@
    "type": "youtube",
    "title": "Song Ji-ah",
    "titleKo": "free지아",
+   "altTitles": [
+    "송지아"
+   ],
    "genres": [],
    "youtube": {
     "channelId": "UCWRb5QmwOrsxewLmLwAjrtA",

@@ -371,6 +371,14 @@ if (fs.existsSync(KN_FILE)) {
   }
   console.log(`korean article names: ${n} titles got an extra Korean name`);
 }
+// Hangul spellings of titles with Latin letters ("SKY 캐슬" -> "스카이 캐슬"), from Korean Wikipedia redirects.
+const RD_FILE = path.join(RAW_DIR, 'kowiki-redirects.json');
+if (fs.existsSync(RD_FILE)) {
+  const rd = JSON.parse(fs.readFileSync(RD_FILE, 'utf8')).names;
+  for (const it of merged.values())
+    for (const n of rd[it.titleKo] ?? [])
+      if (![it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(n))) (it.altTitles ??= []).push(n);
+}
 // Korean titles written as "series - name" / "name: subtitle" are also searchable by each part ("도깨비").
 for (const it of merged.values()) {
   if (!it.titleKo) continue;
