@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-01",
  "scope": "1990-2026",
- "count": 7916,
+ "count": 7990,
  "items": [
   {
    "id": "kd-new-wise-mother-2007",
@@ -58087,6 +58087,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-love-me-2025",
+   "type": "drama",
+   "title": "Love Me",
+   "titleKo": "러브 미",
+   "year": 2025,
+   "releaseDate": "2025-12-19",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135293697",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Love_Me_(South_Korean_TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135293697",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-love-me-when-you-can-2006",
    "type": "drama",
    "title": "Love Me When You Can",
@@ -58607,6 +58668,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-love-scout-2025",
+   "type": "drama",
+   "title": "Love Scout",
+   "titleKo": "나의 완벽한 비서",
+   "year": 2025,
+   "releaseDate": "2025-01-03",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130211747",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Love_Scout",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130211747",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-love-song-for-illusion-2024",
    "type": "drama",
    "title": "Love Song for Illusion",
@@ -59066,6 +59188,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-love-take-two-2025",
+   "type": "drama",
+   "title": "Love, Take Two",
+   "titleKo": "첫, 사랑을 위하여",
+   "year": 2025,
+   "releaseDate": "2025-08-04",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134029447",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Love%2C_Take_Two",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134029447",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -67808,6 +67991,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-ms-incognito-2025",
+   "type": "drama",
+   "title": "Ms. Incognito",
+   "titleKo": "착한 여자 부세미",
+   "year": 2025,
+   "releaseDate": "2025-09-29",
+   "network": "ENA",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135458251",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Ms._Incognito",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135458251",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-ms-kims-million-dollar-quest-2004",
    "type": "drama",
    "title": "Ms. Kim's Million Dollar Quest",
@@ -68696,6 +68940,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-my-dearest-nemesis-2025",
+   "type": "drama",
+   "title": "My Dearest Nemesis",
+   "titleKo": "그놈은 흑염룡",
+   "year": 2025,
+   "releaseDate": "2025-02-17",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q127411915",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/My_Dearest_Nemesis",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q127411915",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-my-demon-2023",
    "type": "drama",
    "title": "My Demon",
@@ -69318,6 +69623,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q488064",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-my-girlfriend-is-the-man-2025",
+   "type": "drama",
+   "title": "My Girlfriend Is the Man!",
+   "titleKo": "내 여자친구는 상남자",
+   "year": 2025,
+   "releaseDate": "2025-07-23",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135208941",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/My_Girlfriend_Is_the_Man!",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135208941",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -70685,6 +71051,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q17481109",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-my-lovely-journey-2025",
+   "type": "drama",
+   "title": "My Lovely Journey",
+   "titleKo": "여행을 대신해 드립니다",
+   "year": 2025,
+   "releaseDate": "2025-08-02",
+   "network": "Channel A",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134654601",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/My_Lovely_Journey",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134654601",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -72406,6 +72833,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-my-troublesome-star-2025",
+   "type": "drama",
+   "title": "My Troublesome Star",
+   "titleKo": "금쪽같은 내 스타",
+   "year": 2025,
+   "releaseDate": "2025-08-18",
+   "network": "ENA/Genie TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134892131",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/My_Troublesome_Star",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134892131",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-my-unfamiliar-family-2020",
    "type": "drama",
    "title": "My Unfamiliar Family",
@@ -72608,6 +73096,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-my-youth-2025",
+   "type": "drama",
+   "title": "My Youth",
+   "titleKo": "마이 유스",
+   "year": 2025,
+   "releaseDate": "2025-09-05",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130213443",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/My_Youth",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130213443",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -73475,6 +74024,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-newtopia-2025",
+   "type": "drama",
+   "title": "Newtopia",
+   "titleKo": "뉴토피아",
+   "year": 2025,
+   "releaseDate": "2025-02-07",
+   "network": "Coupang Play",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q123819546",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Newtopia",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q123819546",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-nice-guys-2000",
    "type": "drama",
    "title": "Nice Guys",
@@ -73521,6 +74131,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-nice-to-not-meet-you-2025",
+   "type": "drama",
+   "title": "Nice to Not Meet You",
+   "titleKo": "얄미운 사랑",
+   "year": 2025,
+   "releaseDate": "2025-11-03",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135818774",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nice_to_Not_Meet_You",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135818774",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -73787,6 +74458,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-nine-puzzles-2025",
+   "type": "drama",
+   "title": "Nine Puzzles",
+   "titleKo": "나인 퍼즐",
+   "year": 2025,
+   "releaseDate": "2025-05-21",
+   "network": "Disney+",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133894482",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nine_Puzzles",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133894482",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-nine-to-six-2026",
    "type": "drama",
    "title": "Nine to Six",
@@ -73932,6 +74664,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q97657536",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-no-mercy-2025",
+   "type": "drama",
+   "title": "No Mercy",
+   "titleKo": "단죄",
+   "year": 2025,
+   "releaseDate": "2025-09-24",
+   "network": "Wavve/Dramax",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q136298745",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/No_Mercy_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q136298745",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -74954,6 +75747,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q20062598",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-oh-my-ghost-clients-2025",
+   "type": "drama",
+   "title": "Oh My Ghost Clients",
+   "titleKo": "노무사 노무진",
+   "year": 2025,
+   "releaseDate": "2025-05-30",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131469214",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Oh_My_Ghost_Clients",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131469214",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -76416,6 +77270,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-one-high-school-heroes-2025",
+   "type": "drama",
+   "title": "One: High School Heroes",
+   "titleKo": "ONE : 하이스쿨 히어로즈",
+   "year": 2025,
+   "releaseDate": "2025-05-30",
+   "network": "Wavve",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134542307",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/One:_High_School_Heroes",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134542307",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-only-because-its-you-2012",
    "type": "drama",
    "title": "Only Because It's You",
@@ -76887,6 +77802,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-our-chocolate-moments-2025",
+   "type": "drama",
+   "title": "Our Chocolate Moments",
+   "titleKo": "우리들의 초콜릿",
+   "year": 2025,
+   "releaseDate": "2025-02-11",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133635461",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Our_Chocolate_Moments",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133635461",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-our-dating-sim-2023",
    "type": "drama",
    "title": "Our Dating Sim",
@@ -76992,6 +77968,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-our-golden-days-2025",
+   "type": "drama",
+   "title": "Our Golden Days",
+   "titleKo": "화려한 날들",
+   "year": 2025,
+   "releaseDate": "2025-08-09",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134318846",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Our_Golden_Days",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134318846",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-our-happy-days-2026",
    "type": "drama",
    "title": "Our Happy Days",
@@ -77036,6 +78073,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-our-movie-2025",
+   "type": "drama",
+   "title": "Our Movie",
+   "titleKo": "우리 영화",
+   "year": 2025,
+   "releaseDate": "2025-06-13",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131453436",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Our_Movie",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131453436",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -77190,6 +78288,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-our-unwritten-seoul-2025",
+   "type": "drama",
+   "title": "Our Unwritten Seoul",
+   "titleKo": "미지의 서울",
+   "year": 2025,
+   "releaseDate": "2025-05-24",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131393572",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Our_Unwritten_Seoul",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131393572",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -81253,6 +82412,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-pro-bono-2025",
+   "type": "drama",
+   "title": "Pro Bono",
+   "titleKo": "프로보노",
+   "year": 2025,
+   "releaseDate": "2025-12-06",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135923528",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pro_Bono",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135923528",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-project-1996",
    "type": "drama",
    "title": "Project",
@@ -81504,6 +82724,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-pump-up-the-healthy-love-2025",
+   "type": "drama",
+   "title": "Pump Up the Healthy Love",
+   "titleKo": "24시 헬스클럽",
+   "year": 2025,
+   "releaseDate": "2025-04-30",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133042255",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Pump_Up_the_Healthy_Love",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133042255",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -82030,6 +83311,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q29061440",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-queen-mantis-2025",
+   "type": "drama",
+   "title": "Queen Mantis",
+   "titleKo": "사마귀",
+   "year": 2025,
+   "releaseDate": "2025-09-05",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130596425",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Queen_Mantis",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130596425",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -82767,6 +84109,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q74824806",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-queens-house-2025",
+   "type": "drama",
+   "title": "Queen's House",
+   "titleKo": "여왕의 집",
+   "year": 2025,
+   "releaseDate": "2025-04-28",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133521033",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Queen's_House_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133521033",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -84165,6 +85568,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q17239344",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-resident-playbook-2025",
+   "type": "drama",
+   "title": "Resident Playbook",
+   "titleKo": "언젠가는 슬기로울 전공의생활",
+   "year": 2025,
+   "releaseDate": "2025-04-12",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q122854712",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Resident_Playbook",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q122854712",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -86985,6 +88449,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-s-line-2025",
+   "type": "drama",
+   "title": "S Line",
+   "titleKo": "S라인",
+   "year": 2025,
+   "releaseDate": "2025-07-11",
+   "network": "Wavve",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135295160",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/S_Line_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135295160",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-sa-yug-shin-2007",
    "type": "drama",
    "title": "Sa Yug Shin",
@@ -87235,6 +88760,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q493541",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-salon-de-holmes-2025",
+   "type": "drama",
+   "title": "Salon de Holmes",
+   "titleKo": "살롱 드 홈즈",
+   "year": 2025,
+   "releaseDate": "2025-06-16",
+   "network": "Genie TV/ENA",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134485950",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Salon_de_Holmes",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134485950",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -88992,6 +90578,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-second-shot-at-love-2025",
+   "type": "drama",
+   "title": "Second Shot at Love",
+   "titleKo": "금주를 부탁해",
+   "year": 2025,
+   "releaseDate": "2025-05-12",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131717910",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Second_Shot_at_Love",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131717910",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-second-to-last-love-2016",
    "type": "drama",
    "title": "Second to Last Love",
@@ -89513,6 +91160,70 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-secret-house-2022",
+   "type": "drama",
+   "title": "Secret House",
+   "titleKo": "비밀의 집",
+   "altTitles": [
+    "The Secret House"
+   ],
+   "year": 2022,
+   "releaseDate": "2022-04-11",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q111190615",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Secret_House_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q111190615",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-secret-love-2013",
    "type": "drama",
    "title": "Secret Love",
@@ -89664,6 +91375,48 @@
       "country"
      ],
      "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-secret-relationships-2025",
+   "type": "drama",
+   "title": "Secret Relationships",
+   "year": 2025,
+   "releaseDate": "2025-02-27",
+   "network": "Watcha",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Secret_Relationships",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
     }
    ],
    "verification": "source-listed"
@@ -90604,6 +92357,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-shark-the-storm-2025",
+   "type": "drama",
+   "title": "Shark: The Storm",
+   "titleKo": "샤크: 더 스톰",
+   "year": 2025,
+   "releaseDate": "2025-05-15",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134105230",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shark:_The_Storm",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134105230",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-sharp-2003",
    "type": "drama",
    "title": "Sharp",
@@ -90866,6 +92680,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-shins-project-2025",
+   "type": "drama",
+   "title": "Shin's Project",
+   "titleKo": "신사장 프로젝트",
+   "year": 2025,
+   "releaseDate": "2025-09-15",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135673232",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shin's_Project",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135673232",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-shine-or-go-crazy-2015",
    "type": "drama",
    "title": "Shine or Go Crazy",
@@ -91017,6 +92892,70 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-shooting-stars-2022",
+   "type": "drama",
+   "title": "Shooting Stars",
+   "titleKo": "별똥별",
+   "altTitles": [
+    "Sh**ting Stars"
+   ],
+   "year": 2022,
+   "releaseDate": "2022-04-22",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q108869539",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shooting_Stars_(South_Korean_TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q108869539",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -94387,6 +96326,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-spirit-fingers-2025",
+   "type": "drama",
+   "title": "Spirit Fingers",
+   "titleKo": "스피릿 핑거스",
+   "year": 2025,
+   "releaseDate": "2025-10-29",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q136584785",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Spirit_Fingers_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q136584785",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-splash-splash-love-2015",
    "type": "drama",
    "title": "Splash Splash Love",
@@ -94794,6 +96794,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-spring-of-youth-2025",
+   "type": "drama",
+   "title": "Spring of Youth",
+   "titleKo": "사계의 봄",
+   "year": 2025,
+   "releaseDate": "2025-05-06",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131541824",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Spring_of_Youth_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131541824",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -96795,6 +98856,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-study-group-2025",
+   "type": "drama",
+   "title": "Study Group",
+   "titleKo": "스터디그룹",
+   "year": 2025,
+   "releaseDate": "2025-01-23",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131429579",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Study_Group_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131429579",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-style-2009",
    "type": "drama",
    "title": "Style",
@@ -97827,6 +99949,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-surely-tomorrow-2025",
+   "type": "drama",
+   "title": "Surely Tomorrow",
+   "titleKo": "경도를 기다리며",
+   "year": 2025,
+   "releaseDate": "2025-12-06",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133448548",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Surely_Tomorrow",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133448548",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -99517,6 +101700,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-tastefully-yours-2025",
+   "type": "drama",
+   "title": "Tastefully Yours",
+   "titleKo": "당신의 맛",
+   "year": 2025,
+   "releaseDate": "2025-05-12",
+   "network": "Genie TV/ENA",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131717000",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tastefully_Yours",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131717000",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-tasty-life-2012",
    "type": "drama",
    "title": "Tasty Life",
@@ -99583,6 +101827,12 @@
      "number": 2,
      "title": "Taxi Driver 2",
      "year": 2023
+    },
+    {
+     "id": "kd-taxi-driver-3-2025",
+     "number": 3,
+     "title": "Taxi Driver 3",
+     "year": 2025
     }
    ],
    "facts": {
@@ -99676,6 +101926,66 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-taxi-driver-3-2025",
+   "type": "drama",
+   "title": "Taxi Driver 3",
+   "titleKo": "모범택시 3",
+   "year": 2025,
+   "releaseDate": "2025-11-21",
+   "network": "SBS TV",
+   "genres": [],
+   "parentId": "kd-taxi-driver-2021",
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130597392",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%AA%A8%EB%B2%94%ED%83%9D%EC%8B%9C_3",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "type"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130597392",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -100200,6 +102510,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q30947893",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-tempest-2025",
+   "type": "drama",
+   "title": "Tempest",
+   "titleKo": "북극성",
+   "year": 2025,
+   "releaseDate": "2025-09-10",
+   "network": "Disney+",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131724637",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tempest_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131724637",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -101491,6 +103862,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-art-of-negotiation-2025",
+   "type": "drama",
+   "title": "The Art of Negotiation",
+   "titleKo": "협상의 기술",
+   "year": 2025,
+   "releaseDate": "2025-03-08",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131416790",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Art_of_Negotiation",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131416790",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-art-of-sarah-2026",
    "type": "drama",
    "title": "The Art of Sarah",
@@ -102563,6 +104995,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-defects-2025",
+   "type": "drama",
+   "title": "The Defects",
+   "titleKo": "아이쇼핑",
+   "year": 2025,
+   "releaseDate": "2025-07-21",
+   "network": "Genie TV/ENA",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134704538",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Defects_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134704538",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-destiny-changer-2024",
    "type": "drama",
    "title": "The Destiny Changer",
@@ -102649,6 +105142,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-divorce-insurance-2025",
+   "type": "drama",
+   "title": "The Divorce Insurance",
+   "titleKo": "이혼 보험",
+   "year": 2025,
+   "releaseDate": "2025-03-31",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131702215",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Divorce_Insurance",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131702215",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-doctors-2016",
    "type": "drama",
    "title": "The Doctors",
@@ -102690,6 +105244,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q23661269",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-dream-life-of-mr-kim-2025",
+   "type": "drama",
+   "title": "The Dream Life of Mr. Kim",
+   "titleKo": "서울 자가에 대기업 다니는 김 부장 이야기",
+   "year": 2025,
+   "releaseDate": "2025-10-25",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q136243480",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Dream_Life_of_Mr._Kim",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q136243480",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -103465,6 +106080,131 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-first-man-2025",
+   "type": "drama",
+   "title": "The First Man",
+   "titleKo": "첫 번째 남자",
+   "altTitles": [
+    "First Man"
+   ],
+   "year": 2025,
+   "releaseDate": "2025-12-15",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q136642313",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_First_Man_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q136642313",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-first-night-with-the-duke-2025",
+   "type": "drama",
+   "title": "The First Night with the Duke",
+   "titleKo": "남주의 첫날밤을 가져버렸다",
+   "year": 2025,
+   "releaseDate": "2025-06-11",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131437744",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_First_Night_with_the_Duke",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131437744",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -105015,6 +107755,67 @@
       "type"
      ],
      "publisher": "Wikipedia"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-haunted-palace-2025",
+   "type": "drama",
+   "title": "The Haunted Palace",
+   "titleKo": "귀궁",
+   "year": 2025,
+   "releaseDate": "2025-04-18",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q126679425",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Haunted_Palace_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q126679425",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
     }
    ],
    "verification": "source-listed"
@@ -107424,6 +110225,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-manipulated-2025",
+   "type": "drama",
+   "title": "The Manipulated",
+   "titleKo": "조각도시",
+   "year": 2025,
+   "releaseDate": "2025-11-05",
+   "network": "Hulu (Disney+)",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131302259",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Manipulated",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131302259",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-master-of-revenge-2016",
    "type": "drama",
    "title": "The Master of Revenge",
@@ -108057,6 +110919,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-murky-stream-2025",
+   "type": "drama",
+   "title": "The Murky Stream",
+   "titleKo": "탁류",
+   "year": 2025,
+   "releaseDate": "2025-09-26",
+   "network": "Hulu (Disney+)",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133753965",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Murky_Stream",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133753965",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-musical-2011",
    "type": "drama",
    "title": "The Musical",
@@ -108159,6 +111082,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q109658056",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-nice-guy-2025",
+   "type": "drama",
+   "title": "The Nice Guy",
+   "titleKo": "착한 사나이",
+   "year": 2025,
+   "releaseDate": "2025-07-18",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q132859860",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Nice_Guy",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q132859860",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -108378,6 +111362,49 @@
       "korean_title"
      ],
      "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-package-2017",
+   "type": "drama",
+   "title": "The Package",
+   "titleKo": "더 패키지",
+   "year": 2017,
+   "releaseDate": "2017-10-13",
+   "network": "JTBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2017_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2017_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Package_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
     }
    ],
    "verification": "source-listed"
@@ -108710,6 +111737,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-potato-lab-2025",
+   "type": "drama",
+   "title": "The Potato Lab",
+   "titleKo": "감자연구소",
+   "year": 2025,
+   "releaseDate": "2025-03-01",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131837705",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Potato_Lab",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131837705",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-practical-guide-to-love-2026",
    "type": "drama",
    "title": "The Practical Guide to Love",
@@ -108806,6 +111894,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q493203",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-price-of-confession-2025",
+   "type": "drama",
+   "title": "The Price of Confession",
+   "titleKo": "자백의 대가",
+   "year": 2025,
+   "releaseDate": "2025-12-05",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131822507",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Price_of_Confession",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131822507",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -109128,6 +112277,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-queen-who-crowns-2025",
+   "type": "drama",
+   "title": "The Queen Who Crowns",
+   "titleKo": "원경",
+   "year": 2025,
+   "releaseDate": "2025-01-06",
+   "network": "TVING/tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q124611023",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Queen_Who_Crowns",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q124611023",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -109914,6 +113124,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q137476131",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-scandal-of-chunhwa-2025",
+   "type": "drama",
+   "title": "The Scandal of Chunhwa",
+   "titleKo": "춘화연애담",
+   "year": 2025,
+   "releaseDate": "2025-02-06",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130372681",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Scandal_of_Chunhwa",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130372681",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -111889,6 +115160,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-trauma-code-heroes-on-call-2025",
+   "type": "drama",
+   "title": "The Trauma Code: Heroes on Call",
+   "titleKo": "중증외상센터",
+   "year": 2025,
+   "releaseDate": "2025-01-24",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q124128670",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Trauma_Code:_Heroes_on_Call",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q124128670",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-trunk-2024",
    "type": "drama",
    "title": "The Trunk",
@@ -112730,6 +116062,128 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-the-winning-try-2025",
+   "type": "drama",
+   "title": "The Winning Try",
+   "titleKo": "트라이: 우리는 기적이 된다",
+   "year": 2025,
+   "releaseDate": "2025-07-25",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q132888605",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Winning_Try",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q132888605",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-witch-2025",
+   "type": "drama",
+   "title": "The Witch",
+   "titleKo": "마녀",
+   "year": 2025,
+   "releaseDate": "2025-02-15",
+   "network": "Channel A",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131746501",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Witch_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131746501",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-the-witchs-diner-2021",
    "type": "drama",
    "title": "The Witch's Diner",
@@ -112832,6 +116286,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q488394",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-the-woman-who-swallowed-the-sun-2025",
+   "type": "drama",
+   "title": "The Woman Who Swallowed the Sun",
+   "titleKo": "태양을 삼킨 여자",
+   "year": 2025,
+   "releaseDate": "2025-06-09",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133265118",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/The_Woman_Who_Swallowed_the_Sun",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133265118",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -114623,6 +118138,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-to-the-moon-2025",
+   "type": "drama",
+   "title": "To the Moon",
+   "titleKo": "달까지 가자",
+   "year": 2025,
+   "releaseDate": "2025-09-19",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135552567",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/To_the_Moon_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135552567",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-to-jenny-2018",
    "type": "drama",
    "title": "To. Jenny",
@@ -115785,6 +119361,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-trigger-2025",
+   "type": "drama",
+   "title": "Trigger",
+   "titleKo": "트리거",
+   "year": 2025,
+   "releaseDate": "2025-07-25",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130597380",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Trigger_(South_Korean_TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130597380",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-trio-2002",
    "type": "drama",
    "title": "Trio",
@@ -116249,6 +119886,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-twelve-2025",
+   "type": "drama",
+   "title": "Twelve",
+   "titleKo": "트웰브",
+   "year": 2025,
+   "releaseDate": "2025-08-23",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130784396",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Twelve_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130784396",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -116817,6 +120515,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q13806756",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-typhoon-family-2025",
+   "type": "drama",
+   "title": "Typhoon Family",
+   "titleKo": "태풍상사",
+   "year": 2025,
+   "releaseDate": "2025-10-11",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q132209543",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Typhoon_Family",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q132209543",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -118300,6 +122059,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-undercover-high-school-2025",
+   "type": "drama",
+   "title": "Undercover High School",
+   "titleKo": "언더커버 하이스쿨",
+   "year": 2025,
+   "releaseDate": "2025-02-21",
+   "network": "MBC TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q130377383",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Undercover_High_School",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q130377383",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-undercover-miss-hong-2026",
    "type": "drama",
    "title": "Undercover Miss Hong",
@@ -118549,6 +122369,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q114614616",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-unmasked-2025",
+   "type": "drama",
+   "title": "Unmasked",
+   "titleKo": "트리거",
+   "year": 2025,
+   "releaseDate": "2025-01-15",
+   "network": "Disney+",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q131399905",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Unmasked_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q131399905",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -119138,6 +123019,128 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-villains-2025",
+   "type": "drama",
+   "title": "Villains",
+   "titleKo": "빌런즈",
+   "year": 2025,
+   "releaseDate": "2025-12-18",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q118366920",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Villains_(South_Korean_TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q118366920",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-villains-everywhere-2025",
+   "type": "drama",
+   "title": "Villains Everywhere",
+   "titleKo": "빌런의 나라",
+   "year": 2025,
+   "releaseDate": "2025-03-19",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q132144235",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Villains_Everywhere",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q132144235",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-vincenzo-2021",
    "type": "drama",
    "title": "Vincenzo",
@@ -119584,6 +123587,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q22774205",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-walking-on-thin-ice-2025",
+   "type": "drama",
+   "title": "Walking on Thin Ice",
+   "titleKo": "은수 좋은 날",
+   "year": 2025,
+   "releaseDate": "2025-09-20",
+   "network": "KBS2",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q134720217",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Walking_on_Thin_Ice_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q134720217",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -120274,6 +124338,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-way-back-love-2025",
+   "type": "drama",
+   "title": "Way Back Love",
+   "titleKo": "내가 죽기 일주일 전",
+   "year": 2025,
+   "releaseDate": "2025-04-03",
+   "network": "TVING",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q133163955",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Way_Back_Love",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q133163955",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-way-of-the-great-king-1998",
    "type": "drama",
    "title": "Way of the Great King",
@@ -120531,6 +124656,63 @@
       "country"
      ],
      "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-weak-hero-class-2-2025",
+   "type": "drama",
+   "title": "Weak Hero Class 2",
+   "titleKo": "약한영웅 Class 2",
+   "year": 2025,
+   "releaseDate": "2025-04-25",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%95%9C%EC%98%81%EC%9B%85_Class_2",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%95%9C%EC%98%81%EC%9B%85_Class_2",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "type"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%95%9C%EC%98%81%EC%9B%85_Class_2",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title"
+     ],
+     "publisher": "Wikipedia (Korean)"
     }
    ],
    "verification": "source-listed"
@@ -122007,6 +126189,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-when-life-gives-you-tangerines-2025",
+   "type": "drama",
+   "title": "When Life Gives You Tangerines",
+   "titleKo": "폭싹 속았수다",
+   "year": 2025,
+   "releaseDate": "2025-03-07",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q117353211",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/When_Life_Gives_You_Tangerines",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q117353211",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-when-my-love-blooms-2020",
    "type": "drama",
    "title": "When My Love Blooms",
@@ -122312,6 +126555,67 @@
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-when-the-stars-gossip-2025",
+   "type": "drama",
+   "title": "When the Stars Gossip",
+   "titleKo": "별들에게 물어봐",
+   "year": 2025,
+   "releaseDate": "2025-01-04",
+   "network": "tvN",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q111820593",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/When_the_Stars_Gossip",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q111820593",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
      ],
      "publisher": "Wikidata"
     }
@@ -125516,6 +129820,67 @@
    "verification": "source-listed"
   },
   {
+   "id": "kd-would-you-marry-me-2025",
+   "type": "drama",
+   "title": "Would You Marry Me?",
+   "titleKo": "우주메리미",
+   "year": 2025,
+   "releaseDate": "2025-10-10",
+   "network": "SBS TV",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q135043115",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Would_You_Marry_Me%3F_(TV_series)",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q135043115",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "kd-wuris-family-2002",
    "type": "drama",
    "title": "Wuri's Family",
@@ -126025,6 +130390,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q20154656",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "kd-you-and-everything-else-2025",
+   "type": "drama",
+   "title": "You and Everything Else",
+   "titleKo": "은중과 상연",
+   "year": 2025,
+   "releaseDate": "2025-09-12",
+   "network": "Netflix",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q132130031",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/You_and_Everything_Else",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q132130031",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",
@@ -346034,6 +350460,67 @@
     },
     {
      "url": "https://www.wikidata.org/wiki/Q59779443",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "ks-crazy-recipe-adventure-2021",
+   "type": "tv_show",
+   "title": "Crazy Recipe Adventure",
+   "titleKo": "볼빨간 신선놀음",
+   "year": 2021,
+   "releaseDate": "2021-01-15",
+   "network": "MBC",
+   "genres": [],
+   "facts": {
+    "englishTitle": {
+     "url": "https://en.wikipedia.org/wiki/2021_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    "koreanTitle": {
+     "url": "https://www.wikidata.org/wiki/Q105409979",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "korean_title",
+      "country"
+     ],
+     "publisher": "Wikidata"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://en.wikipedia.org/wiki/2021_in_South_Korean_television",
+     "checkedAt": "2026-11-30",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Crazy_Recipe_Adventure",
+     "checkedAt": "2026-12-01",
+     "supports": [
+      "title",
+      "year",
+      "type"
+     ],
+     "publisher": "Wikipedia"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q105409979",
      "checkedAt": "2026-12-01",
      "supports": [
       "korean_title",

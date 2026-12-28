@@ -56,6 +56,8 @@ describe('title search', () => {
     expect(names(index.search('나의 아저씨', 'drama').inType)).toContain('My Mister (2018)');
     expect(names(index.search('솔로지옥', 'tv_show').inType)).toContain("Single's Inferno (2021)");
     expect(names(index.search('겨울연가', 'drama').inType)).toContain('Winter Sonata (2002)');
+    // was held back as 'type unclear' on a year list although its own article says drama
+    expect(names(index.search('폭싹 속았수다', 'drama').inType)).toContain('When Life Gives You Tangerines (2025)');
   });
   it('every catalog item has a source URL and a check date', () => {
     for (const it of index.all()) {

@@ -271,7 +271,7 @@ if (fs.existsSync(KO_FILE)) {
     const full = path.join(RAW_DIR, file);
     if (!fs.existsSync(full)) continue;
     const extra = JSON.parse(fs.readFileSync(full, 'utf8'));
-    let added = 0, enriched = 0;
+    let added = 0, enriched = 0, typed = 0;
     for (const x of extra.items) {
       if (x.wikidata && seenWd.has(x.wikidata)) continue;
       if (x.wikidata) seenWd.add(x.wikidata);
@@ -299,6 +299,20 @@ if (fs.existsSync(KO_FILE)) {
         .filter((it) => it.type !== 'youtube' && near(it, x) && (it.type === x.type || it.type === 'unknown' || (x.type !== 'movie' && it.type !== 'movie')));
       if (same.length) {
         const cur = same[0];
+        // An unclear-type row from a list page gets its type from this article-level source.
+        if (cur.type === 'unknown') {
+          merged.delete(keyOf(cur.type, cur.title, cur.year));
+          cur.type = x.type;
+          cur.flags = (cur.flags ?? []).filter((f) => f !== 'type-unclear');
+          const typeSrc = x.kowiki
+            ? { url: x.kowiki, checkedAt: extra.checkedAt, supports: ['type'], publisher: 'Wikipedia (Korean)' }
+            : { url: x.wikipedia, checkedAt: extra.checkedAt, supports: ['title', 'year', 'type'], publisher: 'Wikipedia' };
+          if (!cur.sources.some((s) => s.url === typeSrc.url)) cur.sources.push(typeSrc);
+          const k = keyOf(cur.type, cur.title, cur.year);
+          if (merged.has(k)) { indexItem(merged.get(k)); continue; } // already there under this type
+          merged.set(k, cur);
+          typed++;
+        }
         const koSrc = wdSrc ?? (x.kowiki && { url: x.kowiki, checkedAt: extra.checkedAt, supports: ['korean_title'], publisher: 'Wikipedia (Korean)' });
         if (!cur.titleKo && x.titleKo && koSrc) {
           cur.titleKo = x.titleKo;
@@ -334,8 +348,28 @@ if (fs.existsSync(KO_FILE)) {
       indexItem(it);
       added++;
     }
-    console.log(`${file}: ${added} added, ${enriched} existing titles got a Korean title`);
+    console.log(`${file}: ${added} added, ${typed} unclear-type titles confirmed, ${enriched} existing titles got a Korean title`);
   }
+}
+
+// ---------- 4d. Korean Wikipedia article name as an extra searchable name (collect-kowiki-names.mjs) ----------
+const KN_FILE = path.join(RAW_DIR, 'kowiki-names.json');
+if (fs.existsSync(KN_FILE)) {
+  const kn = JSON.parse(fs.readFileSync(KN_FILE, 'utf8'));
+  let n = 0;
+  for (const it of merged.values()) {
+    const q = it.sources.map((s) => /wikidata\.org\/wiki\/(Q\d+)$/.exec(s.url)?.[1]).find(Boolean);
+    const article = q && kn.names[q];
+    if (!article) continue;
+    const name = article.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (!hasHangul(name) || [it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(name))) continue;
+    if (!it.titleKo) it.titleKo = name;
+    else (it.altTitles ??= []).push(name);
+    const url = 'https://ko.wikipedia.org/wiki/' + encodeURIComponent(article.replace(/ /g, '_'));
+    if (!it.sources.some((s) => s.url === url)) it.sources.push({ url, checkedAt: kn.checkedAt, supports: ['korean_title'], publisher: 'Wikipedia (Korean)' });
+    n++;
+  }
+  console.log(`korean article names: ${n} titles got an extra Korean name`);
 }
 
 // ---------- 5. Validate ----------

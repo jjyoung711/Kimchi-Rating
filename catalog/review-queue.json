@@ -1,5 +1,5 @@
 {
- "count": 122,
+ "count": 48,
  "items": [
   {
    "type": "unknown",
@@ -272,15 +272,6 @@
    ]
   },
   {
-   "title": "The Package",
-   "year": 2017,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2017_in_South_Korean_television"
-   ]
-  },
-  {
    "title": "The Haunted House: Birth of the Ghost Ball X",
    "year": 2017,
    "type": "unknown",
@@ -317,42 +308,12 @@
    ]
   },
   {
-   "title": "Crazy Recipe Adventure",
-   "year": 2021,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2021_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q105409979"
-   ]
-  },
-  {
    "title": "The Love Is Coming",
    "year": 2022,
    "type": "drama",
    "reason": "same work listed with different years; needs manual check",
    "sources": [
     "https://en.wikipedia.org/wiki/2022_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "Secret House",
-   "year": 2022,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q111190615"
-   ]
-  },
-  {
-   "title": "Shooting Stars",
-   "year": 2022,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2022_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q108869539"
    ]
   },
   {
@@ -410,72 +371,12 @@
    ]
   },
   {
-   "title": "Love Scout",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130211747"
-   ]
-  },
-  {
-   "title": "When the Stars Gossip",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q111820593"
-   ]
-  },
-  {
-   "title": "The Queen Who Crowns",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q124611023"
-   ]
-  },
-  {
-   "title": "Unmasked",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131399905"
-   ]
-  },
-  {
    "title": "FC Soldout",
    "year": 2025,
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "Study Group",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131429579"
-   ]
-  },
-  {
-   "title": "The Trauma Code: Heroes on Call",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q124128670"
    ]
   },
   {
@@ -488,141 +389,12 @@
    ]
   },
   {
-   "title": "The Scandal of Chunhwa",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130372681"
-   ]
-  },
-  {
-   "title": "Newtopia",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q123819546"
-   ]
-  },
-  {
-   "title": "Our Chocolate Moments",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133635461"
-   ]
-  },
-  {
-   "title": "The Witch",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131746501"
-   ]
-  },
-  {
-   "title": "My Dearest Nemesis",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q127411915"
-   ]
-  },
-  {
-   "title": "Undercover High School",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130377383"
-   ]
-  },
-  {
-   "title": "Secret Relationships",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "The Potato Lab",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131837705"
-   ]
-  },
-  {
-   "title": "When Life Gives You Tangerines",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q117353211"
-   ]
-  },
-  {
-   "title": "The Art of Negotiation",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131416790"
-   ]
-  },
-  {
-   "title": "Villains Everywhere",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q132144235"
-   ]
-  },
-  {
-   "title": "The Divorce Insurance",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131702215"
-   ]
-  },
-  {
    "title": "Business as Usual",
    "year": 2025,
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "Way Back Love",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133163955"
    ]
   },
   {
@@ -635,182 +407,12 @@
    ]
   },
   {
-   "title": "Resident Playbook",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q122854712"
-   ]
-  },
-  {
    "title": "Something Is Not Right",
    "year": 2025,
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "The Haunted Palace",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q126679425"
-   ]
-  },
-  {
-   "title": "Weak Hero Class 2",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://ko.wikipedia.org/wiki/%EC%95%BD%ED%95%9C%EC%98%81%EC%9B%85_Class_2"
-   ]
-  },
-  {
-   "title": "Queen's House",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133521033"
-   ]
-  },
-  {
-   "title": "Pump Up the Healthy Love",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133042255"
-   ]
-  },
-  {
-   "title": "Spring of Youth",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131541824"
-   ]
-  },
-  {
-   "title": "Second Shot at Love",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131717910"
-   ]
-  },
-  {
-   "title": "Tastefully Yours",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131717000"
-   ]
-  },
-  {
-   "title": "Shark: The Storm",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134105230"
-   ]
-  },
-  {
-   "title": "Nine Puzzles",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133894482"
-   ]
-  },
-  {
-   "title": "Our Unwritten Seoul",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131393572"
-   ]
-  },
-  {
-   "title": "Oh My Ghost Clients",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131469214"
-   ]
-  },
-  {
-   "title": "One: High School Heroes",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134542307"
-   ]
-  },
-  {
-   "title": "The Woman Who Swallowed the Sun",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133265118"
-   ]
-  },
-  {
-   "title": "The First Night with the Duke",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131437744"
-   ]
-  },
-  {
-   "title": "Our Movie",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131453436"
-   ]
-  },
-  {
-   "title": "Salon de Holmes",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134485950"
    ]
   },
   {
@@ -832,172 +434,12 @@
    ]
   },
   {
-   "title": "S Line",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135295160"
-   ]
-  },
-  {
-   "title": "The Nice Guy",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q132859860"
-   ]
-  },
-  {
-   "title": "The Defects",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134704538"
-   ]
-  },
-  {
-   "title": "My Girlfriend Is the Man!",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135208941"
-   ]
-  },
-  {
-   "title": "Trigger",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130597380"
-   ]
-  },
-  {
-   "title": "The Winning Try",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q132888605"
-   ]
-  },
-  {
-   "title": "My Lovely Journey",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134654601"
-   ]
-  },
-  {
-   "title": "Love, Take Two",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134029447"
-   ]
-  },
-  {
-   "title": "Our Golden Days",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134318846"
-   ]
-  },
-  {
-   "title": "My Troublesome Star",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134892131"
-   ]
-  },
-  {
-   "title": "Twelve",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130784396"
-   ]
-  },
-  {
    "title": "My Bias Is Showing?!",
    "year": 2025,
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "My Youth",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130213443"
-   ]
-  },
-  {
-   "title": "Queen Mantis",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130596425"
-   ]
-  },
-  {
-   "title": "Tempest",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131724637"
-   ]
-  },
-  {
-   "title": "You and Everything Else",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q132130031"
-   ]
-  },
-  {
-   "title": "Shin's Project",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135673232"
    ]
   },
   {
@@ -1010,116 +452,6 @@
    ]
   },
   {
-   "title": "To the Moon",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135552567"
-   ]
-  },
-  {
-   "title": "Walking on Thin Ice",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q134720217"
-   ]
-  },
-  {
-   "title": "No Mercy",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q136298745"
-   ]
-  },
-  {
-   "title": "The Murky Stream",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133753965"
-   ]
-  },
-  {
-   "title": "Ms. Incognito",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135458251"
-   ]
-  },
-  {
-   "title": "Would You Marry Me?",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135043115"
-   ]
-  },
-  {
-   "title": "Typhoon Family",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q132209543"
-   ]
-  },
-  {
-   "title": "The Dream Life of Mr. Kim",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q136243480"
-   ]
-  },
-  {
-   "title": "Spirit Fingers",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q136584785"
-   ]
-  },
-  {
-   "title": "Nice to Not Meet You",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135818774"
-   ]
-  },
-  {
-   "title": "The Manipulated",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131302259"
-   ]
-  },
-  {
    "title": "Peach Trap",
    "year": 2025,
    "type": "unknown",
@@ -1129,82 +461,12 @@
    ]
   },
   {
-   "title": "Taxi Driver 3",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q130597392"
-   ]
-  },
-  {
    "title": "Thundercloud Rainstorm",
    "year": 2025,
    "type": "unknown",
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
-   ]
-  },
-  {
-   "title": "The Price of Confession",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q131822507"
-   ]
-  },
-  {
-   "title": "Pro Bono",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135923528"
-   ]
-  },
-  {
-   "title": "Surely Tomorrow",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q133448548"
-   ]
-  },
-  {
-   "title": "The First Man",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q136642313"
-   ]
-  },
-  {
-   "title": "Villains",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q118366920"
-   ]
-  },
-  {
-   "title": "Love Me",
-   "year": 2025,
-   "type": "unknown",
-   "reason": "content type not confirmed by a source",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2025_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q135293697"
    ]
   },
   {
