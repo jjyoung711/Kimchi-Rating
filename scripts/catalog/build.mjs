@@ -358,8 +358,8 @@ if (fs.existsSync(KN_FILE)) {
   const kn = JSON.parse(fs.readFileSync(KN_FILE, 'utf8'));
   let n = 0;
   for (const it of merged.values()) {
-    const q = it.sources.map((s) => /wikidata\.org\/wiki\/(Q\d+)$/.exec(s.url)?.[1]).find(Boolean);
-    const article = q && kn.names[q];
+    const fromKo = it.sources.find((s) => /^https:\/\/ko\.wikipedia\.org\/wiki\//.test(s.url));
+    const article = fromKo ? decodeURIComponent(fromKo.url.split('/wiki/')[1]).replace(/_/g, ' ') : it.sources.map((s) => kn.names[s.url]).find(Boolean);
     if (!article) continue;
     const name = article.replace(/\s*\([^)]*\)\s*$/, '').trim();
     if (!hasHangul(name) || [it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(name))) continue;
@@ -370,6 +370,14 @@ if (fs.existsSync(KN_FILE)) {
     n++;
   }
   console.log(`korean article names: ${n} titles got an extra Korean name`);
+}
+// Korean titles written as "series - name" / "name: subtitle" are also searchable by each part ("도깨비").
+for (const it of merged.values()) {
+  if (!it.titleKo) continue;
+  for (const part of it.titleKo.split(/\s+[-–—]\s+|:\s+/).map((x) => x.trim())) {
+    if (part.length < 2 || !hasHangul(part) || part === it.titleKo) continue;
+    if (![it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(part))) (it.altTitles ??= []).push(part);
+  }
 }
 
 // ---------- 5. Validate ----------

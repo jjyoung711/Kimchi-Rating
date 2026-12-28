@@ -78,8 +78,9 @@ for (const c of [
 SEEDS.push({ cat: '대한민국의 유튜버', depth: 1 });
 
 const SKIP_SUBCAT = /목록|틀|감독|각본가|배우|인물|출연자|진행자|에피소드|시즌|등장인물|음반|노래|사운드트랙|단편|어린이|애니메이션|뉴스|라디오/;
+// REFRESH=1 crawls the categories again (to pick up new titles); only new articles are read below.
 const pages = new Set(cache.pages ?? []);
-if (!cache.pages) {
+if (!cache.pages || process.env.REFRESH) {
   const seen = new Set();
   const crawl = async (cat, depth, subcatsOnly) => {
     if (seen.has(cat)) return;
@@ -95,11 +96,15 @@ if (!cache.pages) {
 console.log('\narticles', pages.size);
 
 // ---------- 2. Article categories ----------
-const titles = [...pages].filter((t) => !/목록|에피소드|\(시즌 ?\d+\)/.test(t)).sort();
+const titles = [...pages].filter((t) => !/목록|에피소드|\(시즌 ?\d+\)|^\d{4}년 (대한민국의 )?(영화|텔레비전)/.test(t)).sort();
 const catsOf = new Map(Object.entries(cache.catsOf ?? {}));
-if (!cache.catsOf) {
-  for (let i = 0; i < titles.length; i += 50) {
-    const batch = titles.slice(i, i + 50);
+cache.catsTried ??= Object.keys(cache.catsOf ?? {});
+const tried = new Set(cache.catsTried);
+const catTodo = titles.filter((t) => !tried.has(t) && !catsOf.has(t));
+if (catTodo.length) {
+  for (let i = 0; i < catTodo.length; i += 50) {
+    const batch = catTodo.slice(i, i + 50);
+    cache.catsTried.push(...batch);
     let cont = {};
     while (cont) {
       const j = await api(KO, { action: 'query', titles: batch.join('|'), prop: 'categories', clshow: '!hidden', cllimit: 'max', redirects: '1', ...cont });
@@ -110,7 +115,7 @@ if (!cache.catsOf) {
       cont = j.continue?.clcontinue ? j.continue : null;
       await sleep(500);
     }
-    process.stdout.write(`\rcategories read ${Math.min(i + 50, titles.length)}/${titles.length}   `);
+    process.stdout.write(`\rcategories read ${Math.min(i + 50, catTodo.length)}/${catTodo.length}   `);
   }
   cache.catsOf = Object.fromEntries(catsOf);
   saveCache();
@@ -120,7 +125,7 @@ console.log();
 // ---------- 3. Wikidata ----------
 // Only articles that Korean Wikipedia files under a South Korean category (the year categories also hold
 // films from every other country).
-const articles = [...catsOf.keys()].filter((a) => catsOf.get(a).some((c) => /대한민국|유튜버/.test(c)));
+const articles = [...catsOf.keys()].filter((a) => !/목록|^\d{4}년 (대한민국의 )?(영화|텔레비전)/.test(a) && catsOf.get(a).some((c) => /대한민국|유튜버/.test(c)));
 console.log('South Korean articles', articles.length);
 const wd = new Map(Object.entries(cache.wd ?? {}));
 cache.wdDone ??= [];
@@ -237,8 +242,9 @@ for (const p of needEn) {
 const items = [];
 for (const p of picked) {
   if (!p.title) {
-    if (p.type !== 'youtube') { why('no English title on a source'); continue; }
-    p.title = p.titleKo; // a channel's own name; many Korean channels only have a Korean name
+    // No English title on any source: publish under its Korean title rather than leave it out or make one up.
+    if (p.type !== 'youtube') why('published under its Korean title (no English title on a source)');
+    p.title = p.titleKo;
     p.titleSource = 'https://ko.wikipedia.org/wiki/' + encodeURIComponent(p.article.replace(/ /g, '_'));
   }
   items.push({

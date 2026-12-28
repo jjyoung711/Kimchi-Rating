@@ -1,0 +1,10 @@
+[
+ {"type":"drama","title":"Squid Game 3","titleKo":"오징어 게임 3","altTitles":["Squid Game season 3"],"year":2025,"genres":[],
+  "sources":[
+   {"url":"https://en.wikipedia.org/wiki/Squid_Game_season_3","checkedAt":"2026-12-28","supports":["title","year","type"],"publisher":"Wikipedia"},
+   {"url":"https://www.wikidata.org/wiki/Q128239752","checkedAt":"2026-12-28","supports":["korean_title"],"publisher":"Wikidata"}]},
+ {"type":"drama","title":"I Dol I","titleKo":"아이돌아이","altTitles":["Idol I"],"year":2025,"genres":[],
+  "sources":[
+   {"url":"https://en.wikipedia.org/wiki/Idol_I","checkedAt":"2026-12-28","supports":["title","year","type"],"publisher":"Wikipedia"},
+   {"url":"https://www.wikidata.org/wiki/Q136532398","checkedAt":"2026-12-28","supports":["korean_title"],"publisher":"Wikidata"}]}
+]
