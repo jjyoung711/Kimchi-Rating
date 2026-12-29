@@ -490,6 +490,18 @@ const hot = fs.existsSync(HOT_FILE) ? JSON.parse(fs.readFileSync(HOT_FILE, 'utf8
 for (const k of Object.keys(hot.lists)) hot.lists[k] = hot.lists[k].filter((x) => publishedIds.has(x.id));
 fs.writeFileSync(path.join(path.dirname(OUT_APP), 'hot.json'), JSON.stringify(hot));
 
+// Who acted in what (scripts/catalog/collect-cast.mjs), turned round to actor -> titles for the app.
+const CAST_FILE = path.join(RAW_DIR, 'cast.json');
+const rawCast = fs.existsSync(CAST_FILE) ? JSON.parse(fs.readFileSync(CAST_FILE, 'utf8')) : { people: {}, titles: {} };
+const castIds = out.map((i) => i.id).filter((id) => rawCast.titles[id]?.cast.length);
+const inTitles = new Map();
+castIds.forEach((id, i) => rawCast.titles[id].cast.forEach((q) => inTitles.set(q, [...(inTitles.get(q) ?? []), i])));
+const castPeople = [...inTitles].map(([id, list]) => ({ id, ...rawCast.people[id], in: list }));
+for (const p of castPeople) if (!p.aka?.length) delete p.aka;
+fs.writeFileSync(path.join(path.dirname(OUT_APP), 'cast.json'), JSON.stringify({ ids: castIds, people: castPeople }));
+const noCast = out.filter((i) => i.type !== 'youtube' && !rawCast.titles[i.id]).length;
+console.log(`cast: ${castPeople.length} actors in ${castIds.length} titles${noCast ? `; ${noCast} titles never looked up, run collect-cast.mjs` : ''}`);
+
 // ---- "Where can I watch?" data (separate from the catalog) ----
 // Each file in catalog/availability/ is a JSON array of rows:
 // { catalogId, country, serviceId, offer, link?, source, sourceUrl, checkedAt, englishSubtitles? }

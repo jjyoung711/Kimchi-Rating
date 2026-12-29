@@ -4,6 +4,8 @@ import { useApp } from '../state/AppContext';
 import { useCatalog } from '../state/catalog';
 import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type CatalogItem, type ContentType, type DiaryEntry, type WatchedOn } from '../domain/types';
 import { HotList } from '../components/HotList';
+import { ActorResults, SearchByTabs, type SearchBy } from '../components/ActorSearch';
+import { useActors } from '../state/actors';
 import { TitleAutocomplete, type PickedTitle } from '../components/TitleAutocomplete';
 import { TagPicker } from '../components/TagPicker';
 import { KimchiRatingInput } from '../components/KimchiRatingInput';
@@ -242,6 +244,12 @@ export function EntryForm() {
 
   const item = d.catalogId ? index?.get(d.catalogId) : undefined;
   const seasons = item ? seasonOptions(item) : [];
+
+  const [searchBy, setSearchBy] = useState<SearchBy>('title');
+  const [actorQuery, setActorQuery] = useState<{ text: string; id: string | null }>({ text: '', id: null });
+  const byActor = searchBy === 'actor';
+  const { actors, error: actorsError } = useActors(byActor);
+  const foundActors = useMemo(() => (actors && actorQuery.text.trim() ? actors.search(actorQuery.text, actorQuery.id) : null), [actors, actorQuery]);
 
   const inDiary = useMemo(() => {
     const m = new Map<string, string>();
@@ -519,14 +527,46 @@ export function EntryForm() {
       );
       break;
     case 'title':
-      q = "What's the title?";
+      q = byActor ? 'Which actor?' : "What's the title?";
       sub = null;
       body = (
         <>
+          <SearchByTabs value={searchBy} onChange={setSearchBy} />
           <label htmlFor="title-input" className="sr-only">
-            Title (required)
+            {byActor ? 'Actor' : 'Title (required)'}
           </label>
-          <TitleAutocomplete
+          {byActor && (
+            <>
+              <input
+                id="title-input"
+                type="text"
+                placeholder="Start typing an actor"
+                autoFocus
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="search"
+                value={actorQuery.text}
+                onChange={(e) => setActorQuery({ text: e.target.value, id: null })}
+                onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
+              />
+              {actorQuery.text.trim() && (
+                <ActorResults
+                  result={foundActors}
+                  error={actorsError}
+                  index={index}
+                  onActor={(id, text) => setActorQuery({ text, id })}
+                  onPick={(it) => {
+                    const parent = it.parentId ? index?.get(it.parentId) : undefined;
+                    onPick(parent ? { item: parent, season: it } : { item: it });
+                  }}
+                  scoreOf={(it) => entries.find((e) => (it.parentId ? e.seasonId === it.id : e.catalogId === it.id && !e.seasonId))?.ratingHalfSteps}
+                />
+              )}
+            </>
+          )}
+          {!byActor && <TitleAutocomplete
             inputId="title-input"
             inline
             autoFocus
@@ -538,8 +578,8 @@ export function EntryForm() {
             onPick={onPick}
             inDiary={inDiary}
             onOpenExisting={(eid) => exitFlow(() => navigate(`/entry/${eid}`, { replace: true }))}
-          />
-          {!d.title.trim() && !d.catalogId && (
+          />}
+          {!byActor && !d.title.trim() && !d.catalogId && (
             <HotList index={index} type={d.contentType} inDiary={inDiary} onPick={(it) => onPick({ item: it })} />
           )}
           {d.catalogId && item && (

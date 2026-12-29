@@ -8,7 +8,7 @@ import { PullToRefresh } from '../components/PullToRefresh';
 import { checkForUpdateNow } from '../lib/updates';
 import { useCatalog } from '../state/catalog';
 import { useCommunity, type CommunityRow } from '../state/community';
-import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type ContentType, type DiaryEntry } from '../domain/types';
+import { CONTENT_TYPE_LABEL, CONTENT_TYPES, type CatalogItem, type ContentType, type DiaryEntry } from '../domain/types';
 import { computeRanks, formatRank, type RankInfo } from '../domain/ranking';
 import { countActiveFilters, EMPTY_FILTERS, entryMatches, genresMatch, ratingPasses, type FilterState } from '../domain/filters';
 import { GENRES, FORMATS, WORK_TAGS } from '../taxonomy/genres';
@@ -22,6 +22,8 @@ import { formatAverage } from '../domain/rating';
 import { supabaseConfigured } from '../lib/supabase';
 import { ImportGuestBanner } from './ImportGuestBanner';
 import { ScrollRow } from '../components/ScrollRow';
+import { ActorResults, SearchByTabs } from '../components/ActorSearch';
+import { useActors } from '../state/actors';
 import { YearRange } from '../components/YearRange';
 import { LevelCard } from '../components/LevelCard';
 import { installOfferSeen, isStandalone, markInstallOfferSeen } from '../lib/install';
@@ -115,15 +117,36 @@ export function Home() {
 
   const getItem = (id: string) => index?.get(id);
 
+  // ---------- Search by actor ----------
+  const byActor = f.by === 'actor';
+  const { actors, error: actorsError } = useActors(byActor);
+  const found = useMemo(() => (byActor && actors && f.query.trim() ? actors.search(f.query, f.actorId) : null), [byActor, actors, f.query, f.actorId]);
+  // The ranking below keeps only titles with that actor (or, while several match, with any of them).
+  const actorTitles = useMemo(() => found && new Set((found.actor ? [found.actor] : found.others).flatMap((a) => a.titleIds)), [found]);
+  const actorPasses = (catalogId: string | null, seasonId?: string | null) =>
+    !actorTitles || (!!catalogId && actorTitles.has(catalogId)) || (!!seasonId && actorTitles.has(seasonId));
+  const titleFilters = useMemo(() => (byActor ? { ...f, query: '' } : f), [byActor, f]);
+  const sameWork = (it: CatalogItem) => (x: { catalogId: string | null; seasonId?: string | null }) =>
+    it.parentId ? x.catalogId === it.parentId && x.seasonId === it.id : x.catalogId === it.id && (!x.seasonId || x.seasonId === `${it.id}#s1`);
+  const openTitle = (it: CatalogItem) => {
+    const own = mode === 'mine' ? entries.find(sameWork(it)) : undefined;
+    if (own) return navigate(`/entry/${own.id}/edit`);
+    const row = mode === 'community' ? community.rows?.find(sameWork(it)) : undefined;
+    const id = it.parentId ?? it.id;
+    const season = row ? row.seasonId : it.parentId ? it.id : null;
+    const q = season ? `season=${encodeURIComponent(season)}` : '';
+    navigate(row ? `/community/${encodeURIComponent(id)}${q && `?${q}`}` : `/add?catalog=${encodeURIComponent(id)}${q && `&${q}`}`);
+  };
+
   // ---------- My Ranking ----------
   const mine = useMemo(() => {
     const base = f.type === 'all' ? entries : entries.filter((e) => e.contentType === f.type);
     // 1) rank the whole type first
     const { sorted, ranks } = computeRanks(base.map((e) => ({ id: e.id, title: e.title, score: e.ratingHalfSteps, e })));
     // 2) then apply search and filters, keeping each row's real rank
-    const visible = sorted.filter((r) => entryMatches(r.e, f, getItem));
+    const visible = sorted.filter((r) => entryMatches(r.e, titleFilters, getItem) && actorPasses(r.e.catalogId, r.e.seasonId));
     return { total: base.length, visible: visible.map((r) => r.e), ranks };
-  }, [entries, f, index]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [entries, f, index, actorTitles]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- Community Ranking ----------
   const comm = useMemo(() => {
@@ -131,7 +154,7 @@ export function Home() {
     const base = f.type === 'all' ? rows : rows.filter((r) => r.contentType === f.type);
     const keyOf = (r: CommunityRow) => `${r.catalogId}|${r.seasonId ?? ''}`;
     const { sorted, ranks } = computeRanks(base.map((r) => ({ id: keyOf(r), title: r.title, score: r.avgHalfSteps, r })));
-    const q = normalizeTitle(f.query);
+    const q = normalizeTitle(titleFilters.query);
     const visible = sorted
       .filter(({ r }) => {
         const item = getItem(r.catalogId);
@@ -139,6 +162,7 @@ export function Home() {
           const names = [r.title, item?.title, item?.titleKo, ...(item?.altTitles ?? [])].filter(Boolean) as string[];
           if (!names.some((n) => normalizeTitle(n).includes(q))) return false;
         }
+        if (!actorPasses(r.catalogId, r.seasonId)) return false;
         // Genre uses the shared catalog; mood uses moods from everyone.
         if (f.genres.length && !genresMatch([...(item?.genres ?? []), ...Object.keys(r.genres ?? {})], f.genres)) return false;
         if (f.moods.length && !f.moods.some((m) => (r.moods[m] ?? 0) > 0)) return false;
@@ -150,11 +174,11 @@ export function Home() {
       })
       .map((x) => x.r);
     return { total: base.length, visible, ranks, keyOf };
-  }, [community.rows, f, index]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [community.rows, f, index, actorTitles]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Quick results under the search box, across every type, so they show above the phone keyboard.
   const quick = useMemo(() => {
-    const q = normalizeTitle(f.query);
+    const q = normalizeTitle(titleFilters.query);
     if (!q) return [];
     const hit = (names: (string | undefined)[]) => {
       let best = -1;
@@ -192,7 +216,7 @@ export function Home() {
         score: r.avgHalfSteps,
         open: () => navigate(`/community/${encodeURIComponent(r.catalogId)}${r.seasonId ? `?season=${encodeURIComponent(r.seasonId)}` : ''}`),
       }));
-  }, [f.query, mode, entries, community.rows, index]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [titleFilters.query, mode, entries, community.rows, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeCount = countActiveFilters(f) + (f.query.trim() ? 1 : 0);
   const total = mode === 'mine' ? mine.total : comm.total;
@@ -216,7 +240,7 @@ export function Home() {
     return () => io.disconnect();
   }, [home.shown, shownCount, setHome]);
 
-  const clearAll = () => setHome({ filters: { ...EMPTY_FILTERS, type: f.type }, shown: PAGE, page: 0 });
+  const clearAll = () => setHome({ filters: { ...EMPTY_FILTERS, type: f.type, by: f.by }, shown: PAGE, page: 0 });
 
 
   const resultsLine = activeCount > 0 ? `Showing ${shownCount} of ${total}` : `${total} ${total === 1 ? 'title' : 'titles'}`;
@@ -258,17 +282,18 @@ export function Home() {
           ))}
         </div>
 
+        <SearchByTabs value={f.by ?? 'title'} onChange={(by) => setFilters({ by, query: '', actorId: null })} />
         <div className="search-box">
           <IconSearch />
           <label htmlFor="rank-search" className="sr-only">
-            {mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
+            {byActor ? 'Search by actor' : mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
           </label>
           <input
             id="rank-search"
             type="search"
-            placeholder={mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
+            placeholder={byActor ? 'Search by actor' : mode === 'mine' ? 'Search my rankings' : 'Search community rankings'}
             value={f.query}
-            onChange={(e) => setFilters({ query: e.target.value })}
+            onChange={(e) => setFilters({ query: e.target.value, actorId: null })}
             onFocus={(e) => {
               const el = e.currentTarget;
               window.setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250);
@@ -280,7 +305,17 @@ export function Home() {
             enterKeyHint="search"
           />
         </div>
-        {f.query.trim() && (
+        {byActor && f.query.trim() && (
+          <ActorResults
+            result={found}
+            error={actorsError}
+            index={index}
+            onActor={(actorId, query) => setFilters({ actorId, query })}
+            onPick={openTitle}
+            scoreOf={(it) => (mode === 'mine' ? entries.find(sameWork(it))?.ratingHalfSteps : community.rows?.find(sameWork(it))?.avgHalfSteps)}
+          />
+        )}
+        {!byActor && f.query.trim() && (
           <div className="quick-results" role="region" aria-label="Search results">
             {quick.length === 0 ? (
               <p className="quick-empty">No match</p>

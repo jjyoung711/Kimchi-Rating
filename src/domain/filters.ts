@@ -12,6 +12,10 @@ import { normalizeTitle } from './normalize';
 export interface FilterState {
   type: ContentType | 'all';
   query: string;
+  /** What `query` is: a title (default) or an actor's name. */
+  by?: 'title' | 'actor';
+  /** The actor tapped in the list, when several share the typed name. */
+  actorId?: string | null;
   genres: string[];
   moods: string[];
   minRating: number | null;
