@@ -1,0 +1,1152 @@
+[
+ {
+  "type": "tv_show",
+  "title": "A Nation of Broth",
+  "titleKo": "국물의 나라",
+  "year": 2022,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81607869",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81607869",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Paik's Spirit",
+  "titleKo": "백스피릿",
+  "year": 2021,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81299230",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81299230",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "A Nation of Kimchi",
+  "titleKo": "김치의 나라",
+  "year": 2023,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81686735",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81686735",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "A Nation of Banchan",
+  "titleKo": "반찬의 나라",
+  "year": 2023,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81686705",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81686705",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "K for Kimbap",
+  "titleKo": "김밥의 천국",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82137305",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82137305",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "A Nation of Tteok",
+  "titleKo": "떡의 나라",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81983310",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81983310",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Philosopher's Kitchen Jeong Kwan",
+  "titleKo": "철학자의 요리",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82707823",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82707823",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Korean Chef",
+  "titleKo": "더 코리안 셰프",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82655874",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82655874",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Monks in the Kitchen",
+  "titleKo": "공양간의 셰프들",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82715527",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82715527",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Kitchen of Buddha",
+  "titleKo": "이욱정 PD의 부처님 밥상",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82886295",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82886295",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Resophy",
+  "titleKo": "레소피",
+  "year": 2024,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81974648",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81974648",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Little Big Masters",
+  "titleKo": "생활의 달인",
+  "year": 2005,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81980512",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81980512",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%83%9D%ED%99%9C%EC%9D%98_%EB%8B%AC%EC%9D%B8",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ],
+  "ongoing": true
+ },
+ {
+  "type": "tv_show",
+  "title": "Ed & Ryu: Mad About Seafood",
+  "titleKo": "Ed & Ryu: 열두바다",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82715533",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82715533",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Last Ocean: Pacific",
+  "titleKo": "최후의바다 태평양",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82009815",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82009815",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Sam Hammington's Face North",
+  "titleKo": "샘 해밍턴의 페이스北",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82010141",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82010141",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Last Tundra",
+  "titleKo": "최후의 툰드라",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82009795",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82009795",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Remaining Future: Antarctica",
+  "titleKo": "남겨진 미래 남극",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82009808",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82009808",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "SBS Special",
+  "titleKo": "SBS 스페셜",
+  "year": 2005,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81978506",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81978506",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/SBS_%EC%8A%A4%ED%8E%98%EC%85%9C",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ],
+  "ongoing": true
+ },
+ {
+  "type": "tv_show",
+  "title": "Unanswered Questions",
+  "titleKo": "그것이 알고싶다",
+  "year": 1992,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81978498",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81978498",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B7%B8%EA%B2%83%EC%9D%B4_%EC%95%8C%EA%B3%A0%EC%8B%B6%EB%8B%A4",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ],
+  "ongoing": true
+ },
+ {
+  "type": "tv_show",
+  "title": "The Echoes of Survivors: Inside Korea’s Tragedies",
+  "titleKo": "나는 생존자다",
+  "year": 2025,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81740073",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81740073",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Whale and I",
+  "titleKo": "고래와 나",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82009821",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82009821",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Subusu News",
+  "titleKo": "스브스뉴스",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82682552",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82682552",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Curious Stories Y",
+  "titleKo": "궁금한 이야기 Y",
+  "year": 2009,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81980741",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81980741",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B6%81%EA%B8%88%ED%95%9C_%EC%9D%B4%EC%95%BC%EA%B8%B0_Y",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ],
+  "ongoing": true
+ },
+ {
+  "type": "tv_show",
+  "title": "The Hour of the Monster",
+  "titleKo": "괴물의 시간",
+  "year": 2025,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82180632",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82180632",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "In the Name of God: A Holy Betrayal",
+  "titleKo": "나는 신이다: 신이 배신한 사람들",
+  "year": 2023,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81493078",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81493078",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "High Korea: Under the Influence",
+  "titleKo": "High Korea: 약한 사람들",
+  "year": 2026,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82082996",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82082996",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Cyber Hell: Exposing an Internet Horror",
+  "titleKo": "사이버 지옥: n번방을 무너뜨려라",
+  "year": 2022,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81354041",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81354041",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Chasing Borderless Crime",
+  "titleKo": "갱단과의 전쟁",
+  "year": 2025,
+  "genres": [
+   "documentary",
+   "true_crime"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82087152",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82087152",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Weird Veterinarian at Weird Zoo",
+  "titleKo": "이상한 동물원",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82660625",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82660625",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "I'm Not Who I Used to Be",
+  "titleKo": "내가 알던 내가 아냐",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82010923",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82010923",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "EBS Docuprime: Capitalism",
+  "titleKo": "EBS 다큐프라임 - 자본주의",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82819763",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82819763",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Visitation Rights",
+  "titleKo": "면접교섭",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82992764",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82992764",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "My Dearest Fu Bao",
+  "titleKo": "안녕, 할부지",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82155365",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82155365",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Life of Samantha",
+  "titleKo": "창사특집 라이프 오브 사만다",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82010146",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82010146",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "EBS Docuprime: The Age of Stocks",
+  "titleKo": "EBS 다큐프라임 - 주식의 시대",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82850739",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82850739",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "EBS Docuprime: The Faces of Money",
+  "titleKo": "EBS 다큐프라임 - 돈의 얼굴",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82850743",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82850743",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "EBS Docuprime: The Debt",
+  "titleKo": "EBS 다큐프라임 - 경제대기획 빚",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82819796",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "title",
+     "year",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82819796",
+    "checkedAt": "2027-01-01",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ }
+]
