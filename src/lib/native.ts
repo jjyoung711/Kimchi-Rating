@@ -5,7 +5,7 @@ export const isNativeApp = Capacitor.isNativePlatform();
 export const isIosApp = isNativeApp && Capacitor.getPlatform() === 'ios';
 
 /** The public website. Links people share must point here, not at the app's internal address. */
-export const PUBLIC_ORIGIN = 'https://kimchirating.netlify.app';
+export const PUBLIC_ORIGIN = 'https://kimchirating.pages.dev';
 
 /** Where Google sign-in returns to inside the iPhone app (a link only this app opens). */
 export const NATIVE_AUTH_CALLBACK = 'com.kimchirating.app://auth/callback';

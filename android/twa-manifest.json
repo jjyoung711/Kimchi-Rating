@@ -1,6 +1,6 @@
 {
   "packageId": "com.kimchirating.app",
-  "host": "kimchirating.netlify.app",
+  "host": "kimchirating.pages.dev",
   "name": "Kimchi Rating — My K-Content Diary",
   "launcherName": "Kimchi Rating",
   "display": "standalone",
@@ -13,17 +13,17 @@
   "backgroundColor": "#FFFFFF",
   "enableNotifications": false,
   "startUrl": "/",
-  "iconUrl": "https://kimchirating.netlify.app/icons/icon-512.png",
-  "maskableIconUrl": "https://kimchirating.netlify.app/icons/maskable-512.png",
+  "iconUrl": "https://kimchirating.pages.dev/icons/icon-512.png",
+  "maskableIconUrl": "https://kimchirating.pages.dev/icons/maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "upload"
   },
-  "appVersionCode": 1,
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://kimchirating.netlify.app/manifest.webmanifest",
+  "webManifestUrl": "https://kimchirating.pages.dev/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {

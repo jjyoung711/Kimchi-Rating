@@ -16,14 +16,15 @@ K-드라마·K-영화·K-TV 예능·K-유튜브 채널을 기록하고 김치 �
 |---|---|
 | `src/` | 앱 소스 (화면 `screens/`, 로직 `domain/`, 저장소 `storage/`, 장르·감정·서비스 목록 `taxonomy/`) |
 | `src/generated/` | 빌드 때 만들어지는 카탈로그 앱용 사본 (`npm run catalog:build`) |
-| `public/` | 아이콘, `_redirects` |
+| `public/` | 아이콘, `_headers`(Cloudflare 헤더 설정) |
 | `catalog/` | 확인된 카탈로그 원본(`catalog.json`), 검토 대기(`review-queue.json`), 리포트(`REPORT.md`), 설정 |
 | `scripts/catalog/` | 카탈로그 수집·정규화·중복 제거·검증·발행 스크립트와 수집 원본(`raw/`) |
 | `supabase/schema.sql` | 테이블·제약·함수·RLS 전체 (SQL Editor에서 한 번 실행) |
 | `supabase/catalog_seed.sql` | (선택) 카탈로그 제목을 DB에 복사 |
 | `supabase/tests/` | 로컬 PostgreSQL 전용 권한 테스트 (실제 Supabase에서 실행하지 마세요) |
 | `tests/` | 단위 테스트(vitest), 브라우저 스모크 테스트 |
-| `netlify.toml` | Netlify 빌드·SPA 경로·헤더 설정 |
+| `netlify.toml` | 예전 Netlify 사이트 설정 (그 사이트를 닫을 때까지만 둠) |
+| `.env.production` | 배포에 쓰는 Supabase 공개 값 |
 | `.env.example` | 환경변수 이름 예시 (실제 값은 넣지 않음) |
 
 `node_modules`와 실제 값이 든 `.env`는 ZIP에 들어 있지 않습니다.
@@ -47,15 +48,15 @@ npm run build        # 배포용 빌드 → dist/
 
 ### 1) GitHub에 올리기
 1. ZIP을 풀고, 새 GitHub 저장소(비공개 권장)를 만든 뒤 폴더 안의 파일을 그대로 올립니다.
-   (최상위에 `package.json`, `src`, `netlify.toml`이 보여야 합니다.)
+   (최상위에 `package.json`, `src`가 보여야 합니다.)
 
-### 2) Netlify에 연결
-1. Netlify → **Add new site → Import an existing project → GitHub** → 저장소 선택
-2. 빌드 설정은 `netlify.toml`에서 자동으로 읽습니다. 화면에 보이면 이렇게 확인하세요.
+### 2) Cloudflare Pages에 연결
+1. Cloudflare → **Workers & Pages → Create application → Pages → GitHub** → 저장소 선택
+2. 이렇게 넣습니다.
    - Build command: `npm run build`
-   - Publish directory: `dist`
-3. **Deploy** → 배포가 끝나면 사이트 주소(예: `https://kimchi-rating.netlify.app`)를 적어 둡니다.
-   이 주소를 아래에서 **Netlify URL**이라고 부릅니다.
+   - Build output directory: `dist`
+3. **Save and Deploy** → 배포가 끝나면 나오는 주소(지금은 `https://kimchirating.pages.dev`)를
+   아래에서 **사이트 주소**라고 부릅니다. main에 올리면 자동으로 다시 배포됩니다.
 
 ### 3) Supabase 프로젝트와 DB
 1. https://supabase.com 에서 새 프로젝트를 만듭니다.
@@ -64,8 +65,8 @@ npm run build        # 배포용 빌드 → dist/
 3. (선택) 같은 방법으로 `supabase/catalog_seed.sql` 실행 → Community Ranking 제목이 카탈로그 표기로 맞춰집니다.
    반드시 `schema.sql` 다음에 실행하세요.
 
-### 4) Netlify 환경변수 넣기
-Netlify → **Site configuration → Environment variables** 에 정확히 이 두 이름으로 추가합니다.
+### 4) Supabase 공개 값
+`.env.production`에 이 두 값이 들어 있습니다. 다른 Supabase 프로젝트를 쓸 때만 바꿉니다.
 
 | 이름 | 값을 가져오는 곳 |
 |---|---|
@@ -75,30 +76,30 @@ Netlify → **Site configuration → Environment variables** 에 정확히 이 �
 > ⚠️ `VITE_`로 시작하는 값은 브라우저에 그대로 보입니다. **secret key(`sb_secret_...`), service_role 키, Google Client Secret은 절대 넣지 마세요.**
 > 실수로 secret/service_role 키를 넣으면 앱이 이를 알아채고 온라인 기능을 끕니다.
 
-값을 넣은 뒤 **Deploys → Trigger deploy → Deploy site** 로 다시 배포해야 적용됩니다.
+바꾼 뒤 main에 올리면 다시 배포되면서 적용됩니다.
 
 ### 5) Supabase 주소 설정
 Supabase → **Authentication → URL Configuration**
 
 | 항목 | 넣을 값 |
 |---|---|
-| Site URL | `Netlify URL` (예: `https://kimchi-rating.netlify.app`) |
-| Redirect URLs | `Netlify URL/auth/callback` (예: `https://kimchi-rating.netlify.app/auth/callback`) |
+| Site URL | `사이트 주소` (예: `https://kimchirating.pages.dev`) |
+| Redirect URLs | `사이트 주소/auth/callback` (예: `https://kimchirating.pages.dev/auth/callback`) |
 
 로컬 개발도 쓰려면 Redirect URLs에 `http://localhost:5173/auth/callback`도 추가합니다.
 
 ### 6) Google 로그인 (Google Cloud → Google Auth Platform)
 1. https://console.cloud.google.com 에서 프로젝트를 만들거나 고릅니다.
-2. **Google Auth Platform → Branding**: 앱 이름(Kimchi Rating), 지원 이메일, 홈페이지 `Netlify URL`,
-   개인정보처리방침 `Netlify URL/privacy`, 서비스 약관 `Netlify URL/terms`.
-   승인된 도메인(Authorized domains)은 사이트 도메인을 넣습니다. `*.netlify.app` 주소가 받아들여지지 않으면 본인 소유 도메인을 Netlify에 연결해 쓰세요(콘솔 안내 기준).
+2. **Google Auth Platform → Branding**: 앱 이름(Kimchi Rating), 지원 이메일, 홈페이지 `사이트 주소`,
+   개인정보처리방침 `사이트 주소/privacy`, 서비스 약관 `사이트 주소/terms`.
+   승인된 도메인(Authorized domains)은 사이트 도메인을 넣습니다.
 3. **Audience**: User type **External**.
 4. **Data Access(범위)**: `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` 세 가지만.
 5. **Clients → Create client** → Application type **Web application**
-   - Authorized JavaScript origins: `Netlify URL`
+   - Authorized JavaScript origins: `사이트 주소`
    - Authorized redirect URIs: **Supabase의 Google Callback URL** — Supabase → Authentication → Providers(Sign In / Providers) → Google 화면에 표시되는 `https://xxxx.supabase.co/auth/v1/callback`
 6. 만들어진 **Client ID / Client Secret** 을 Supabase → Authentication → Providers → **Google** 에 넣고 Enable → Save.
-   (Client Secret은 Supabase에만 넣습니다. Netlify나 코드에는 넣지 않습니다.)
+   (Client Secret은 Supabase에만 넣습니다. 코드에는 넣지 않습니다.)
 7. 테스트 중(Testing) 상태면 Audience의 Test users에 등록한 계정만 로그인됩니다.
    모든 사람에게 열려면 **Publish app**을 누르세요. 브랜드 정보(앱 이름·로고) 확인이 필요한지는
    Google Auth Platform 화면의 **Verification Center / 게시 상태** 안내와 공식 문서를 기준으로 확인하세요.
@@ -112,9 +113,9 @@ Supabase → **Authentication → URL Configuration**
 ### 한눈에 보기: 어떤 값을 어디에
 | 값 | 넣는 곳 |
 |---|---|
-| Supabase Project URL / Publishable key | Netlify 환경변수 `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` |
-| Netlify URL | Supabase **Site URL** |
-| Netlify URL + `/auth/callback` | Supabase **Redirect URLs** |
+| Supabase Project URL / Publishable key | `.env.production`의 `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` |
+| 사이트 주소 | Supabase **Site URL** |
+| 사이트 주소 + `/auth/callback` | Supabase **Redirect URLs** |
 | Supabase의 Google Callback URL (`/auth/v1/callback`) | Google **Authorized redirect URIs** |
 | Google Client ID / Client Secret | Supabase **Google provider** |
 

@@ -1,4 +1,4 @@
-# Builds the Google Play app bundle (Trusted Web Activity around https://kimchirating.netlify.app).
+# Builds the Google Play app bundle (Trusted Web Activity around https://kimchirating.pages.dev).
 # The bundle is published UNSIGNED as a GitHub release asset; it is signed with the upload key
 # outside GitHub before it goes to Play Console. No signing key or password lives in this repository.
 name: Android app bundle

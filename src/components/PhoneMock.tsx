@@ -165,7 +165,7 @@ function SafariBar() {
       <path d="M41 455l-7 7 7 7" stroke="#111" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <rect x={62} y={444} width={136} height={36} rx={18} fill="#f1f0ee" />
       <text x={130} y={466} textAnchor="middle" fontSize="11.5" fill="#222">
-        kimchirating.netlify.app
+        kimchirating.pages.dev
       </text>
       <circle cx={222} cy={462} r={18} fill="#f1f0ee" />
       {[-7, 0, 7].map((d) => (
@@ -222,7 +222,7 @@ function IosSheet() {
         Kimchi Rating
       </text>
       <text x={64} y={top + 49} fontSize="10" fill="#777">
-        kimchirating.netlify.app
+        kimchirating.pages.dev
       </text>
       {[0, 1, 2, 3, 4].map((i) => (
         <circle key={i} cx={42 + i * 44} cy={top + 86} r={16} fill="#e2ded8" />
@@ -276,7 +276,7 @@ function IosConfirm() {
       </text>
       <rect x={106} y={138} width={118} height={1} fill="#ebe8e3" />
       <text x={106} y={156} fontSize="10" fill="#888">
-        kimchirating.netlify.app
+        kimchirating.pages.dev
       </text>
       {/* "Open as Web App" switch, on */}
       <rect x={22} y={192} width={216} height={44} rx={14} fill="#fff" />
@@ -329,7 +329,7 @@ function AddressBar({ dots }: { dots: boolean }) {
       <rect x={10} y={44} width={W - 20} height={38} fill="#fff" />
       <rect x={22} y={48} width={dots ? 186 : 216} height={30} rx={15} fill="#f1f3f4" />
       <text x={38} y={67} fontSize="11.5" fill="#333">
-        kimchirating.netlify.app
+        kimchirating.pages.dev
       </text>
       {dots && [-7, 0, 7].map((d) => <circle key={d} cx={228} cy={63 + d} r={2} fill="#333" />)}
     </g>
@@ -454,7 +454,7 @@ function InstallDialog({ title, ok, cx }: { title: string; ok: string; cx: numbe
         Kimchi Rating
       </text>
       <text x={90} y={264} fontSize="10" fill="#777">
-        kimchirating.netlify.app
+        kimchirating.pages.dev
       </text>
       <text x={150} y={318} textAnchor="end" fontSize="13" fontWeight="600" fill={BLUE}>
         Cancel

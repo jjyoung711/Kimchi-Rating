@@ -3,7 +3,7 @@ import { BackBar } from './EntryForm';
 
 const OPERATOR = 'Jiyoung Chung';
 export const CONTACT = 'jjyoung711@gmail.com';
-const UPDATED = 'December 1, 2026';
+const UPDATED = 'January 1, 2027';
 
 export function Privacy() {
   return (
@@ -35,7 +35,7 @@ export function Privacy() {
       <ul>
         <li>Small settings (last content type, country, favourite services) are stored in your browser.</li>
         <li>We do not use advertising or tracking cookies.</li>
-        <li>Our hosting providers: Netlify (website) and Supabase (sign-in and database). Your data is stored in the United States.</li>
+        <li>Our hosting providers: Cloudflare (website) and Supabase (sign-in and database). Your data is stored in the United States.</li>
       </ul>
 
       <h3>Your choices</h3>
