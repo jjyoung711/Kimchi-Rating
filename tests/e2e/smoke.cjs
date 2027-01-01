@@ -1,4 +1,5 @@
 // End-to-end smoke test against a built app (npm run build && npx vite preview --port 4173).
+// Build for this test without sign-in: VITE_SUPABASE_URL= VITE_SUPABASE_PUBLISHABLE_KEY= npm run build (.env.production would turn sign-in on).
 // Usage: BASE_URL=http://localhost:4173 SHOTS=test-results node tests/e2e/smoke.cjs
 const { chromium } = require('playwright');
 const fs = require('fs');
