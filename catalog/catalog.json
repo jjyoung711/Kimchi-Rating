@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-28",
+ "generatedAt": "2027-01-01",
  "scope": "1990-2026",
- "count": 9585,
+ "count": 9591,
  "items": [
   {
    "id": "kd-new-wise-mother-2007",
@@ -393779,6 +393779,53 @@
    "verification": "source-listed"
   },
   {
+   "id": "ks-hanwoo-rhapsody-2021",
+   "type": "tv_show",
+   "title": "Hanwoo Rhapsody",
+   "titleKo": "한우 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2021,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/kr-en/title/81473623",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/kr-en/title/81473623",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "ks-happy-birthday-2010",
    "type": "tv_show",
    "title": "Happy Birthday",
@@ -397300,6 +397347,53 @@
    "verification": "source-listed"
   },
   {
+   "id": "ks-jjajangmyeon-rhapsody-2024",
+   "type": "tv_show",
+   "title": "Jjajangmyeon Rhapsody",
+   "titleKo": "짜장면 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2024,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/kr-en/title/81749227",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/kr-en/title/81749227",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "ks-jung-jae-hyung-and-lee-hyoris-you-and-i-2012",
    "type": "tv_show",
    "title": "Jung Jae-hyung & Lee Hyori's You and I",
@@ -398956,6 +399050,53 @@
    "verification": "source-listed"
   },
   {
+   "id": "ks-korean-cold-noodle-rhapsody-2021",
+   "type": "tv_show",
+   "title": "Korean Cold Noodle Rhapsody",
+   "titleKo": "냉면 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2021,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/jp-en/title/81473619",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/jp-en/title/81473619",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "ks-korean-cuisine-and-dining-2011",
    "type": "tv_show",
    "title": "Korean Cuisine and Dining",
@@ -399008,6 +399149,53 @@
    "verification": "source-listed"
   },
   {
+   "id": "ks-korean-fried-chicken-rhapsody-2024",
+   "type": "tv_show",
+   "title": "Korean Fried Chicken Rhapsody",
+   "titleKo": "치킨 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2024,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/kr-en/title/81749231",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/kr-en/title/81749231",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
    "id": "ks-korean-hostel-in-spain-2019",
    "type": "tv_show",
    "title": "Korean Hostel in Spain",
@@ -399055,6 +399243,53 @@
       "country"
      ],
      "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "ks-korean-pork-belly-rhapsody-2020",
+   "type": "tv_show",
+   "title": "Korean Pork Belly Rhapsody",
+   "titleKo": "삼겹살 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2020,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/kr-en/title/81347666",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/kr-en/title/81347666",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
     }
    ],
    "verification": "source-listed"
@@ -409899,6 +410134,53 @@
       "country"
      ],
      "publisher": "Wikidata"
+    }
+   ],
+   "verification": "source-listed"
+  },
+  {
+   "id": "ks-soju-rhapsody-2025",
+   "type": "tv_show",
+   "title": "Soju Rhapsody",
+   "titleKo": "소주 랩소디",
+   "altTitles": [
+    "백종원"
+   ],
+   "year": 2025,
+   "network": "KBS1",
+   "genres": [
+    "documentary"
+   ],
+   "facts": {
+    "englishTitle": {
+     "url": "https://www.netflix.com/kr-en/title/81983316",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    }
+   },
+   "sources": [
+    {
+     "url": "https://www.netflix.com/kr-en/title/81983316",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "title",
+      "year"
+     ],
+     "publisher": "Netflix"
+    },
+    {
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%A2%85%EC%9B%90",
+     "checkedAt": "2027-01-01",
+     "supports": [
+      "korean_title",
+      "year",
+      "network"
+     ],
+     "publisher": "Wikipedia (Korean)"
     }
    ],
    "verification": "source-listed"
