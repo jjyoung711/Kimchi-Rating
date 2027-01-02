@@ -61,7 +61,14 @@ export function App() {
   if (splash) return <Splash />;
   // Still reading the saved sign-in (a split second): show a blank page, not the sign-in screen.
   if (needsSignIn && !authChecked) return <div className="booting" aria-busy="true" />;
-  if (needsSignIn) return <SignIn />;
+  if (needsSignIn) {
+    return (
+      <>
+        <SignIn />
+        <Toasts />
+      </>
+    );
+  }
   return (
     <>
       {!online && <div className="offline-bar" role="status">You are offline. Your diary still works on this device.</div>}

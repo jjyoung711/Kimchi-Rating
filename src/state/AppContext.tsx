@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { isNativeApp } from '../lib/native';
+import { clearPendingEmail, emailCodeError, savePendingEmail } from '../lib/emailCode';
 import { listenForNativeAuthReturn, nativeAppleSignIn, nativeGoogleSignIn } from '../lib/nativeAuth';
 import type { Session, User } from '@supabase/supabase-js';
 import type { AppSettings, DiaryEntry } from '../domain/types';
@@ -63,6 +64,8 @@ interface AppState {
   signInWithGoogle: () => Promise<void>;
   /** iPhone app only. */
   signInWithApple: () => Promise<void>;
+  sendEmailCode: (email: string) => Promise<void>;
+  verifyEmailCode: (email: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
   syncStatus: SyncStatus;
   syncNow: () => Promise<void>;
@@ -308,6 +311,20 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     await nativeAppleSignIn(supabase);
   }, []);
 
+  const sendEmailCode = useCallback(async (email: string) => {
+    if (!supabase) throw new Error('Online accounts are not set up for this app yet.');
+    const { error } = await supabase.auth.signInWithOtp({ email });
+    if (error) throw new Error(emailCodeError(error.code));
+    savePendingEmail(email);
+  }, []);
+
+  const verifyEmailCode = useCallback(async (email: string, code: string) => {
+    if (!supabase) throw new Error('Online accounts are not set up for this app yet.');
+    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' });
+    if (error) throw new Error(emailCodeError(error.code));
+    clearPendingEmail();
+  }, []);
+
   const signOut = useCallback(async () => {
     if (!supabase) return;
     const uid = user?.id;
@@ -339,6 +356,8 @@ export function AppProvider({ children, guestSpace = 'guest' }: { children: Reac
     updateProfile,
     signInWithGoogle,
     signInWithApple,
+    sendEmailCode,
+    verifyEmailCode,
     signOut,
     syncStatus,
     syncNow,

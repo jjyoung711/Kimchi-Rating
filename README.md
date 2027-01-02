@@ -104,6 +104,10 @@ Supabase → **Authentication → URL Configuration**
    모든 사람에게 열려면 **Publish app**을 누르세요. 브랜드 정보(앱 이름·로고) 확인이 필요한지는
    Google Auth Platform 화면의 **Verification Center / 게시 상태** 안내와 공식 문서를 기준으로 확인하세요.
 
+### 6-1) 이메일 코드 로그인 (Supabase → Authentication → Emails)
+1. **SMTP Settings**: 코드를 보낼 Gmail 계정의 앱 비밀번호로 custom SMTP를 켭니다 (`smtp.gmail.com`, 포트 465). 무료 플랜은 이걸 켜야 메일 문구를 바꿀 수 있습니다.
+2. **Templates**: **Magic link or OTP** 와 **Confirm sign up** 두 곳 모두 링크 대신 `{{ .Token }}` 을 넣습니다. 처음 가입하는 사람에게는 뒤의 것이 갑니다.
+
 ### 경로 두 개를 헷갈리지 마세요
 | 경로 | 누구의 주소 | 어디에 넣나 |
 |---|---|---|

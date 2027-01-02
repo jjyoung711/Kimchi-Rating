@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { KimchiIcon } from '../components/KimchiIcon';
+import { IconBack } from '../components/Icons';
 import { useApp } from '../state/AppContext';
 import { isIosApp, isNativeApp } from '../lib/native';
+import { clearPendingEmail, loadPendingEmail } from '../lib/emailCode';
 
-/** First screen for anyone not signed in. The app cannot be used without an account (Google, or Apple in the iPhone app). */
+/** First screen for anyone not signed in. The app cannot be used without an account (Google, a code sent by email, or Apple in the iPhone app). */
 export function SignIn() {
   const { signInWithGoogle, signInWithApple, toast } = useApp();
   const [busy, setBusy] = useState<null | 'google' | 'apple'>(null);
+  const [byEmail, setByEmail] = useState(() => loadPendingEmail() !== null);
+  if (byEmail) return <EmailCode onBack={() => setByEmail(false)} />;
   return (
     <main className="signin">
       <div className="signin-hero">
@@ -54,11 +58,100 @@ export function SignIn() {
           <GoogleG />
           {busy === 'google' ? 'Opening Google…' : 'Sign in with Google'}
         </button>
+        <button type="button" className="btn btn-outline btn-wide" disabled={busy !== null} onClick={() => setByEmail(true)}>
+          Sign in with email
+        </button>
         {!isNativeApp && <Link to="/install" className="btn btn-quiet btn-wide">How to install the app</Link>}
         <p className="signin-legal">
           <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link>
         </p>
       </div>
+    </main>
+  );
+}
+
+/** Two screens: the email address, then the code we sent to it. */
+function EmailCode({ onBack }: { onBack: () => void }) {
+  const { sendEmailCode, verifyEmailCode, toast } = useApp();
+  const [sentTo, setSentTo] = useState(loadPendingEmail);
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const run = async (job: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await job();
+    } catch (e) {
+      toast({ text: (e as Error).message, tone: 'error' });
+    }
+    setBusy(false);
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    void run(async () => {
+      if (sentTo) return verifyEmailCode(sentTo, code);
+      const address = email.trim();
+      await sendEmailCode(address);
+      setSentTo(address);
+    });
+  };
+  const back = () => {
+    if (!sentTo) return onBack();
+    clearPendingEmail();
+    setEmail(sentTo);
+    setSentTo(null);
+    setCode('');
+  };
+
+  return (
+    <main className="signin signin-email">
+      <button type="button" className="icon-btn icon-only" onClick={back} aria-label="Back">
+        <IconBack />
+      </button>
+      <form className="signin-actions" onSubmit={submit}>
+        <h1 className="flow-q">
+          <label htmlFor={sentTo ? 'code' : 'email'}>{sentTo ? 'Enter the code' : 'Your email'}</label>
+        </h1>
+        {sentTo ? (
+          <>
+            <p className="signin-sent">Sent to {sentTo}</p>
+            <input
+              key="code"
+              id="code"
+              type="text"
+              className="signin-code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              required
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+            />
+          </>
+        ) : (
+          <input key="email" id="email" type="email" autoComplete="email" autoFocus required value={email} onChange={(e) => setEmail(e.target.value)} />
+        )}
+        <button type="submit" className="btn btn-primary btn-wide" disabled={busy}>
+          {sentTo ? 'Sign in' : 'Send code'}
+        </button>
+        {sentTo && (
+          <button
+            type="button"
+            className="btn btn-quiet btn-wide"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                await sendEmailCode(sentTo);
+                setCode('');
+                toast({ text: 'New code sent.' });
+              })
+            }
+          >
+            Send a new code
+          </button>
+        )}
+      </form>
     </main>
   );
 }

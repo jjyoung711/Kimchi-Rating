@@ -3,7 +3,7 @@ import { BackBar } from './EntryForm';
 
 const OPERATOR = 'Jiyoung Chung';
 export const CONTACT = 'jjyoung711@gmail.com';
-const UPDATED = 'January 1, 2027';
+const UPDATED = 'January 2, 2027';
 
 export function Privacy() {
   return (
@@ -14,11 +14,11 @@ export function Privacy() {
       <p>Kimchi Rating is run by {OPERATOR}. This page explains, in plain words, what the app stores and who can see it.</p>
 
       <h3>Signing in</h3>
-      <p>You need a Google account (or, in the iPhone app, an Apple account) to use Kimchi Rating. Titles saved on this device by older versions of the app without an account can be copied into your account after you sign in.</p>
+      <p>You need to sign in to use Kimchi Rating: with a Google account, with a code we send to your email address, or, in the iPhone app, with an Apple account. Titles saved on this device by older versions of the app without an account can be copied into your account after you sign in.</p>
 
       <h3>With an account</h3>
       <ul>
-        <li>We use Google sign-in (and Sign in with Apple in the iPhone app) through our hosting provider Supabase. We receive your name, email address and account ID. With Apple you can choose to hide your email address. We never receive your password.</li>
+        <li>We use Google sign-in, email codes and (in the iPhone app) Sign in with Apple, through our hosting provider Supabase. We receive your email address and account ID and, with Google or Apple, your name. Sign-in codes are sent to you through Gmail. With Apple you can choose to hide your email address. We never receive your password.</li>
         <li>Your diary entries are stored in our Supabase database so you can use them on other devices. A copy is also kept on your device so the app works offline. When you sign out, that device copy is removed once everything has gone online.</li>
         <li>Your email address is never shown to other people.</li>
       </ul>
@@ -42,7 +42,7 @@ export function Privacy() {
       <ul>
         <li>Export your diary at any time from Settings.</li>
         <li>Delete your account from Settings. This deletes your online diary and profile at once. Copies in our hosting provider’s backups are removed within 30 days.</li>
-        <li>Can’t open the app? Email {CONTACT} from the email address of your Google account and we will delete your account for you.</li>
+        <li>Can’t open the app? Email {CONTACT} from the email address you sign in with and we will delete your account for you.</li>
         <li>Questions or requests: {CONTACT}.</li>
       </ul>
       <p><Link to="/terms">Terms of Use</Link></p>
