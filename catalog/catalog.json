@@ -5346,7 +5346,8 @@
    "title": "All of Us Are Dead",
    "titleKo": "지금 우리 학교는",
    "altTitles": [
-    "Now at Our School"
+    "Now at Our School",
+    "지우학"
    ],
    "year": 2022,
    "releaseDate": "2022-01-28",
@@ -19521,7 +19522,9 @@
    "altTitles": [
     "The 1st Shop of Coffee Prince",
     "커피 프린스 1호점",
-    "커피프린스1호점"
+    "커피프린스1호점",
+    "커프",
+    "커피프린스"
    ],
    "year": 2007,
    "releaseDate": "2007-07-02",
@@ -20616,7 +20619,8 @@
    "titleKo": "일타 스캔들",
    "altTitles": [
     "One Shot Scandal",
-    "One Day Scandal"
+    "One Day Scandal",
+    "일타"
    ],
    "year": 2023,
    "releaseDate": "2023-01-14",
@@ -21508,6 +21512,9 @@
    "id": "kd-dp-2021",
    "type": "drama",
    "title": "D.P.",
+   "altTitles": [
+    "디피"
+   ],
    "year": 2021,
    "endYear": 2023,
    "releaseDate": "2021-08-27",
@@ -23643,7 +23650,8 @@
    "titleKo": "태양의 후예",
    "altTitles": [
     "태양의후예",
-    "Descendants from the Sun"
+    "Descendants from the Sun",
+    "태후"
    ],
    "year": 2016,
    "genres": [
@@ -35159,7 +35167,8 @@
    "title": "Gangnam Beauty",
    "titleKo": "내 아이디는 강남미인",
    "altTitles": [
-    "My ID is Gangnam Beauty"
+    "My ID is Gangnam Beauty",
+    "강남미인"
    ],
    "year": 2018,
    "genres": [],
@@ -51539,7 +51548,8 @@
    "altTitles": [
     "단밤즈",
     "단밤포차",
-    "이태원클라쓰"
+    "이태원클라쓰",
+    "이클"
    ],
    "year": 2020,
    "genres": [],
@@ -62199,7 +62209,8 @@
    "title": "Love Next Door",
    "titleKo": "엄마친구아들",
    "altTitles": [
-    "Golden Boy"
+    "Golden Boy",
+    "엄친아"
    ],
    "year": 2024,
    "releaseDate": "2024-08-17",
@@ -63471,7 +63482,8 @@
     "Time Walking on Memory",
     "Runaway with Sunjae on Piggyback",
     "Loverly Runner",
-    "The Lovely Runner"
+    "The Lovely Runner",
+    "선업튀"
    ],
    "year": 2024,
    "releaseDate": "2024-04-08",
@@ -70503,7 +70515,8 @@
    "titleKo": "해를 품은 달",
    "altTitles": [
     "The Moon Embracing The Sun",
-    "The Sun and The Moon"
+    "The Sun and The Moon",
+    "해품달"
    ],
    "year": 2012,
    "genres": [],
@@ -74992,7 +75005,8 @@
    "altTitles": [
     "My Liberation Journal",
     "My Liberation Days",
-    "My Liberation Diary"
+    "My Liberation Diary",
+    "해방일지"
    ],
    "year": 2022,
    "releaseDate": "2022-04-09",
@@ -83157,6 +83171,9 @@
    "type": "drama",
    "title": "Our Blues",
    "titleKo": "우리들의 블루스",
+   "altTitles": [
+    "우블"
+   ],
    "year": 2022,
    "releaseDate": "2022-04-09",
    "network": "tvN",
@@ -88036,7 +88053,8 @@
     "슬기로운감빵생활",
     "슬기로운깜빵생활",
     "슬빵",
-    "Wise Prison Life"
+    "Wise Prison Life",
+    "감빵생활"
    ],
    "year": 2017,
    "endYear": 2018,
@@ -89770,7 +89788,8 @@
     "선덕여왕 드라마",
     "Queen Seon Deok",
     "Bojong Gong",
-    "Queen Seon Duk"
+    "Queen Seon Duk",
+    "선덕"
    ],
    "year": 2009,
    "releaseDate": "2009-05-25",
@@ -90427,7 +90446,8 @@
     "The Chaebol's Youngest Son",
     "The Youngest Son of the Chaebol Family",
     "The Youngest Son of a Chaebol Family",
-    "The Youngest Son of a Conglomerate"
+    "The Youngest Son of a Conglomerate",
+    "재벌집"
    ],
    "year": 2022,
    "releaseDate": "2022-11-18",
@@ -97409,6 +97429,9 @@
    "type": "drama",
    "title": "Secret Garden",
    "titleKo": "시크릿 가든",
+   "altTitles": [
+    "시가"
+   ],
    "year": 2010,
    "endYear": 2011,
    "releaseDate": "2010-07-03",
@@ -106413,7 +106436,8 @@
    "title": "Sungkyunkwan Scandal",
    "titleKo": "성균관 스캔들",
    "altTitles": [
-    "성균관스캔들"
+    "성균관스캔들",
+    "성스"
    ],
    "year": 2010,
    "releaseDate": "2010-08-30",
@@ -114179,7 +114203,8 @@
    "title": "The Glory",
    "titleKo": "더 글로리",
    "altTitles": [
-    "더글로리"
+    "더글로리",
+    "글로리"
    ],
    "year": 2022,
    "endYear": 2023,
@@ -120519,7 +120544,8 @@
     "The Red-Stained Sleeve Cuff",
     "The Red Cuff Sleeve",
     "The Red Sleeve Cuff",
-    "Red Sleeve"
+    "Red Sleeve",
+    "옷소매"
    ],
    "year": 2021,
    "endYear": 2022,
@@ -123321,7 +123347,8 @@
    "title": "The Trauma Code: Heroes on Call",
    "titleKo": "중증외상센터",
    "altTitles": [
-    "The Trauma Code"
+    "The Trauma Code",
+    "중증외상"
    ],
    "year": 2025,
    "releaseDate": "2025-01-24",
@@ -134125,7 +134152,8 @@
    "title": "Welcome to Samdal-ri",
    "titleKo": "웰컴투 삼달리",
    "altTitles": [
-    "Welcome to Samdalri"
+    "Welcome to Samdalri",
+    "삼달리"
    ],
    "year": 2023,
    "releaseDate": "2023-12-02",
@@ -134911,7 +134939,8 @@
    "titleKo": "김비서가 왜 그럴까",
    "altTitles": [
     "김비서가왜그럴까",
-    "김비서가 왜그럴까"
+    "김비서가 왜그럴까",
+    "김비서"
    ],
    "year": 2018,
    "releaseDate": "2018-06-06",
@@ -135417,6 +135446,9 @@
    "type": "drama",
    "title": "When the Camellia Blooms",
    "titleKo": "동백꽃 필 무렵",
+   "altTitles": [
+    "동백꽃"
+   ],
    "year": 2019,
    "releaseDate": "2019-09-18",
    "genres": [],
@@ -407683,7 +407715,8 @@
     "Amazing Saturday",
     "놀라운토요일",
     "도레미마켓",
-    "도레미 마켓"
+    "도레미 마켓",
+    "놀토"
    ],
    "year": 2018,
    "releaseDate": "2018-04-07",
@@ -414906,7 +414939,8 @@
    "titleKo": "나는 SOLO",
    "altTitles": [
     "I Am Solo",
-    "나는 솔로"
+    "나는 솔로",
+    "나솔"
    ],
    "year": 2021,
    "genres": [],
@@ -415535,7 +415569,8 @@
     "Immortal Song: Singing the Legend",
     "Immortal Song 2",
     "불후의 명곡",
-    "전설을 노래하다"
+    "전설을 노래하다",
+    "불명"
    ],
    "year": 2011,
    "ongoing": true,
@@ -425657,7 +425692,8 @@
     "Fitness: 100",
     "Physique: 100",
     "Physical: 100 Season 2 – Underground",
-    "피지컬"
+    "피지컬",
+    "피지컬100"
    ],
    "year": 2023,
    "endYear": 2024,
@@ -428496,7 +428532,8 @@
     "동상이몽 2 너는 내운명",
     "동상이몽2",
     "동상이몽 2",
-    "너는 내 운명"
+    "너는 내 운명",
+    "동상이몽"
    ],
    "year": 2017,
    "releaseDate": "2017-07-10",
@@ -430893,6 +430930,9 @@
    "type": "tv_show",
    "title": "Single's Inferno",
    "titleKo": "솔로지옥",
+   "altTitles": [
+    "솔지"
+   ],
    "year": 2021,
    "ongoing": true,
    "releaseDate": "2021-12-18",
@@ -442938,7 +442978,8 @@
    "title": "Weekly Idol",
    "titleKo": "주간 아이돌",
    "altTitles": [
-    "주간아이돌"
+    "주간아이돌",
+    "주간아"
    ],
    "year": 2011,
    "releaseDate": "2011-07-23",

@@ -470,6 +470,15 @@ for (const it of published) {
   }
   it.id = id;
 }
+// Short names of well-known titles that Wikipedia keeps no redirect for ("선업튀"), checked by hand on
+// Korean Wikipedia (see the file's note). Keyed by catalog id.
+{
+  const AB_FILE = path.join(RAW_DIR, 'kowiki-abbreviations.json');
+  const ab = fs.existsSync(AB_FILE) ? JSON.parse(fs.readFileSync(AB_FILE, 'utf8')).names : {};
+  for (const it of published)
+    for (const n of ab[it.id] ?? [])
+      if (![it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(n))) (it.altTitles ??= []).push(n);
+}
 // Ids of merged duplicates keep pointing at the copy that stayed (diary entries may use them).
 for (const [keep, drop, origKey] of yearDupes) {
   // drop.title may have been swapped with keep's, so look up both of the copies' original keys.

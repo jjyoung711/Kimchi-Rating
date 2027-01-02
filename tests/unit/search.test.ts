@@ -65,6 +65,7 @@ describe('title search', () => {
     expect(names(index.search('슬의생', 'drama').inType)).toContain('Hospital Playlist (2020)');
     expect(names(index.search('우영우', 'drama').inType)).toContain('Extraordinary Attorney Woo (2022)');
     expect(names(index.search('응팔', 'drama').inType)).toContain('Reply 1988 (2015)');
+    expect(names(index.search('선업튀', 'drama').inType)).toContain('Lovely Runner (2024)');
     expect(names(index.search('CLOY', 'drama').inType)).toContain('Crash Landing on You (2019)');
     expect(names(index.search('Goblin', 'drama').inType).some((n) => n.startsWith('Guardian: The Lonely and Great God'))).toBe(true);
     // a work listed twice with years one apart is one title, and its old id still resolves
