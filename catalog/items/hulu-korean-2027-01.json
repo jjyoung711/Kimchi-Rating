@@ -1,0 +1,140 @@
+[
+ {
+  "type": "drama",
+  "title": "The First Responders",
+  "year": 2022,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/the-first-responders-977fff10-6d25-4d2a-9a74-05bb148e7e53",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/The_First_Responders",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "country"
+    ],
+    "publisher": "Wikipedia"
+   }
+  ],
+  "titleKo": "소방서 옆 경찰서"
+ },
+ {
+  "type": "drama",
+  "title": "Merry Berry Love",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/merry-berry-love-dfa34bdf-143d-4053-aec9-ab38496249de",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Merry_Berry_Love",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "country"
+    ],
+    "publisher": "Wikipedia"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Deadly Tag",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/deadly-tag-246585f6-2139-40a3-b7aa-f97abf656589",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Murder Club: Liar's Table",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/murder-club-liars-table-49b63661-0ed0-4835-8cd6-bef163b78997",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Style Wars",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/style-wars-48718a21-c9c9-487a-a655-d81a9f44c7de",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Super Junior: The Last Man Standing",
+  "year": 2023,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.hulu.com/series/super-junior-the-last-man-standing-33c41ead-2875-469b-86a1-bf1c6f99f175",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "year",
+     "type",
+     "country"
+    ],
+    "publisher": "Hulu"
+   }
+  ]
+ }
+]

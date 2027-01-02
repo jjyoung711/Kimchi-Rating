@@ -1,5 +1,5 @@
 {
- "count": 46,
+ "count": 45,
  "items": [
   {
    "type": "unknown",
@@ -234,16 +234,6 @@
    ]
   },
   {
-   "title": "The Love Is Coming",
-   "year": 2016,
-   "type": "drama",
-   "reason": "same work listed with different years; needs manual check",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television",
-    "https://www.wikidata.org/wiki/Q24248000"
-   ]
-  },
-  {
    "title": "Babel 250",
    "year": 2016,
    "type": "drama",
@@ -251,15 +241,6 @@
    "sources": [
     "https://en.wikipedia.org/wiki/2016_in_South_Korean_television",
     "https://www.wikidata.org/wiki/Q25893524"
-   ]
-  },
-  {
-   "title": "The K2",
-   "year": 2016,
-   "type": "drama",
-   "reason": "same work listed with different years; needs manual check",
-   "sources": [
-    "https://en.wikipedia.org/wiki/2016_in_South_Korean_television"
    ]
   },
   {
@@ -458,6 +439,16 @@
    "reason": "content type not confirmed by a source",
    "sources": [
     "https://en.wikipedia.org/wiki/2025_in_South_Korean_television"
+   ]
+  },
+  {
+   "title": "Land of Happiness",
+   "year": 2026,
+   "type": "movie",
+   "reason": "same work listed with different years; needs manual check",
+   "sources": [
+    "https://www.netflix.com/kr-en/title/82699647",
+    "https://www.netflix.com/kr/title/82699647"
    ]
   }
  ]

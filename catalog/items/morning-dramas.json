@@ -1,0 +1,332 @@
+[
+ {
+  "type": "drama",
+  "title": "까치네",
+  "titleKo": "까치네",
+  "year": 1994,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%8C%EC%B9%98%EB%84%A4_%28%EB%93%9C%EB%9D%BC%EB%A7%88%29",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "목소리를 낮춰요",
+  "titleKo": "목소리를 낮춰요",
+  "year": 1991,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EB%AA%A9%EC%86%8C%EB%A6%AC%EB%A5%BC_%EB%82%AE%EC%B6%B0%EC%9A%94",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "오장군",
+  "titleKo": "오장군",
+  "year": 1996,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%9E%A5%EA%B5%B0_%28%EB%93%9C%EB%9D%BC%EB%A7%88%29",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "사랑의 풍차",
+  "titleKo": "사랑의 풍차",
+  "year": 1991,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%9E%91%EC%9D%98_%ED%92%8D%EC%B0%A8",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "우리식구 열다섯",
+  "titleKo": "우리식구 열다섯",
+  "year": 1993,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%A6%AC%EC%8B%9D%EA%B5%AC_%EC%97%B4%EB%8B%A4%EC%84%AF",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "알게될거야",
+  "titleKo": "알게될거야",
+  "year": 2004,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%8C%EA%B2%8C%EB%90%A0%EA%B1%B0%EC%95%BC",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "일요일은 참으세요",
+  "titleKo": "일요일은 참으세요",
+  "year": 1993,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EC%9A%94%EC%9D%BC%EC%9D%80_%EC%B0%B8%EC%9C%BC%EC%84%B8%EC%9A%94_%28%EB%93%9C%EB%9D%BC%EB%A7%88%29",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "사랑한다면서",
+  "titleKo": "사랑한다면서",
+  "year": 1995,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%9E%91%ED%95%9C%EB%8B%A4%EB%A9%B4%EC%84%9C",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "개성시대",
+  "titleKo": "개성시대",
+  "year": 1995,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%84%B1%EC%8B%9C%EB%8C%80",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "행복한 아침",
+  "titleKo": "행복한 아침",
+  "year": 1997,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%ED%96%89%EB%B3%B5%ED%95%9C_%EC%95%84%EC%B9%A8_%28%EB%93%9C%EB%9D%BC%EB%A7%88%29",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "귀여운 여자",
+  "titleKo": "귀여운 여자",
+  "year": 1996,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B7%80%EC%97%AC%EC%9A%B4_%EC%97%AC%EC%9E%90",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "오늘은 왠지",
+  "titleKo": "오늘은 왠지",
+  "year": 1997,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%8A%98%EC%9D%80_%EC%99%A0%EC%A7%80",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "세 여자",
+  "titleKo": "세 여자",
+  "year": 1997,
+  "network": "KBS2",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%B8_%EC%97%AC%EC%9E%90",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "The Love Is Coming",
+  "titleKo": "사랑이 오네요",
+  "year": 2016,
+  "network": "SBS",
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%9E%91%EC%9D%B4_%EC%98%A4%EB%84%A4%EC%9A%94",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "korean_title",
+     "year",
+     "type",
+     "network",
+     "country"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/The_Love_Is_Coming",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title"
+    ],
+    "publisher": "Wikipedia"
+   }
+  ]
+ }
+]

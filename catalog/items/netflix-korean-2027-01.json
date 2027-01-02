@@ -1,0 +1,2674 @@
+[
+ {
+  "type": "tv_show",
+  "title": "Divorce Re-Boot Camp",
+  "titleKo": "이혼숙려캠프",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81943422",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81943422",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Tails of Tales",
+  "titleKo": "꼬리에 꼬리를 무는 그날 이야기",
+  "year": 2021,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81978519",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81978519",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%BC%AC%EB%A6%AC%EC%97%90_%EA%BC%AC%EB%A6%AC%EB%A5%BC_%EB%AC%B4%EB%8A%94_%EA%B7%B8%EB%82%A0_%EC%9D%B4%EC%95%BC%EA%B8%B0",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Marriage of Convenience",
+  "titleKo": "계약결혼",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83193404",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83193404",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Animal Farm",
+  "titleKo": "TV 동물농장",
+  "year": 2001,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81980286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81980286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/TV_%EB%8F%99%EB%AC%BC%EB%86%8D%EC%9E%A5",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Brave Detectives",
+  "titleKo": "용감한 형사들",
+  "year": 2022,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81651389",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81651389",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%9A%A9%EA%B0%90%ED%95%9C_%ED%98%95%EC%82%AC%EB%93%A4",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "My Secretary",
+  "titleKo": "비서진",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82159561",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82159561",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Three Idiots in Kenya",
+  "titleKo": "케냐 간 세끼",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82031207",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82031207",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Take a Hike!",
+  "titleKo": "대체 등산을 왜 하는 건데?",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82647760",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82647760",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Baseball Queen",
+  "titleKo": "야구여왕",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82194355",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82194355",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Better Late Than Single",
+  "titleKo": "모태솔로지만 연애는 하고 싶어",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81788026",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81788026",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "My Kid's Private Life",
+  "titleKo": "내 아이의 사생활",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81936579",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81936579",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Unknown Legend",
+  "titleKo": "무명전설",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82722408",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82722408",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EB%AA%85%EC%A0%84%EC%84%A4_-_%ED%8A%B8%EB%A1%AF_%EC%82%AC%EB%82%B4%EB%93%A4%EC%9D%98_%EC%84%9C%EC%97%B4%EC%A0%84%EC%9F%81",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "K-foodie meets J-foodie",
+  "titleKo": "미친맛집: 미식가 친구의 맛집",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81992779",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81992779",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Stay with us",
+  "titleKo": "김혜자의 안부, 죽지 마세요",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83241968",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83241968",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Zombieverse",
+  "titleKo": "좀비버스",
+  "year": 2023,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81635888",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81635888",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Nineteen to Twenty",
+  "titleKo": "19/20",
+  "year": 2023,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81651185",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81651185",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Law of the Jungle W",
+  "titleKo": "정글의 법칙 W",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82140859",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82140859",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Strong Fellas",
+  "titleKo": "영민씨와 대단한 친구들",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82684858",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82684858",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "A Clean Sweep",
+  "titleKo": "최강야구",
+  "year": 2022,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81614459",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81614459",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EA%B0%95%EC%95%BC%EA%B5%AC",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Finding Genius : The scientist",
+  "titleKo": "영재발굴단 더 사이언티스트",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83373825",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83373825",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Hungry and the Hairy",
+  "titleKo": "먹보와 털보",
+  "year": 2021,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81416233",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81416233",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Jae-seok's B&B Rules!",
+  "titleKo": "유재석 캠프",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82103767",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82103767",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Closet Battle",
+  "titleKo": "옷장전쟁",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82090223",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82090223",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Top 6 Singers : Hit Song Wanted",
+  "titleKo": "유명가수에겐 히트곡이 필요해",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699942",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699942",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Rookie Kim’s Stock Market Mission",
+  "titleKo": "개미 김원훈: 주식의 세계",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83006510",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83006510",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Sergeant Kim at Military",
+  "titleKo": "일병 김원훈 : 보직의 세계",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82679416",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82679416",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Korea No.1",
+  "titleKo": "코리아 넘버원",
+  "year": 2022,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81610166",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81610166",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Great Match: AI vs Human",
+  "titleKo": "세기의 대결 AI vs 인간",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82009827",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82009827",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Last Power",
+  "titleKo": "최후의 권력",
+  "year": 2025,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82010935",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82010935",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Blank Menu for You",
+  "titleKo": "주관식당",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81988907",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81988907",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "What on Earth",
+  "titleKo": "와!진짜? 세상에 이런일이",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81978418",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81978418",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Star Junior Show",
+  "titleKo": "글로벌 붕어빵",
+  "year": 2009,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82018019",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82018019",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B8%80%EB%A1%9C%EB%B2%8C_%EB%B6%95%EC%96%B4%EB%B9%B5",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Newbie in the club",
+  "titleKo": "동미새: 동호회에 미친 새내기",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81994750",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81994750",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Romance School : First & Again",
+  "titleKo": "연애기숙학교 돌싱N모솔",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82886286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82886286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Detectives: The Trade Secret",
+  "titleKo": "탐정들의 영업비밀",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81757055",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81757055",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Crime Scene Zero",
+  "titleKo": "크라임씬 제로",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81950435",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81950435",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "K-Shaman: True Horror Stories",
+  "titleKo": "신빨토크쇼 귀묘한 이야기",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83179289",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83179289",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Hit and Miss Tour",
+  "titleKo": "니돈내산 독박투어",
+  "year": 2023,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81769400",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81769400",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EB%8B%88%EB%8F%88%EB%82%B4%EC%82%B0_%EB%8F%85%EB%B0%95%ED%88%AC%EC%96%B4",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Teenage Parents",
+  "titleKo": "어른들은 모르는 고딩엄빠",
+  "year": 2023,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81598279",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81598279",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Detox Project",
+  "titleKo": "산독기 프로젝트",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83226060",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83226060",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%82%B0%EB%8F%85%EA%B8%B0_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Ready or Not: Texas",
+  "titleKo": "이서진의 달라달라",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82031212",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82031212",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Sung Si Kyung With Friends [Now, Today]",
+  "titleKo": "성시경 with friends [자, 오늘은]",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83202556",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83202556",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Heart on Wheels",
+  "titleKo": "가는정 오는정 이민정",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82061775",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82061775",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%8A%94%EC%A0%95_%EC%98%A4%EB%8A%94%EC%A0%95_%EC%9D%B4%EB%AF%BC%EC%A0%95",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "K-POP The Beginning : SMTOWN 30",
+  "titleKo": "K-POP 더 비기닝 : SMTOWN 30",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82010571",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82010571",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Traveler's Guide to My Room",
+  "titleKo": "내 방 안내서",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82139257",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82139257",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "K-Foodie meets J-Foodie For More",
+  "titleKo": "더 미친맛집",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83793682",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83793682",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Day & Night With Juha Kim",
+  "titleKo": "김주하의 데이앤나잇",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83277812",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83277812",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Somacguffin: Daily Cartoon",
+  "titleKo": "소맥거핀 일상만화",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82626635",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82626635",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "AI Champion-Coding the Future",
+  "titleKo": "AI 챔피언-미래를 코딩하다",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82639286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82639286",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Unknown",
+  "titleKo": "언노운",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/84258040",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/84258040",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Devil's Plan B",
+  "titleKo": "데블스플랜 B",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83193646",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83193646",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Moo No Plan",
+  "titleKo": "전현무계획",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81759267",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81759267",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%98%84%EB%AC%B4%EA%B3%84%ED%9A%8D",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Brave Detectives: The Chat",
+  "titleKo": "형, 수다",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82941351",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82941351",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Because I'm Solo",
+  "titleKo": "솔로라서",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/84183239",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/84183239",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "You Buy, I Live",
+  "titleKo": "니돈내산",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83202052",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83202052",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Real Man's Trip",
+  "titleKo": "상남자의 여행법",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83246131",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83246131",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Choir of God: Anthem",
+  "titleKo": "신의 악단: 찬가",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83128221",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83128221",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Manok",
+  "titleKo": "이반리 장만옥",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83193572",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83193572",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Winter Light",
+  "titleKo": "겨울의 빛",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83193573",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83193573",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "괴담만찬",
+  "titleKo": "괴담만찬",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699585",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699585",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "The Unrighteous",
+  "titleKo": "원정빌라",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82989486",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82989486",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Homecam",
+  "titleKo": "홈캠",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82781203",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82781203",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Horror Express",
+  "titleKo": "공포특급",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82989501",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82989501",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Our President",
+  "titleKo": "노무현입니다",
+  "year": 2017,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/80192784",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/80192784",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EB%85%B8%EB%AC%B4%ED%98%84%EC%9E%85%EB%8B%88%EB%8B%A4",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "1984 CHOI Dong-won",
+  "titleKo": "1984 최동원",
+  "year": 2020,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699794",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699794",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/1984_%EC%B5%9C%EB%8F%99%EC%9B%90",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "You Are Such a Fool",
+  "titleKo": "바보야",
+  "year": 2024,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/80992645",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/80992645",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Fanatic",
+  "titleKo": "성덕",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699577",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699577",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Along the Wind: The Seasons of Kim Ho Joong",
+  "titleKo": "바람 따라 만나리: 김호중의 계절",
+  "year": 2024,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81749990",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81749990",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Don't Cry for Me, Sudan",
+  "titleKo": "울지마 톤즈",
+  "year": 2010,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/70159349",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/70159349",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%9A%B8%EC%A7%80%EB%A7%88_%ED%86%A4%EC%A6%88",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Mr. Kim Goes to the Cinema",
+  "titleKo": "미스터 김, 영화관에 가다",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82854825",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82854825",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "The Reservoir Game",
+  "titleKo": "저수지 게임",
+  "year": 2017,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/80226236",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/80226236",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%80%EC%88%98%EC%A7%80_%EA%B2%8C%EC%9E%84",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "year"
+    ],
+    "publisher": "Wikipedia (Korean)"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Persona: Sulli",
+  "titleKo": "페르소나: 설리",
+  "year": 2023,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81354813",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81354813",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "This Is the President",
+  "titleKo": "문재인입니다",
+  "year": 2026,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699725",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699725",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Yellow Door: '90s Lo-fi Film Club",
+  "titleKo": "노란문: 세기말 시네필 다이어리",
+  "year": 2023,
+  "genres": [
+   "documentary"
+  ],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81636490",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81636490",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Land of Happiness",
+  "titleKo": "행복의 나라",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82699647",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82699647",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "LIM YOUNG WOONG [RE:CITAL]",
+  "titleKo": "임영웅 리사이틀",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82087970",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82087970",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Getaway and Go with Jangdobari",
+  "titleKo": "장도바리바리",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82051903",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82051903",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Unveil &TEAM",
+  "titleKo": "언베일 &TEAM",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/83184313",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/83184313",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "A-List to Playlist",
+  "titleKo": "신인가수 조정석",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81752352",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81752352",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "Part-Time Idol",
+  "titleKo": "비정규직 아이돌",
+  "year": 2017,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/80225526",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/80225526",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "drama",
+  "title": "Goedam",
+  "titleKo": "도시괴담",
+  "year": 2020,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81307048",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81307048",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "movie",
+  "title": "Celeb Five: Behind the Curtain",
+  "titleKo": "셀럽은 회의 중",
+  "year": 2022,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81342886",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81342886",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Single's Inferno Reunion",
+  "titleKo": "솔로지옥 리유니언",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82680997",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82680997",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Physical: Welcome to Mongolia",
+  "titleKo": "피지컬: 웰컴 투 몽골",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82655947",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82655947",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Super Rich in Korea",
+  "titleKo": "슈퍼리치 이방인",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81720895",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81720895",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Comedy Royale",
+  "titleKo": "코미디 로얄",
+  "year": 2023,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81711154",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81711154",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Screwballs",
+  "titleKo": "도라이버",
+  "year": 2025,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81994953",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81994953",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Wassup Man GO!",
+  "titleKo": "와썹맨 GO!",
+  "year": 2020,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81176026",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81176026",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Better Late Than Single: After Service",
+  "titleKo": "모태솔로 애프터서비스",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82991973",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82991973",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "The Love Lab",
+  "titleKo": "연애실험실",
+  "year": 2026,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/82719445",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/82719445",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ },
+ {
+  "type": "tv_show",
+  "title": "Comedy Revenge",
+  "titleKo": "코미디 리벤지",
+  "year": 2024,
+  "genres": [],
+  "sources": [
+   {
+    "url": "https://www.netflix.com/kr-en/title/81782308",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "title",
+     "type",
+     "year"
+    ],
+    "publisher": "Netflix"
+   },
+   {
+    "url": "https://www.netflix.com/kr/title/81782308",
+    "checkedAt": "2027-01-02",
+    "supports": [
+     "korean_title",
+     "country"
+    ],
+    "publisher": "Netflix"
+   }
+  ]
+ }
+]
