@@ -60,6 +60,16 @@ describe('title search', () => {
     expect(names(index.search('스카이 캐슬', 'drama').inType)).toContain('Sky Castle (2018)');
     // was held back as 'type unclear' on a year list although its own article says drama
     expect(names(index.search('폭싹 속았수다', 'drama').inType)).toContain('When Life Gives You Tangerines (2025)');
+    // short names and nicknames, from Korean / English Wikipedia redirects
+    expect(names(index.search('폭싹', 'drama').inType)).toContain('When Life Gives You Tangerines (2025)');
+    expect(names(index.search('슬의생', 'drama').inType)).toContain('Hospital Playlist (2020)');
+    expect(names(index.search('우영우', 'drama').inType)).toContain('Extraordinary Attorney Woo (2022)');
+    expect(names(index.search('응팔', 'drama').inType)).toContain('Reply 1988 (2015)');
+    expect(names(index.search('CLOY', 'drama').inType)).toContain('Crash Landing on You (2019)');
+    expect(names(index.search('Goblin', 'drama').inType).some((n) => n.startsWith('Guardian: The Lonely and Great God'))).toBe(true);
+    // a work listed twice with years one apart is one title, and its old id still resolves
+    expect(index.all().filter((i) => i.titleKo === '이 사랑 통역 되나요?')).toHaveLength(1);
+    expect(index.get('kd-can-this-love-be-translated-2025')?.id).toBe('kd-can-this-love-be-translated-2026');
   });
   it('every catalog item has a source URL and a check date', () => {
     for (const it of index.all()) {

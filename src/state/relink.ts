@@ -45,11 +45,22 @@ export function useRelinkManualEntries(
   useEffect(() => {
     if (done.current || !ready || !index) return;
     const manual = entries.filter((e) => !e.catalogId);
-    if (!manual.length) return;
+    // Entries saved under the id of a duplicate listing that was later merged into another work.
+    const moved = entries.filter((e) => e.catalogId && index.get(e.catalogId) && index.get(e.catalogId)!.id !== e.catalogId);
+    if (!manual.length && !moved.length) return;
     done.current = true;
     const byName = nameMap(index.all());
     const taken = new Set(entries.filter((e) => e.catalogId && !e.seasonId).map((e) => e.catalogId));
     void (async () => {
+      for (const e of moved) {
+        const it = index.get(e.catalogId!)!;
+        if (!e.seasonId && taken.has(it.id)) continue; // already rated under the id that stayed
+        try {
+          await saveEntry({ ...e, catalogId: it.id, syncState: undefined });
+        } catch {
+          /* leave it as it was */
+        }
+      }
       for (const e of manual) {
         const it = findCatalogMatch(e, byName);
         if (!it || taken.has(it.id)) continue;

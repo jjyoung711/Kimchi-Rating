@@ -371,12 +371,14 @@ if (fs.existsSync(KN_FILE)) {
   }
   console.log(`korean article names: ${n} titles got an extra Korean name`);
 }
-// Hangul spellings of titles with Latin letters ("SKY 캐슬" -> "스카이 캐슬"), from Korean Wikipedia redirects.
-const RD_FILE = path.join(RAW_DIR, 'kowiki-redirects.json');
-if (fs.existsSync(RD_FILE)) {
+// Other names people search by (abbreviations like "슬의생", spellings like "스카이 캐슬", other English
+// titles), from the redirects Korean and English Wikipedia keep to each work's article.
+for (const [file, keyOfItem] of [['kowiki-redirects.json', (it) => it.titleKo], ['enwiki-redirects.json', (it) => it.title]]) {
+  const RD_FILE = path.join(RAW_DIR, file);
+  if (!fs.existsSync(RD_FILE)) continue;
   const rd = JSON.parse(fs.readFileSync(RD_FILE, 'utf8')).names;
   for (const it of merged.values())
-    for (const n of rd[it.titleKo] ?? [])
+    for (const n of rd[keyOfItem(it)] ?? [])
       if (![it.title, it.titleKo, ...(it.altTitles ?? [])].some((a) => normalizeTitle(a ?? '') === normalizeTitle(n))) (it.altTitles ??= []).push(n);
 }
 // Korean titles written as "series - name" / "name: subtitle" are also searchable by each part ("도깨비").
@@ -408,6 +410,51 @@ for (const it of merged.values()) {
   published.push(it);
 }
 
+// ---------- 5b. Same work listed twice with first years one apart (sources disagree on the year) ----------
+// Same type + same Korean title + year within one + English titles that differ by at most a typo
+// (never when they differ in a number, so seasons stay apart). The copy with more sources stays;
+// the other's id is kept as a former id so diary entries saved under it still resolve.
+const editDistance = (a, b) => {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+  }
+  return d[b.length];
+};
+const yearDupes = []; // [kept, dropped, kept's original key]
+{
+  const koKey = (it) => normalizeTitle(it.titleKo ?? (hasHangul(it.title) ? it.title : '')).replace(/\s/g, '');
+  const byKo = new Map();
+  for (const it of published) if (koKey(it) && it.year) {
+    const k = `${it.type}|${koKey(it)}`;
+    byKo.set(k, [...(byKo.get(k) ?? []), it]);
+  }
+  const dated = (it) => !!it.releaseDate && it.releaseDate.startsWith(String(it.year));
+  // 2 = its own English Wikipedia article, 1 = an English Wikipedia list, 0 = neither
+  const enWiki = (it) => Math.max(0, ...it.sources.filter((x) => x.url.startsWith('https://en.wikipedia.org/wiki/')).map((x) => (/\/wiki\/(List_of|\d{4}_in)/.test(x.url) ? 1 : 2)));
+  const better = (a, b) => dated(a) !== dated(b) ? dated(a) : a.sources.length !== b.sources.length ? a.sources.length > b.sources.length : a.year < b.year;
+  const dropped = new Set();
+  for (const group of byKo.values()) for (const a of group) for (const b of group) {
+    if (a === b || dropped.has(a) || dropped.has(b) || Math.abs(a.year - b.year) > 1) continue;
+    const ta = normalizeTitle(a.title).replace(/\s/g, ''), tb = normalizeTitle(b.title).replace(/\s/g, '');
+    const marks = (s) => s.replace(/[^0-9ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]/g, '');
+    if (marks(a.title) !== marks(b.title)) continue;
+    if (!(hasHangul(a.title) || hasHangul(b.title) || editDistance(ta, tb) <= 2)) continue;
+    const [keep, drop] = better(a, b) ? [a, b] : [b, a];
+    const origKey = keyOf(keep.type, keep.title, keep.year);
+    dropped.add(drop);
+    yearDupes.push([keep, drop, origKey]);
+    // English title: prefer Latin letters, then the copy with its own English Wikipedia article.
+    if ((hasHangul(keep.title) && !hasHangul(drop.title)) || (!hasHangul(drop.title) && enWiki(drop) > enWiki(keep))) [keep.title, drop.title] = [drop.title, keep.title];
+    for (const s of drop.sources) if (!keep.sources.some((x) => x.url === s.url)) keep.sources.push(s);
+    keep.titleKo ??= drop.titleKo ?? (hasHangul(drop.title) ? drop.title : undefined);
+    for (const t of [drop.title, ...(drop.altTitles ?? [])]) if (normalizeTitle(t) !== normalizeTitle(keep.title) && !(keep.altTitles ??= []).includes(t)) keep.altTitles.push(t);
+  }
+  for (let i = published.length - 1; i >= 0; i--) if (dropped.has(published[i])) published.splice(i, 1);
+  if (yearDupes.length) console.log(`merged ${yearDupes.length} works listed twice with years one apart`);
+}
+
 // ---------- 6. Stable ids + season links ----------
 const PREFIX = { drama: 'kd', movie: 'km', tv_show: 'ks', youtube: 'ky' };
 const usedIds = new Set(Object.values(idMap));
@@ -422,6 +469,14 @@ for (const it of published) {
     usedIds.add(id);
   }
   it.id = id;
+}
+// Ids of merged duplicates keep pointing at the copy that stayed (diary entries may use them).
+for (const [keep, drop, origKey] of yearDupes) {
+  // drop.title may have been swapped with keep's, so look up both of the copies' original keys.
+  for (const k of [origKey, keyOf(drop.type, drop.title, drop.year), keyOf(drop.type, keep.title, drop.year)]) {
+    const former = idMap[k];
+    if (former && former !== keep.id && !(keep.formerIds ?? []).includes(former)) (keep.formerIds ??= []).push(former);
+  }
 }
 const byNorm = new Map();
 for (const it of published) if (it.type === 'drama' || it.type === 'tv_show') {
@@ -458,6 +513,7 @@ const out = published
       genres: it.genres ?? [],
       ...(it.seasons ? { seasons: it.seasons.sort((a, b) => a.number - b.number) } : {}),
       ...(it.parentId ? { parentId: it.parentId } : {}),
+      ...(it.formerIds ? { formerIds: it.formerIds } : {}),
       ...(it.externalIds && Object.keys(it.externalIds).length ? { externalIds: it.externalIds } : {}),
       ...(it.youtube ? { youtube: it.youtube } : {}),
       facts: { englishTitle: englishTitleSource, ...(it.facts ?? {}) },

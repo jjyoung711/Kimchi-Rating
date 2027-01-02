@@ -34,10 +34,12 @@ export interface SearchResult {
 export class CatalogIndex {
   private keys: IndexKey[] = [];
   private byId = new Map<string, CatalogItem>();
+  private former = new Map<string, CatalogItem>();
 
   constructor(items: CatalogItem[]) {
     for (const item of items) {
       this.byId.set(item.id, item);
+      for (const f of item.formerIds ?? []) this.former.set(f, item);
       const push = (name: string, kind: IndexKey['kind']) => {
         const key = normalizeTitle(name);
         if (key) this.keys.push({ key, compact: key.replace(/ /g, ''), itemId: item.id, kind, name });
@@ -50,7 +52,7 @@ export class CatalogIndex {
   }
 
   get(id: string) {
-    return this.byId.get(id);
+    return this.byId.get(id) ?? this.former.get(id);
   }
 
   get size() {

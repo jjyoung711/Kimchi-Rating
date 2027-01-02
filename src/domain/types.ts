@@ -66,6 +66,8 @@ export interface CatalogItem {
   seasons?: CatalogSeason[];
   /** If this item is itself a season, the parent series id. */
   parentId?: string;
+  /** Ids this work had before a duplicate listing was merged into it. */
+  formerIds?: string[];
   externalIds?: Record<string, string>;
   youtube?: YouTubeInfo;
   /** Separate facts: English title exists / English subtitles or overseas release confirmed. */
